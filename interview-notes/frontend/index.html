@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Notes — Real-Time AI Interview Coach</title>
+<style>
+:root {
+  --bg-primary: #0d1117; --bg-secondary: #161b22; --bg-card: #1c2129;
+  --bg-hover: #21262d; --border: #30363d;
+  --text-primary: #e6edf3; --text-secondary: #8b949e; --text-muted: #6e7681;
+  --accent: #58a6ff; --accent-dim: #1f6feb33; --success: #3fb950;
+  --warning: #d2991d; --danger: #f85149; --purple: #a371f7;
+  --hint-gold: #e3b341; --hint-bg: #e3b34110;
+  --radius: 8px; --radius-sm: 4px;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --transition: 150ms ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font-sans); background: var(--bg-primary); color: var(--text-primary); overflow: hidden; }
+button { font-family: inherit; cursor: pointer; border: none; border-radius: var(--radius-sm); padding: 6px 14px; font-size: 13px; font-weight: 500; transition: background var(--transition); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+input, textarea, select { font-family: inherit; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-primary); padding: 8px 12px; font-size: 13px; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+/* Top Bar */
+.topbar { display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); flex-shrink: 0; min-height: 44px; flex-wrap: wrap; }
+.topbar .logo { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.topbar .logo span { color: var(--accent); }
+.topbar .spacer { flex: 1; min-width: 6px; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: var(--text-muted); }
+.status-dot.connected { background: var(--success); animation: pulse 2s infinite; }
+.status-dot.listening { background: var(--danger); animation: pulse 1s infinite; }
+.status-dot.paused { background: var(--warning); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #4090e0; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #d0352f; }
+.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-xs { padding: 2px 8px; font-size: 10px; }
+
+.mode-selector, .lang-selector, .view-selector {
+  display: flex; background: var(--bg-primary); border-radius: var(--radius-sm);
+  overflow: hidden; border: 1px solid var(--border);
+}
+.mode-selector button, .lang-selector button, .view-selector button {
+  border-radius: 0; padding: 4px 9px; font-size: 11px;
+  background: transparent; color: var(--text-secondary); border-right: 1px solid var(--border);
+}
+.mode-selector button:last-child, .lang-selector button:last-child, .view-selector button:last-child { border-right: none; }
+.mode-selector button.active, .lang-selector button.active, .view-selector button.active { background: var(--accent-dim); color: var(--accent); }
+.mode-selector button:hover:not(.active), .lang-selector button:hover:not(.active), .view-selector button:hover:not(.active) { background: var(--bg-hover); }
+
+.label-sm { font-size: 10px; color: var(--text-muted); margin: 0 2px; white-space: nowrap; }
+
+/* Main grid: transcript | notes+hints sidebar */
+.main { display: grid; grid-template-columns: 1fr 420px; flex: 1; overflow: hidden; }
+
+/* Transcript */
+.transcript-panel { display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid var(--border); }
+.transcript-header { padding: 7px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.transcript-body { flex: 1; overflow-y: auto; padding: 10px 14px; font-size: 13px; line-height: 1.6; }
+.transcript-body::-webkit-scrollbar { width: 6px; }
+.transcript-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.transcript-line { padding: 2px 0; animation: fadeIn .15s; }
+.transcript-line .speaker { font-size: 10px; font-weight: 600; color: var(--accent); margin-right: 4px; }
+.transcript-line.question-line { border-left: 3px solid var(--hint-gold); padding-left: 8px; background: var(--hint-bg); margin: 4px 0; }
+.transcript-empty { color: var(--text-muted); text-align: center; margin-top: 40px; font-size: 13px; line-height: 1.8; }
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-secondary); }
+.sidebar-tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.sidebar-tab { flex: 1; padding: 8px; font-size: 11px; font-weight: 600; text-align: center; cursor: pointer; color: var(--text-muted); background: transparent; border: none; border-bottom: 2px solid transparent; transition: all var(--transition); }
+.sidebar-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.sidebar-tab:hover:not(.active) { color: var(--text-secondary); }
+.tab-count { font-size: 10px; margin-left: 4px; opacity: 0.7; }
+.sidebar-body { flex: 1; overflow-y: auto; padding: 10px; }
+.sidebar-body::-webkit-scrollbar { width: 6px; }
+.sidebar-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.sidebar-empty { color: var(--text-muted); text-align: center; margin-top: 40px; font-size: 12px; }
+
+/* Hint Card */
+.hint-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-left: 3px solid var(--hint-gold); border-radius: var(--radius);
+  padding: 10px 12px; margin-bottom: 8px; animation: slideIn .2s;
+}
+.hint-card .card-header { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; color: var(--hint-gold); }
+.hint-card .card-header .latency { margin-left: auto; font-size: 9px; color: var(--text-muted); font-weight: 400; }
+.hint-card .hint-bullets { list-style: none; padding: 0; }
+.hint-card .hint-bullets li { padding: 3px 0; padding-left: 16px; position: relative; font-size: 12px; line-height: 1.4; color: var(--text-primary); }
+.hint-card .hint-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--hint-gold); font-weight: bold; }
+.hint-card .key-facts { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.hint-card .key-facts .fact { font-size: 11px; color: var(--success); padding: 2px 0; }
+.hint-card .meta-row { display: flex; gap: 10px; margin-top: 6px; font-size: 10px; color: var(--text-muted); }
+.hint-card .question-text { font-size: 11px; color: var(--text-secondary); font-style: italic; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+/* Note Card */
+.note-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 8px; animation: slideIn .2s; }
+.note-card .card-header { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.note-card .card-header .latency { margin-left: auto; font-size: 9px; color: var(--text-muted); }
+.note-card .card-body { font-size: 12px; line-height: 1.5; }
+.note-card .card-body ul { list-style: none; padding: 0; }
+.note-card .card-body li { padding: 2px 0 2px 12px; position: relative; }
+.note-card .card-body li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
+.note-card .card-body .field-label { font-size: 10px; font-weight: 600; color: var(--text-muted); margin-top: 5px; }
+.followup-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--purple); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 8px; animation: slideIn .2s; }
+.followup-card .question { font-size: 12px; font-style: italic; }
+
+/* Bottom Bar */
+.bottombar { padding: 5px 14px; background: var(--bg-secondary); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; font-size: 11px; flex-shrink: 0; flex-wrap: wrap; }
+.bottombar .stat { color: var(--text-muted); }
+.bottombar .stat strong { color: var(--text-secondary); }
+
+/* Settings */
+.settings-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin: 10px; }
+.settings-panel label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.settings-panel textarea { width: 100%; min-height: 60px; resize: vertical; font-size: 12px; margin-bottom: 8px; }
+.settings-panel .hint { font-size: 10px; color: var(--text-muted); margin: -4px 0 8px; }
+.desktop-help { background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius); padding: 14px; margin: 10px; font-size: 11px; }
+.desktop-help code { background: var(--bg-primary); padding: 2px 5px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px; }
+.kb-upload { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.kb-upload input[type=file] { font-size: 11px; }
+.browser-warning { background: #d2991d15; border: 1px solid var(--warning); border-radius: var(--radius); padding: 10px 14px; margin: 10px; font-size: 11px; color: var(--warning); display: none; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 768px) {
+  .main { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .topbar { gap: 4px; padding: 4px 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ========== Top Bar ========== -->
+  <div class="topbar">
+    <div class="logo">🎙 <span>Interview</span> Coach</div>
+    <span id="status-dot" class="status-dot"></span>
+    <span id="status-label" style="font-size:11px;color:var(--text-muted)">Offline</span>
+    <div class="spacer"></div>
+
+    <span class="label-sm">Audio:</span>
+    <div class="mode-selector" id="mode-selector">
+      <button data-mode="tab" class="active">🖥 Tab</button>
+      <button data-mode="mic">🎤 Mic</button>
+      <button data-mode="desktop">🔊 Sys</button>
+    </div>
+
+    <span class="label-sm">Lang:</span>
+    <div class="lang-selector" id="lang-selector">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="pt">PT</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="fr">FR</button>
+    </div>
+
+    <span class="label-sm">View:</span>
+    <div class="view-selector" id="view-selector">
+      <button data-view="interviewer" title="Notes on candidate responses">🎯 Interviewer</button>
+      <button data-view="candidate" title="Answer hints from knowledge base">💡 Candidate</button>
+      <button data-view="both" class="active" title="Both notes and hints">🔀 Both</button>
+    </div>
+
+    <button class="btn-ghost btn-sm" id="btn-test-hint" title="Test: manually fire a hint to check backend→frontend">🧪 Test</button>
+    <button class="btn-ghost btn-sm" id="btn-settings">⚙</button>
+    <button class="btn-primary" id="btn-start">▶ Start</button>
+    <button class="btn-danger" id="btn-stop" disabled>⏹ Stop</button>
+  </div>
+
+  <!-- ========== Main ========== -->
+  <div class="main">
+    <!-- Transcript -->
+    <div class="transcript-panel">
+      <div class="transcript-header">
+        📝 Live Transcript
+        <span id="transcript-lang" style="font-size:10px;color:var(--text-muted);margin-left:auto"></span>
+      </div>
+      <div class="transcript-body" id="transcript-body">
+        <div class="transcript-empty">
+          Click <strong>Start</strong> to begin.<br>
+          <span style="font-size:11px;color:var(--text-muted)">
+            Candidate mode: questions get live answer hints &bull;
+            Interviewer mode: responses get notes & follow-ups
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar (Hints + Notes tabs — completely separated panels) -->
+    <div class="sidebar">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-tab="hints" id="tab-hints">
+          💡 Hints <span class="tab-count" id="hints-count">0</span>
+        </button>
+        <button class="sidebar-tab" data-tab="notes" id="tab-notes">
+          📝 Notes <span class="tab-count" id="notes-count">0</span>
+        </button>
+      </div>
+      <!-- HINTS PANEL — only hint cards render here -->
+      <div class="sidebar-body" id="hints-body">
+        <div class="sidebar-empty" id="hints-empty">
+          💡 Answer hints appear here<br>when the interviewer asks a question.
+        </div>
+      </div>
+      <!-- NOTES PANEL — only note cards render here (hidden by default) -->
+      <div class="sidebar-body" id="notes-body" style="display:none;">
+        <div class="sidebar-empty" id="notes-empty">
+          📝 Notes appear here<br>as the candidate responds.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firefox warning -->
+  <div class="browser-warning" id="firefox-warning">
+    ⚠ Firefox: Tab audio not supported. Use Mic mode or Chrome/Edge.
+  </div>
+
+  <!-- Settings -->
+  <div id="settings-area" style="display:none;">
+    <div class="settings-panel">
+      <label for="job-context">📋 Job Description / Interview Context</label>
+      <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+        <select id="role-selector" style="flex:1;font-size:12px;padding:7px 10px" title="Select a predefined finance role to auto-fill context">
+          <option value="">-- Select a role preset (auto-fills below) --</option>
+        </select>
+        <button class="btn-ghost btn-sm" id="btn-reload-roles" title="Refresh role list">↻</button>
+      </div>
+      <textarea id="job-context" placeholder="Paste job description, candidate role, or any context for the AI...&#10;&#10;Or select a role preset from the dropdown above to auto-fill this field."></textarea>
+      <div class="hint">Select a role preset from the dropdown, or type/paste manually. Auto-saves on selection.</div>
+      <button class="btn-primary btn-sm" id="btn-save-context">Save</button>
+      <button class="btn-ghost btn-sm" id="btn-clear-context" style="margin-left:6px">Clear</button>
+    </div>
+
+    <div class="settings-panel">
+      <label>📚 Knowledge Base</label>
+      <div class="hint">
+        Upload PDFs, DOCX, or text files. The AI searches these to generate answer hints.
+        <br>Status: <strong id="kb-status">Loading...</strong>
+      </div>
+      <div class="kb-upload">
+        <input type="file" id="kb-file-input" accept=".pdf,.docx,.doc,.txt,.md" multiple>
+        <button class="btn-primary btn-sm" id="btn-upload-kb">Upload & Ingest</button>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button class="btn-ghost btn-sm" id="btn-ingest-docs">📂 Ingest docs/ folder</button>
+        <button class="btn-ghost btn-sm" id="btn-clear-kb" style="color:var(--danger)">Clear KB</button>
+      </div>
+      <div class="hint" style="margin-top:8px">
+        Or drop files into <code>documents/</code> folder and click "Ingest docs/ folder"
+      </div>
+    </div>
+
+    <div class="desktop-help" id="desktop-help" style="display:none;">
+      <strong>🔊 Desktop Audio:</strong> run in terminal:<br><br>
+      <code>python backend/desktop_capture.py --language <span id="desktop-lang-code">en</span> --server ws://localhost:8000/ws</code>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottombar">
+    <span class="stat">Utts: <strong id="stat-utterances">0</strong></span>
+    <span class="stat">|</span>
+    <span class="stat">Questions: <strong id="stat-questions">0</strong></span>
+    <span class="stat">|</span>
+    <span class="stat">Avg: <strong id="stat-latency">—</strong></span>
+    <span class="stat">|</span>
+    <span class="stat">KB: <strong id="stat-kb">—</strong></span>
+    <span class="stat">|</span>
+    <span class="stat" id="stat-saved" style="color:var(--success)"></span>
+    <span class="stat" style="margin-left:auto;font-size:10px">v0.3.0</span>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// Interview Coach — Frontend v0.3.0
+// ============================================================
+const WS_URL = `ws://${location.host}/ws`;
+const LANG_NAMES = { en:'English', pt:'Português', es:'Español', fr:'Français' };
+const isFirefox = navigator.userAgent.toLowerCase().includes('firefox');
+
+const state = {
+  ws: null, audioContext: null, audioStream: null, audioWorklet: null,
+  isRecording: false, isConnected: false, isListening: false,
+  mode: 'tab', language: 'en', viewMode: 'both',
+  jobContext: '', roleId: '', partialLines: new Map(),
+  hintCount: 0, noteCount: 0, questionsDetected: 0,
+  stats: { utterances: 0, totalLatency: 0, latencySamples: 0 },
+  sidebarTab: 'hints',
+};
+
+const $ = id => document.getElementById(id);
+
+// ---- WebSocket ----
+function connectWebSocket() {
+  if (state.ws?.readyState === WebSocket.OPEN) return;
+  const ws = new WebSocket(WS_URL);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => { state.isConnected = true; updateStatus('connected', 'Connected'); };
+  ws.onmessage = (e) => { if (!(e.data instanceof ArrayBuffer)) handleMessage(JSON.parse(e.data)); };
+  ws.onclose = () => {
+    state.isConnected = state.isListening = false;
+    updateStatus('disconnected', 'Disconnected');
+    if (state.isRecording) { stopAudioStreams(); state.isRecording = false; updateButtons(); }
+    state.ws = null;
+  };
+  ws.onerror = () => updateStatus('disconnected', 'Error');
+  state.ws = ws;
+}
+
+const send = (msg) => { if (state.ws?.readyState === WebSocket.OPEN) state.ws.send(JSON.stringify(msg)); };
+const sendAudio = (d) => { if (state.ws?.readyState === WebSocket.OPEN && state.isRecording) state.ws.send(d); };
+
+// ---- Message Handler ----
+function handleMessage(msg) {
+  switch (msg.type) {
+    case 'status':
+      state.isListening = msg.state === 'listening';
+      updateStatus(msg.state, msg.state.charAt(0).toUpperCase() + msg.state.slice(1));
+      break;
+    case 'transcript': renderTranscript(msg); break;
+    case 'utterance_end': state.stats.utterances++; $('stat-utterances').textContent = state.stats.utterances; break;
+    case 'speech_started': break;
+
+    // Classification (tells us if it's a question)
+    case 'classification':
+      if (msg.classification === 'interviewer_question') {
+        state.questionsDetected++;
+        $('stat-questions').textContent = state.questionsDetected;
+      }
+      break;
+
+    // Answer Hints — listen for type === "hint" EXACTLY
+    case 'hint':
+      console.log('HINT RECEIVED:', msg.question?.slice(0, 60), '→', msg.answer?.slice(0, 60));
+      addHintCard(msg);
+      break;
+
+    // Notes (existing)
+    case 'notes_start': addNoteCard(msg.utterance_id); break;
+    case 'notes_delta': appendNoteDelta(msg.utterance_id, msg.delta); break;
+    case 'notes_complete': finalizeNoteCard(msg); break;
+    case 'follow_up': addFollowUpCard(msg); break;
+
+    // Per-answer assessments (bullet points with ✅⚠️❓📌)
+    case 'answer_assessment_start': addAssessmentCard(msg.utterance_id); break;
+    case 'answer_assessment_delta': appendAssessmentDelta(msg.utterance_id, msg.delta); break;
+    case 'answer_assessment_complete': finalizeAssessmentCard(msg); break;
+
+    case 'context_set': console.log('Context saved'); break;
+    case 'language_set': updateLangUI(msg.language); break;
+    case 'mode_set': updateViewUI(msg.mode); break;
+
+    // Thinking indicator (server → frontend)
+    case 'thinking':
+      if (msg.active) {
+        $('status-label').textContent = '🧠 Thinking...';
+      } else {
+        $('status-label').textContent = state.isListening ? 'Listening' : 'Connected';
+      }
+      break;
+
+    // Auto-generated periodic notes summary
+    case 'auto_notes_start': addNoteCard(msg.utterance_id); break;
+    case 'auto_notes_delta': appendNoteDelta(msg.utterance_id, msg.delta); break;
+    case 'auto_notes_complete': finalizeNoteCard(msg); break;
+
+    case 'session_ended':
+      updateStatus('connected', 'Done');
+      state.isListening = state.isRecording = false;
+      stopAudioStreams(); updateButtons(); state.partialLines.clear();
+      if (msg.stats?.avg_extraction_latency_ms > 0) $('stat-latency').textContent = `${Math.round(msg.stats.avg_extraction_latency_ms)}ms`;
+      if (msg.saved_to) $('stat-saved').innerHTML = `💾 <strong>${escapeHtml(msg.saved_to)}</strong>`;
+      break;
+
+    case 'error': console.error(msg.message); showError(msg.message); break;
+    case 'pong': break;
+  }
+}
+
+// ---- Transcript Rendering ----
+function renderTranscript(msg) {
+  const empty = document.querySelector('.transcript-empty');
+  if (empty) empty.remove();
+  const speaker = msg.speaker || 'Speaker';
+  if (!msg.is_final) {
+    let line = state.partialLines.get(speaker);
+    if (!line) { line = document.createElement('div'); line.className = 'transcript-line'; $('transcript-body').appendChild(line); state.partialLines.set(speaker, line); }
+    line.textContent = `${speaker}: ${msg.text}`;
+    line.style.color = 'var(--text-muted)';
+  } else {
+    const partial = state.partialLines.get(speaker);
+    const el = partial || document.createElement('div');
+    el.className = 'transcript-line' + (msg.text.trim().endsWith('?') ? ' question-line' : '');
+    el.innerHTML = `<span class="speaker">${escapeHtml(speaker)}:</span> ${escapeHtml(msg.text)}`;
+    el.style.color = '';
+    if (!partial) $('transcript-body').appendChild(el);
+    state.partialLines.delete(speaker);
+  }
+  $('transcript-body').scrollTop = $('transcript-body').scrollHeight;
+}
+
+// ---- Hint Cards ----
+// HINTS container helpers
+function clearHintsEmpty() {
+  const e = $('hints-empty');
+  if (e) e.remove();
+}
+// NOTES container helpers
+function clearNotesEmpty() {
+  const e = $('notes-empty');
+  if (e) e.remove();
+}
+
+// ---- HINT CARDS (→ hints-body only) ----
+// Receives: {type: "hint", question: "...", answer: "..."}
+function addHintCard(msg) {
+  clearHintsEmpty();
+  const card = document.createElement('div');
+  card.className = 'hint-card';
+  card.innerHTML =
+    `<div class="card-header">💡 Answer Hint</div>` +
+    `<div class="card-body">` +
+      `<div class="question-text" style="font-weight:700;font-size:13px;color:var(--text-primary);font-style:normal;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">${escapeHtml(msg.question || '')}</div>` +
+      `<div style="font-size:13px;line-height:1.6;color:var(--text-primary)">${escapeHtml(msg.answer || '')}</div>` +
+    `</div>`;
+  $('hints-body').prepend(card);
+  $('hints-body').scrollTop = 0;
+  state.hintCount++;
+  $('hints-count').textContent = state.hintCount;
+  console.log('HINT CARD RENDERED — hintCount:', state.hintCount);
+}
+
+// ---- NOTE CARDS (→ notes-body only) ----
+function addNoteCard(uid) {
+  clearNotesEmpty();
+  const card = document.createElement('div');
+  card.id = `note-${uid}`; card.className = 'note-card streaming';
+  card.innerHTML = `<div class="card-header">📝 Notes <span class="thinking-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 0.8s infinite;margin-left:4px;vertical-align:middle"></span><span class="latency"></span></div><div class="card-body"><em style="color:var(--text-muted);font-size:11px">Extracting notes…</em></div>`;
+  $('notes-body').prepend(card);
+  $('notes-body').scrollTop = 0;
+}
+function appendNoteDelta(uid, delta) {
+  const card = document.getElementById(`note-${uid}`);
+  if (!card) return;
+  const body = card.querySelector('.card-body');
+  body._raw = (body._raw || '') + delta;
+  body.textContent = body._raw;
+  body.style.color = 'var(--text-secondary)';
+  body.style.fontSize = '11px';
+  body.style.whiteSpace = 'pre-wrap';
+}
+function finalizeNoteCard(msg) {
+  const card = document.getElementById(`note-${msg.utterance_id}`);
+  if (!card) return;
+  card.classList.remove('streaming');
+  const dot = card.querySelector('.thinking-dot');
+  if (dot) dot.remove();
+  const notes = typeof msg.notes === 'string' ? (() => { try { return JSON.parse(msg.notes); } catch(e) { return {}; } })() : (msg.notes || {});
+  if (notes.error) { card.querySelector('.card-body').innerHTML = '<span style="color:var(--text-muted)">Extraction failed.</span>'; return; }
+  const el = card.querySelector('.latency');
+  if (el) el.textContent = `${Math.round(msg.latency_ms || 0)}ms`;
+
+  let html = '';
+  // New format: summary_bullets with ✅⚠️❓📌 prefixes (from auto-notes)
+  if (notes.summary_bullets?.length) {
+    html += '<ul style="list-style:none;padding:0;font-size:12px;line-height:1.6">';
+    notes.summary_bullets.forEach(b => {
+      html += `<li style="padding:3px 0">${escapeHtml(b)}</li>`;
+    });
+    html += '</ul>';
+  }
+  // Original format: structured notes from per-utterance extraction
+  if (notes.key_points?.length) { html += '<ul>'; notes.key_points.forEach(p => html += `<li>${escapeHtml(p)}</li>`); html += '</ul>'; }
+  if (notes.skills_mentioned?.length) { html += '<div class="field-label">🛠 Skills</div>'; html += `<div>${escapeHtml(notes.skills_mentioned.join(', '))}</div>`; }
+  if (notes.experience_details && notes.experience_details !== 'null') { html += '<div class="field-label">💼 Experience</div>'; html += `<div>${escapeHtml(notes.experience_details)}</div>`; }
+  card.querySelector('.card-body').innerHTML = html || '<span style="color:var(--text-muted)">No points extracted.</span>';
+  card.querySelector('.card-body').style.color = ''; card.querySelector('.card-body').style.fontSize = ''; card.querySelector('.card-body').style.whiteSpace = '';
+  state.noteCount++; $('notes-count').textContent = state.noteCount;
+}
+
+// Follow-up cards go to Notes panel (not Hints)
+function addFollowUpCard(msg) {
+  if (!msg.question || msg.question === 'null') return;
+  clearNotesEmpty();
+  const card = document.createElement('div');
+  card.className = 'followup-card';
+  card.innerHTML = `<div class="card-header" style="color:var(--purple);font-size:10px">💡 Follow-up</div><div class="question">"${escapeHtml(msg.question)}"</div>`;
+  $('notes-body').prepend(card);
+  $('notes-body').scrollTop = 0;
+  state.noteCount++; $('notes-count').textContent = state.noteCount;
+}
+
+// ---- ASSESSMENT CARDS (bullet points with ✅⚠️❓📌 → Notes panel) ----
+function addAssessmentCard(uid) {
+  clearNotesEmpty();
+  const card = document.createElement('div');
+  card.id = `assess-${uid}`; card.className = 'note-card streaming';
+  card.innerHTML = `<div class="card-header">📋 Assessment <span class="thinking-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 0.8s infinite;margin-left:4px;vertical-align:middle"></span></div><div class="card-body"><em style="color:var(--text-muted);font-size:11px">Analyzing answer…</em></div>`;
+  $('notes-body').prepend(card);
+  $('notes-body').scrollTop = 0;
+}
+function appendAssessmentDelta(uid, delta) {
+  const card = document.getElementById(`assess-${uid}`);
+  if (!card) return;
+  const body = card.querySelector('.card-body');
+  body._raw = (body._raw || '') + delta;
+  // Render bullets in real-time, recognizing ✅⚠️❓📌 prefixes
+  const lines = body._raw.split('\n').filter(l => l.trim());
+  let html = '<ul style="list-style:none;padding:0;font-size:12px;line-height:1.6">';
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    let icon = '•';
+    if (trimmed.startsWith('✅')) icon = '✅';
+    else if (trimmed.startsWith('⚠️')) icon = '⚠️';
+    else if (trimmed.startsWith('❓')) icon = '❓';
+    else if (trimmed.startsWith('📌')) icon = '📌';
+    html += `<li style="padding:3px 0">${escapeHtml(trimmed)}</li>`;
+  });
+  html += '</ul>';
+  body.innerHTML = html;
+}
+function finalizeAssessmentCard(msg) {
+  const card = document.getElementById(`assess-${msg.utterance_id}`);
+  if (!card) return;
+  card.classList.remove('streaming');
+  const dot = card.querySelector('.thinking-dot');
+  if (dot) dot.remove();
+  const bullets = msg.bullets || [];
+  if (!bullets.length) {
+    card.querySelector('.card-body').innerHTML = '<span style="color:var(--text-muted);font-size:11px">No assessment generated.</span>';
+    return;
+  }
+  let html = '<ul style="list-style:none;padding:0;font-size:12px;line-height:1.6">';
+  bullets.forEach(line => {
+    html += `<li style="padding:3px 0">${escapeHtml(line)}</li>`;
+  });
+  html += '</ul>';
+  card.querySelector('.card-body').innerHTML = html;
+  state.noteCount++; $('notes-count').textContent = state.noteCount;
+}
+
+
+// ---- Audio ----
+async function startAudioCapture() {
+  if (state.mode === 'tab' && isFirefox) { alert('Tab audio not supported in Firefox. Use Mic mode or Chrome/Edge.'); return; }
+  if (state.mode === 'desktop') {
+    state.isRecording = true; updateButtons();
+    send({ type:'start', language:state.language, mode:state.viewMode, job_context:state.jobContext });
+    return;
+  }
+  state.audioContext = new AudioContext({ sampleRate:16000 });
+  let stream;
+  try {
+    if (state.mode === 'tab') {
+      stream = await navigator.mediaDevices.getDisplayMedia({ audio:true, video:{width:1,height:1,frameRate:1} });
+      const t = stream.getAudioTracks()[0];
+      if (!t) throw new Error('No audio track');
+      stream = new MediaStream([t]);
+    } else {
+      stream = await navigator.mediaDevices.getUserMedia({ audio:{ sampleRate:16000, channelCount:1, echoCancellation:false, noiseSuppression:true, autoGainControl:true } });
+    }
+  } catch(e) {
+    alert(`Audio capture failed: ${e.message}`); state.isRecording = false; updateButtons(); return;
+  }
+  state.audioStream = stream;
+  const workletCode = `class AudioProcessor extends AudioWorkletProcessor { process(inputs) { const i=inputs[0]; if(i&&i[0]&&i[0].length){ const f=i[0]; const o=new Int16Array(f.length); for(let j=0;j<f.length;j++){ const s=Math.max(-1,Math.min(1,f[j])); o[j]=s<0?s*0x8000:s*0x7FFF; } this.port.postMessage(o.buffer,[o.buffer]); } return true; } } registerProcessor('ap',AudioProcessor);`;
+  try {
+    const blob = new Blob([workletCode], { type:'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    await state.audioContext.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+    const src = state.audioContext.createMediaStreamSource(stream);
+    const node = new AudioWorkletNode(state.audioContext, 'ap');
+    node.port.onmessage = (e) => { if (state.isRecording) sendAudio(e.data); };
+    src.connect(node); state.audioWorklet = node;
+    state.isRecording = true; updateButtons();
+    send({ type:'start', language:state.language, mode:state.viewMode, job_context:state.jobContext });
+  } catch(e) {
+    console.warn('Worklet failed, fallback:', e);
+    const src = state.audioContext.createMediaStreamSource(stream);
+    const p = state.audioContext.createScriptProcessor(2048,1,1);
+    p.onaudioprocess = (ev) => { if(!state.isRecording)return; const f=ev.inputBuffer.getChannelData(0); const o=new Int16Array(f.length); for(let i=0;i<f.length;i++){const s=Math.max(-1,Math.min(1,f[i]));o[i]=s<0?s*0x8000:s*0x7FFF;} sendAudio(o.buffer); };
+    src.connect(p); p.connect(state.audioContext.destination); state.audioWorklet = p;
+    state.isRecording = true; updateButtons();
+    send({ type:'start', language:state.language, mode:state.viewMode, job_context:state.jobContext });
+  }
+}
+function stopAudioStreams() {
+  if (state.audioWorklet) { try { if (state.audioWorklet.port) state.audioWorklet.port.onmessage = null; state.audioWorklet.disconnect(); } catch(e){} state.audioWorklet = null; }
+  if (state.audioStream) { state.audioStream.getTracks().forEach(t=>t.stop()); state.audioStream = null; }
+  if (state.audioContext) { state.audioContext.close().catch(()=>{}); state.audioContext = null; }
+}
+function stopAudioCapture() { state.isRecording = false; stopAudioStreams(); send({type:'stop'}); updateButtons(); updateStatus('connected','Stopped'); }
+
+// ---- KB Operations ----
+async function refreshKBStatus() {
+  try {
+    const r = await fetch('/kb/stats'); const d = await r.json();
+    $('stat-kb').textContent = `${d.total_chunks || 0} chunks`;
+    if (d.error) {
+      $('kb-status').innerHTML = `<span style="color:var(--danger)">Error: ${escapeHtml(d.error)}</span>`;
+    } else {
+      $('kb-status').textContent = `${d.total_chunks||0} chunks from ${d.unique_documents||0} docs: ${(d.document_names||[]).join(', ') || 'none'}${d.total_chunks > 0 ? '' : ' — Upload a PDF/DOCX/TXT to get started.'}`;
+    }
+  } catch(e) { $('stat-kb').textContent = 'offline'; }
+}
+async function uploadFiles(files) {
+  let ok = 0, fail = 0;
+  for (const f of files) {
+    const form = new FormData(); form.append('file', f);
+    try {
+      const r = await fetch('/kb/ingest-file', { method:'POST', body:form });
+      const d = await r.json();
+      if (d.chunks_added > 0) {
+        console.log(`Ingested ${f.name}: ${d.chunks_added} chunks`);
+        ok++;
+      } else {
+        const reason = d.diagnostic || 'Unknown error — check server logs';
+        console.warn(`FAILED: ${f.name} — ${reason}`);
+        showError(`${f.name}: ${reason}`);
+        fail++;
+      }
+    } catch(e) {
+      console.error(`Upload failed: ${f.name}`, e);
+      showError(`${f.name}: Upload failed — ${e.message}`);
+      fail++;
+    }
+  }
+  refreshKBStatus();
+  if (ok > 0) showError(`${ok} file(s) ingested successfully.`, 'success');
+}
+
+// ---- Role Selector ----
+async function loadRoles() {
+  try {
+    const r = await fetch('/roles'); const d = await r.json();
+    const sel = $('role-selector');
+    // Preserve selected value
+    const current = sel.value || state.roleId;
+    sel.innerHTML = '<option value="">-- Select a role preset (auto-fills below) --</option>';
+    // Group by category
+    const cats = {};
+    (d.roles||[]).forEach(role => {
+      if (!cats[role.category]) cats[role.category] = [];
+      cats[role.category].push(role);
+    });
+    for (const [cat, roles] of Object.entries(cats)) {
+      const og = document.createElement('optgroup');
+      og.label = cat;
+      roles.forEach(role => {
+        const opt = document.createElement('option');
+        opt.value = role.id; opt.textContent = role.label;
+        if (role.id === current) opt.selected = true;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    }
+    if (current && sel.value !== current) sel.value = current;
+  } catch(e) { console.warn('Role list load failed:', e); }
+}
+
+async function selectRole(roleId) {
+  if (!roleId) return;
+  state.roleId = roleId;
+  localStorage.setItem('iv-role', roleId);
+  try {
+    const r = await fetch(`/roles/${roleId}`);
+    const d = await r.json();
+    if (d.job_context) {
+      $('job-context').value = d.job_context;
+      state.jobContext = d.job_context;
+      localStorage.setItem('iv-context', d.job_context);
+      // Auto-save to server
+      await fetch('/context', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({job_context:d.job_context}) });
+      send({type:'set_context', job_context:d.job_context});
+      console.log(`Role "${roleId}" loaded and auto-saved (${d.job_context.length} chars)`);
+    }
+  } catch(e) { console.error('Role context load failed:', e); }
+}
+
+// ---- UI ----
+function updateStatus(cls, label) { $('status-dot').className = `status-dot ${cls}`; $('status-label').textContent = label; }
+function updateButtons() { $('btn-start').disabled = state.isRecording; $('btn-stop').disabled = !state.isRecording; }
+function updateLangUI(lang) { const n = LANG_NAMES[lang]||lang; $('transcript-lang').textContent = n; }
+function updateViewUI(mode) { state.viewMode = mode; $('view-selector').querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.view===mode)); }
+function showError(msg, kind) {
+  const color = kind === 'success' ? 'var(--success)' : 'var(--danger)';
+  const label = kind === 'success' ? '✅ Done' : '⚠ Error';
+  const el = document.createElement('div');
+  el.className = 'note-card';
+  el.style.borderLeftColor = color;
+  el.innerHTML = `<div class="card-header" style="color:${color}">${label}</div><div class="card-body" style="font-size:11px">${escapeHtml(msg)}</div>`;
+  // Errors go to Notes panel (not Hints)
+  clearNotesEmpty();
+  $('notes-body').prepend(el);
+}
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
+
+// ---- Event Bindings ----
+$('btn-start').onclick = async () => {
+  connectWebSocket();
+  const t = Date.now(); while (!state.isConnected && Date.now()-t < 3000) await new Promise(r=>setTimeout(r,100));
+  if (!state.isConnected) { alert('Cannot connect. Run: python -m backend.server'); return; }
+  await startAudioCapture();
+};
+$('btn-stop').onclick = stopAudioCapture;
+
+// Sidebar tabs
+$('tab-hints').onclick = () => {
+  state.sidebarTab = 'hints';
+  $('tab-hints').classList.add('active'); $('tab-notes').classList.remove('active');
+  $('hints-body').style.display = ''; $('notes-body').style.display = 'none';
+};
+$('tab-notes').onclick = () => {
+  state.sidebarTab = 'notes';
+  $('tab-notes').classList.add('active'); $('tab-hints').classList.remove('active');
+  $('notes-body').style.display = ''; $('hints-body').style.display = 'none';
+};
+
+// Mode selector
+$('mode-selector').querySelectorAll('button').forEach(b => b.onclick = () => {
+  if (state.isRecording) { alert('Stop first.'); return; }
+  $('mode-selector').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); state.mode = b.dataset.mode;
+  $('desktop-help').style.display = state.mode==='desktop'?'block':'none';
+  $('firefox-warning').style.display = (state.mode==='tab'&&isFirefox)?'block':'none';
+  localStorage.setItem('iv-mode', state.mode);
+});
+
+// Language selector
+$('lang-selector').querySelectorAll('button').forEach(b => b.onclick = () => {
+  state.language = b.dataset.lang;
+  $('lang-selector').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.lang===state.language));
+  $('desktop-lang-code').textContent = state.language;
+  if (state.isRecording) send({type:'set_language', language:state.language});
+  localStorage.setItem('iv-lang', state.language);
+});
+
+// View selector
+$('view-selector').querySelectorAll('button').forEach(b => b.onclick = () => {
+  state.viewMode = b.dataset.view;
+  $('view-selector').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.view===state.viewMode));
+  if (state.isRecording) send({type:'set_mode', mode:state.viewMode});
+  localStorage.setItem('iv-view', state.viewMode);
+});
+
+// Settings
+// Role selector
+$('role-selector').onchange = () => { const id = $('role-selector').value; if (id) selectRole(id); };
+$('btn-reload-roles').onclick = () => loadRoles();
+
+// Test hint button — fires a fake question to isolate backend→frontend
+$('btn-test-hint').onclick = async () => {
+  const question = prompt('Test question to send to backend:', 'Walk me through a DCF model');
+  if (!question) return;
+  try {
+    const r = await fetch('/test-hint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, mode: state.viewMode || 'candidate' }),
+    });
+    const d = await r.json();
+    console.log('Test hint result:', d);
+    if (d.status === 'sent') {
+      showError(`Test hint sent! Check the Hints panel. (${d.latency_ms}ms)`, 'success');
+    } else if (d.status === 'no_active_session') {
+      showError('No active session. Click Start first, then try the test.');
+    } else {
+      showError(`Test failed: ${d.error || d.status}`);
+    }
+  } catch (e) {
+    showError(`Test request failed: ${e.message}`);
+  }
+};
+
+$('btn-settings').onclick = () => {
+  const v = $('settings-area').style.display !== 'none';
+  $('settings-area').style.display = v?'none':'block';
+  $('desktop-help').style.display = (!v && state.mode==='desktop')?'block':'none';
+  $('desktop-lang-code').textContent = state.language;
+  if (!v) { refreshKBStatus(); loadRoles(); }
+};
+$('btn-save-context').onclick = async () => {
+  state.jobContext = $('job-context').value.trim();
+  localStorage.setItem('iv-context', state.jobContext);
+  // Save via REST (works before recording) AND WebSocket (works during recording)
+  try {
+    await fetch('/context', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({job_context:state.jobContext}) });
+  } catch(e) { console.warn('REST context save failed, trying WS:', e); }
+  send({type:'set_context', job_context:state.jobContext});
+};
+$('btn-clear-context').onclick = async () => {
+  $('job-context').value = ''; state.jobContext = '';
+  localStorage.removeItem('iv-context');
+  try { await fetch('/context', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({job_context:''}) }); } catch(e) {}
+  send({type:'set_context', job_context:''});
+};
+$('btn-upload-kb').onclick = () => { const files = $('kb-file-input').files; if (files.length) uploadFiles(files); };
+$('btn-ingest-docs').onclick = async () => { try { await fetch('/kb/ingest-directory', {method:'POST'}); refreshKBStatus(); } catch(e) { console.error(e); } };
+$('btn-clear-kb').onclick = async () => { if (confirm('Clear entire knowledge base?')) { await fetch('/kb/clear', {method:'POST'}); refreshKBStatus(); } };
+
+// ---- Init ----
+async function init() {
+  // Load context from REST first (server-side persistence), fall back to localStorage
+  try {
+    const r = await fetch('/context');
+    const d = await r.json();
+    if (d.job_context) {
+      state.jobContext = d.job_context;
+      $('job-context').value = d.job_context;
+      localStorage.setItem('iv-context', d.job_context);
+    } else {
+      state.jobContext = localStorage.getItem('iv-context') || '';
+      $('job-context').value = state.jobContext;
+    }
+  } catch(e) {
+    state.jobContext = localStorage.getItem('iv-context') || '';
+    $('job-context').value = state.jobContext;
+  }
+  const sm = localStorage.getItem('iv-mode'); if (sm) { state.mode = sm; $('mode-selector').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===sm)); }
+  const sl = localStorage.getItem('iv-lang'); if (sl) { state.language = sl; $('lang-selector').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.lang===sl)); }
+  const sv = localStorage.getItem('iv-view'); if (sv) { state.viewMode = sv; $('view-selector').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.view===sv)); }
+  $('firefox-warning').style.display = (state.mode==='tab'&&isFirefox)?'block':'none';
+  // Restore saved role
+  const savedRole = localStorage.getItem('iv-role');
+  if (savedRole) state.roleId = savedRole;
+
+  updateButtons(); refreshKBStatus(); loadRoles(); connectWebSocket();
+  setInterval(() => { if (state.ws?.readyState===WebSocket.OPEN) send({type:'ping'}); }, 25000);
+}
+init();
+</script>
+</body>
+</html>

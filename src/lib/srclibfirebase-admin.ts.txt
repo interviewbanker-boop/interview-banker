@@ -1,0 +1,51 @@
+// src/lib/firebase-admin.ts
+import * as admin from 'firebase-admin';
+
+let initialized = false;
+
+export async function initializeAdmin() {
+  if (initialized) return admin;
+
+  try {
+    // Initialize with Application Default Credentials
+    // No service account file needed - uses gcloud auth
+    admin.initializeApp({
+      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    });
+
+    initialized = true;
+    console.log('✓ Firebase Admin initialized with Application Default Credentials');
+    return admin;
+  } catch (error) {
+    console.error('✗ Firebase Admin initialization error:', error);
+    throw error;
+  }
+}
+
+// Export database references
+export async function getFirestore() {
+  await initializeAdmin();
+  return admin.firestore();
+}
+
+export async function getAuth() {
+  await initializeAdmin();
+  return admin.auth();
+}
+
+export async function getStorage() {
+  await initializeAdmin();
+  return admin.storage();
+}
+
+// Helper function for API routes
+export async function verifyIdToken(token: string) {
+  try {
+    const auth = await getAuth();
+    const decodedToken = await auth.verifyIdToken(token);
+    return decodedToken;
+  } catch (error) {
+    console.error('Token verification error:', error);
+    return null;
+  }
+}

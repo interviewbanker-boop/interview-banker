@@ -1,0 +1,39 @@
+Interview Notes — Session 2026-06-21_18-25-39
+Language: English
+Mode: both
+Utterances: 0
+Questions detected: 0
+============================================================
+
+Context:
+ROLE: M&A Associate at Santander Corporate & Investment Banking
+
+OVERVIEW:
+Santander CIB is a mid-market focused investment bank with strong European and Latin American connectivity. The M&A Associate sits within the Advisory team and supports senior bankers in originating and executing M&A transactions across sectors. Santander's M&A practice punches above its weight in cross-border deals between Europe and the Americas, particularly in financial services, infrastructure, energy, and telecom. The firm has been aggressively growing its US presence and typically competes with BBVA, BNP Paribas, and Societe Generale for mid-market mandates.
+
+KEY TECHNICAL SKILLS ASSESSED:
+- DCF, LBO, and accretion/dilution modeling — you MUST show proficiency in building 3-statement models from scratch
+- Comparable company analysis and precedent transaction analysis
+- Understanding of mid-market deal dynamics (EBITDA $50M-$500M) vs. large-cap
+- Cross-border M&A mechanics: FX considerations, regulatory approvals (CFIUS, EU Commission), tax structuring
+- Buy-side vs. sell-side process management and CIM preparation
+- Knowledge of Santander's sector verticals: FIG, Infrastructure, Energy, TMT
+
+LIKELY INTERVIEW TOPICS:
+- Walk me through a DCF with mid-cap assumptions
+- How would you value a cross-border target with different tax regimes?
+- Explain the accretion/dilution impact of a stock vs. cash deal
+- What are the key considerations in a sell-side mandate for a family-owned business?
+- How do you think about WACC for a Latin American infrastructure asset?
+- Tell me about a deal you worked on and your specific contributions
+- How would you approach an unsolicited bid defense?
+
+EVALUATION CRITERIA:
+- Technical precision: models must be error-free under pressure
+- Cross-border sophistication: understanding of multi-jurisdiction deals
+- Client communication: ability to distill complex analyses for mid-market clients
+- Cultural fit: Santander values relationship-orientation and long-term thinking
+- Language skills: Spanish, Portuguese, or French are significant advantages
+
+----------------------------------------
+

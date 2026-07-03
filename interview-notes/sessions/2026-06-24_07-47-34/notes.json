@@ -1,0 +1,1409 @@
+{
+  "session_id": "2026-06-24_07-47-34",
+  "language": "en",
+  "mode": "both",
+  "notes": [
+    {
+      "utterance_id": "utt_1",
+      "utterance_text": "K. And let's say that you use the leverage free cash",
+      "notes": {
+        "key_points": [
+          "Candidate began discussing use of levered free cash flow in valuation context"
+        ],
+        "skills_mentioned": [
+          "Levered free cash flow analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "When you use levered free cash flow, are you discounting to equity value or enterprise value, and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 2172.0
+    },
+    {
+      "utterance_id": "utt_2",
+      "utterance_text": "flow rather than the unlevered free cash flow in your DCF.",
+      "notes": {
+        "key_points": [
+          "Interviewer posed hypothetical: using Levered FCF instead of Unlevered FCF in DCF"
+        ],
+        "skills_mentioned": [
+          "DCF modeling",
+          "Levered vs. Unlevered Free Cash Flow analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What would be the impact on your valuation output if you used Levered FCF instead of Unlevered FCF?",
+        "flag": "gap"
+      },
+      "latency_ms": 1547.0
+    },
+    {
+      "utterance_id": "utt_3",
+      "utterance_text": "Would be the effect of doing so? The effect of doing so would calculate your cost of",
+      "notes": {
+        "key_points": [
+          "Using levered free cash flow instead of unlevered FCF in DCF would affect cost of equity calculation",
+          "Response incomplete — candidate began explaining effect but did not finish"
+        ],
+        "skills_mentioned": [
+          "DCF modeling",
+          "Levered vs. unlevered free cash flow analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you complete that thought — what specifically happens to the cost of equity or discount rate when you use levered FCF instead of unlevered?",
+        "flag": "gap"
+      },
+      "latency_ms": 2250.0
+    },
+    {
+      "utterance_id": "utt_4",
+      "utterance_text": "equity and the free cash flows",
+      "notes": {
+        "key_points": [
+          "Candidate began to explain effect of using levered free cash flow in DCF",
+          "Response incomplete — trailed off mid-sentence"
+        ],
+        "skills_mentioned": [
+          "Levered free cash flow analysis",
+          "Cost of equity calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You started to explain the effect of using levered FCF instead of unlevered FCF — can you complete that thought? What happens to your valuation?",
+        "flag": "gap"
+      },
+      "latency_ms": 1797.0
+    },
+    {
+      "utterance_id": "utt_5",
+      "utterance_text": "free cash flows would give you your cost of equity, say",
+      "notes": {
+        "key_points": [
+          "Levered free cash flow used in DCF would require cost of equity as discount rate",
+          "Levered FCF calculation involves free cash flows and cost of equity"
+        ],
+        "skills_mentioned": [
+          "DCF modeling",
+          "Levered vs. unlevered free cash flow analysis",
+          "Cost of equity calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of when you'd choose levered FCF over unlevered FCF in a mid-market deal, and how you'd calculate the cost of equity for that scenario?",
+        "flag": "gap"
+      },
+      "latency_ms": 2031.0
+    },
+    {
+      "utterance_id": "utt_6",
+      "utterance_text": "you're effectively repaying your debt back through interest payments.",
+      "notes": {
+        "key_points": [
+          "Debt repayment occurs through interest payments over time",
+          "Levered vs. unlevered FCF distinction affects valuation approach"
+        ],
+        "skills_mentioned": [
+          "DCF modeling",
+          "Levered free cash flow analysis",
+          "Unlevered free cash flow analysis",
+          "Cost of equity calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "When you use levered FCF in a DCF, how do you adjust the discount rate, and what happens to your terminal value calculation?",
+        "flag": "gap"
+      },
+      "latency_ms": 1829.0
+    },
+    {
+      "utterance_id": "utt_7",
+      "utterance_text": "So you mentioned that for public companies, you would use WACC as the discount rate.",
+      "notes": {
+        "key_points": [
+          "For public companies, WACC is used as the discount rate in DCF analysis"
+        ],
+        "skills_mentioned": [
+          "DCF valuation",
+          "WACC calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "That's correct. How would your approach differ for a private mid-market company where you can't directly observe a market beta?",
+        "flag": null
+      },
+      "latency_ms": 1563.0
+    },
+    {
+      "utterance_id": "utt_8",
+      "utterance_text": "What would you use for private companies? So for a private company, it's",
+      "notes": {
+        "key_points": [
+          "Candidate was asked about discount rate methodology for private company valuations",
+          "Response incomplete — candidate began answering but did not finish the statement"
+        ],
+        "skills_mentioned": [
+          "WACC (Weighted Average Cost of Capital)",
+          "DCF valuation",
+          "Cost of equity calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "For private companies, do you adjust WACC differently than for public companies, or do you use a different discount rate approach entirely?",
+        "flag": "gap"
+      },
+      "latency_ms": 1672.0
+    },
+    {
+      "utterance_id": "utt_9",
+      "utterance_text": "fairly difficult to use WACC based on the idea that",
+      "notes": {
+        "key_points": [
+          "For private companies, using WACC is fairly difficult"
+        ],
+        "skills_mentioned": [
+          "WACC calculation",
+          "DCF valuation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What approach would you use instead of WACC to discount cash flows for a private company?",
+        "flag": "gap"
+      },
+      "latency_ms": 1844.0
+    },
+    {
+      "utterance_id": "utt_11",
+      "utterance_text": "capitalization in a private market. And so",
+      "notes": {
+        "key_points": [
+          "Private companies lack market capitalization data for WACC calculation",
+          "Difficulty using WACC for private company valuation due to missing market data"
+        ],
+        "skills_mentioned": [
+          "WACC (Weighted Average Cost of Capital)",
+          "DCF valuation methodology"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "How do you typically adjust or estimate WACC components when valuing a private company without public market comparables?",
+        "flag": "gap"
+      },
+      "latency_ms": 1734.0
+    },
+    {
+      "utterance_id": "utt_10",
+      "utterance_text": "there is no private market or there is no market",
+      "notes": {
+        "key_points": [
+          "For private companies, no private market or market exists to reference for valuation"
+        ],
+        "skills_mentioned": [
+          "WACC discount rate application",
+          "Cost of equity calculation",
+          "DCF valuation methodology"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "How do you then determine an appropriate discount rate for a private company DCF if market comparables aren't available?",
+        "flag": "gap"
+      },
+      "latency_ms": 5812.0
+    },
+    {
+      "utterance_id": "utt_12",
+      "utterance_text": "typically, the best way to use a discounted rate in a in private markets",
+      "notes": {
+        "key_points": [
+          "Private companies lack market capitalization data, making WACC difficult to apply",
+          "Discounted rate methodology differs between public and private markets",
+          "Speaker was beginning to explain best practice for private market discount rates"
+        ],
+        "skills_mentioned": [
+          "DCF valuation",
+          "WACC calculation",
+          "Private market valuation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You were about to explain the best approach for discount rates in private markets — what method do you typically use, and how does it differ from WACC?",
+        "flag": "gap"
+      },
+      "latency_ms": 2718.0
+    },
+    {
+      "utterance_id": "utt_13",
+      "utterance_text": "is to either run it through an auditor, or to take a",
+      "notes": {
+        "key_points": [
+          "Private companies lack market capitalization data, making WACC difficult to apply",
+          "Alternative approaches: run valuation through auditor or use alternative method (incomplete statement)"
+        ],
+        "skills_mentioned": [
+          "WACC calculation",
+          "DCF valuation for private markets"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You mentioned running it through an auditor or taking an alternative approach — can you complete that thought on what the alternative method would be?",
+        "flag": "gap"
+      },
+      "latency_ms": 1938.0
+    },
+    {
+      "utterance_id": "utt_14",
+      "utterance_text": "public market comparable and to use the WAC that they use.",
+      "notes": {
+        "key_points": [
+          "Private companies lack market capitalization and Beta for WACC calculation",
+          "Best practice: use public market comparables' WACC for private company DCF",
+          "Alternative approach: run discount rate through auditor or valuation specialist"
+        ],
+        "skills_mentioned": [
+          "WACC calculation",
+          "DCF valuation",
+          "Comparable company analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You mentioned using public comps' WACC for private companies — how would you adjust that WACC if the private target operates in a different geography or has materially different leverage than the public comparables?",
+        "flag": null
+      },
+      "latency_ms": 2093.0
+    },
+    {
+      "utterance_id": "utt_15",
+      "utterance_text": "And you can find that through some of the their public filings.",
+      "notes": {
+        "key_points": [
+          "WACC for private market valuations can be sourced from public market comparables",
+          "Public filings are a resource for finding comparable company WACC data"
+        ],
+        "skills_mentioned": [
+          "DCF valuation",
+          "WACC calculation",
+          "Public company research/filings analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "When you're building a DCF for a private mid-market target, walk me through how you'd specifically adjust the WACC you pull from public comps to account for size and liquidity differences.",
+        "flag": null
+      },
+      "latency_ms": 2218.0
+    },
+    {
+      "utterance_id": "utt_16",
+      "utterance_text": "What does beta mean intuitively?",
+      "notes": {
+        "key_points": [
+          "Beta measures expected return and expected risk in CAPM",
+          "Higher beta indicates higher potential return but also more risk",
+          "For private market valuations, best practice is to use public market comparables' WACC",
+          "Can source public company WACC from public filings",
+          "Alternative approach: run valuation through auditor for private market discounting"
+        ],
+        "skills_mentioned": [
+          "DCF modeling",
+          "CAPM (Capital Asset Pricing Model)",
+          "WACC calculation",
+          "Comparable company analysis",
+          "Private market valuation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "How would you adjust beta or WACC when valuing a mid-market target in Latin America versus Europe, given different market conditions?",
+        "flag": null
+      },
+      "latency_ms": 2625.0
+    },
+    {
+      "utterance_id": "utt_17",
+      "utterance_text": "Intuitively, beta is measuring a stock",
+      "notes": {
+        "key_points": [
+          "Beta measures a stock's sensitivity to market movements"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you complete that thought on what beta measures and how it applies to cost of equity?",
+        "flag": "gap"
+      },
+      "latency_ms": 1203.0
+    },
+    {
+      "utterance_id": "utt_18",
+      "utterance_text": "prices volatility against",
+      "notes": {
+        "key_points": [
+          "Beta measures stock price volatility against market"
+        ],
+        "skills_mentioned": [
+          "WACC calculation",
+          "Public market comparable analysis",
+          "Auditor review process"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": "What does beta mean intuitively?",
+        "follow_up_suggested": "Can you walk through how you'd calculate beta for a mid-market company that doesn't have public comparables?",
+        "flag": "gap"
+      },
+      "latency_ms": 1640.0
+    },
+    {
+      "utterance_id": "utt_19",
+      "utterance_text": "the volatility of the market. Got it.",
+      "notes": {
+        "key_points": [
+          "Beta measures stock price volatility against market volatility",
+          "Can source beta from public company filings for WACC calculation"
+        ],
+        "skills_mentioned": [
+          "WACC calculation",
+          "Public company comparable analysis",
+          "Financial statement analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Walk me through how you'd actually calculate WACC for a mid-market target that doesn't have public comparables with reliable beta data.",
+        "flag": null
+      },
+      "latency_ms": 1562.0
+    },
+    {
+      "utterance_id": "utt_20",
+      "utterance_text": "Okay. Awesome. So we finished the finance portion. I wanna move",
+      "notes": {
+        "key_points": [
+          "Candidate completed finance portion of interview",
+          "Interviewer transitioning to next topic"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What topic would you like to cover next?",
+        "flag": null
+      },
+      "latency_ms": 1109.0
+    },
+    {
+      "utterance_id": "utt_21",
+      "utterance_text": "on to the equity value based interview questions.",
+      "notes": {
+        "key_points": [
+          "Candidate demonstrated understanding of beta as stock price volatility relative to market volatility",
+          "Finance portion of interview completed",
+          "Transitioning to equity value based interview questions"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Walk me through how you'd calculate cost of equity using CAPM for a mid-market target in Latin America.",
+        "flag": null
+      },
+      "latency_ms": 1625.0
+    },
+    {
+      "utterance_id": "utt_22",
+      "utterance_text": "And let's just start with the first one, which is what is the formula for enterprise value?",
+      "notes": {
+        "key_points": [
+          "Candidate demonstrated understanding of beta as measure of stock price volatility relative to market volatility",
+          "Finance portion of interview completed",
+          "Moving to equity value-based interview questions",
+          "Question posed: formula for enterprise value"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Walk me through the enterprise value formula step-by-step and explain each component.",
+        "flag": null
+      },
+      "latency_ms": 1563.0
+    },
+    {
+      "utterance_id": "utt_23",
+      "utterance_text": "Formula for enterprise value is calculated",
+      "notes": {
+        "key_points": [
+          "Candidate began stating enterprise value formula but response was incomplete/cut off"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you complete that thought? Walk me through the full enterprise value formula and any adjustments needed for a mid-market target.",
+        "flag": "gap"
+      },
+      "latency_ms": 1953.0
+    },
+    {
+      "utterance_id": "utt_24",
+      "utterance_text": "by market capitalization plus debt plus",
+      "notes": {
+        "key_points": [
+          "Enterprise value formula: market capitalization plus debt plus [incomplete response]"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What other components complete the enterprise value formula? (e.g., preferred stock, minority interest, less cash)",
+        "flag": "gap"
+      },
+      "latency_ms": 2516.0
+    },
+    {
+      "utterance_id": "utt_25",
+      "utterance_text": "preferred stock, plus minority interest, minus cash.",
+      "notes": {
+        "key_points": [
+          "Enterprise Value = Market Cap + Debt + Preferred Stock + Minority Interest - Cash",
+          "Candidate provided complete EV formula without hesitation"
+        ],
+        "skills_mentioned": [
+          "Enterprise Value calculation",
+          "Financial valuation fundamentals"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Walk me through why we add preferred stock and minority interest separately rather than including them in market cap.",
+        "flag": null
+      },
+      "latency_ms": 1625.0
+    },
+    {
+      "utterance_id": "utt_26",
+      "utterance_text": "Why do we look at both enterprise value and equity value?",
+      "notes": {
+        "key_points": [
+          "Enterprise value shows what acquirer actually pays for a company",
+          "Equity value represents value attributable to shareholders only",
+          "Enterprise value is more relevant for M&A transactions than equity value",
+          "Enterprise value includes debt, preferred stock, minority interest; excludes cash",
+          "Both metrics needed for complete valuation picture"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Equity value analysis",
+          "M&A valuation methodology"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Walk me through how you'd calculate enterprise value for a mid-market target with significant debt and minority stakes — what adjustments would you make?",
+        "flag": null
+      },
+      "latency_ms": 2594.0
+    },
+    {
+      "utterance_id": "utt_27",
+      "utterance_text": "So the reason we look at enterprise value and equity value is because equity value is a",
+      "notes": {
+        "key_points": [
+          "Candidate correctly stated EV formula: market cap + debt + preferred stock + minority interest - cash",
+          "Response to 'why look at both EV and equity value' was incomplete/cut off mid-sentence"
+        ],
+        "skills_mentioned": [
+          "Enterprise Value calculation",
+          "Equity Value analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You started explaining why we look at both EV and equity value — can you finish that thought? What's the key difference in what each metric tells us?",
+        "flag": "gap"
+      },
+      "latency_ms": 2125.0
+    },
+    {
+      "utterance_id": "utt_28",
+      "utterance_text": "attributed only to shareholders who own equity.",
+      "notes": {
+        "key_points": [
+          "Equity value is attributed only to shareholders who own equity",
+          "Enterprise value and equity value are both analyzed for different perspectives"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Equity value analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of when you'd use equity value versus enterprise value in a valuation analysis?",
+        "flag": null
+      },
+      "latency_ms": 1813.0
+    },
+    {
+      "utterance_id": "utt_29",
+      "utterance_text": "If you were to bring in debt holders, debt holders plus equity would get you to enterprise value, which would represent the value of the entire",
+      "notes": {
+        "key_points": [
+          "Equity value attributed only to shareholders who own equity",
+          "Debt holders plus equity holders together represent enterprise value",
+          "Enterprise value represents value of entire firm (all claimants)"
+        ],
+        "skills_mentioned": [
+          "Enterprise Value calculation",
+          "Equity Value calculation",
+          "Capital structure analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of how you'd calculate enterprise value for a mid-market acquisition, including how you'd treat debt and cash?",
+        "flag": null
+      },
+      "latency_ms": 2344.0
+    },
+    {
+      "utterance_id": "utt_30",
+      "utterance_text": "firm. And then could a company have a negative equity value?",
+      "notes": {
+        "key_points": [
+          "Equity value attributed only to shareholders who own equity",
+          "Debt holders plus equity holders together represent enterprise value",
+          "Enterprise value represents value of entire firm",
+          "Candidate asked whether company can have negative equity value"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Equity value calculation",
+          "Capital structure analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": "Could a company have a negative equity value?",
+        "follow_up_suggested": "You mentioned negative equity value — can you walk through a specific scenario where that might occur, such as in an LBO with dividend recaps?",
+        "flag": null
+      },
+      "latency_ms": 2453.0
+    },
+    {
+      "utterance_id": "utt_31",
+      "utterance_text": "And if so, what would that mean? No. A company cannot have a negative equity value.",
+      "notes": {
+        "key_points": [
+          "Company cannot have negative equity value",
+          "Equity value attributed only to shareholders",
+          "Debt holders + equity = enterprise value (entire firm value)",
+          "Enterprise value represents value of entire firm"
+        ],
+        "skills_mentioned": [
+          "Enterprise value analysis",
+          "Equity value analysis",
+          "Capital structure understanding"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You explained why equity value can't be negative — can you walk through a scenario where a company might have negative enterprise value, and how that would affect your valuation approach?",
+        "flag": null
+      },
+      "latency_ms": 2000.0
+    },
+    {
+      "utterance_id": "utt_32",
+      "utterance_text": "Because you cannot have a negative shares outstanding, and you also cannot have a negative share price.",
+      "notes": {
+        "key_points": [
+          "Negative equity value impossible due to non-negative shares outstanding and share price",
+          "Correctly distinguished equity value (shareholders only) from enterprise value (debt + equity)"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Given that understanding, how would you explain negative shareholders' equity in an LBO context where it's actually common?",
+        "flag": null
+      },
+      "latency_ms": 2187.0
+    },
+    {
+      "utterance_id": "utt_33",
+      "utterance_text": "And can a company's enterprise value ever be negative?",
+      "notes": {
+        "key_points": [
+          "Enterprise value can be negative",
+          "Occurs with extremely large cash balances or very low market cap",
+          "Seen in companies near bankruptcy or financial institutions",
+          "Equity value cannot be negative (no negative shares or share price)"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Equity value analysis",
+          "Financial valuation concepts"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of when you'd encounter negative enterprise value in a mid-market M&A context, and how that would affect deal structuring?",
+        "flag": null
+      },
+      "latency_ms": 2391.0
+    },
+    {
+      "utterance_id": "utt_34",
+      "utterance_text": "Yes. The reason why a company's enterprise value can be negative",
+      "notes": {
+        "key_points": [
+          "Enterprise value can be negative",
+          "Reason for negative EV: extremely large cash balance or extremely low market cap",
+          "Common in companies on brink of bankruptcy or financial institutions"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Valuation mechanics"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of when you'd encounter negative enterprise value in a mid-market M&A context, and how that would affect deal structuring?",
+        "flag": null
+      },
+      "latency_ms": 2266.0
+    },
+    {
+      "utterance_id": "utt_35",
+      "utterance_text": "is because as I mentioned before, as part of the formula, you subtract cash.",
+      "notes": {
+        "key_points": [
+          "Enterprise value can be negative because cash is subtracted in the formula",
+          "Negative EV occurs when liabilities exceed assets plus cash adjustments"
+        ],
+        "skills_mentioned": [
+          "DCF valuation mechanics",
+          "Enterprise value calculation"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of when a company might have negative enterprise value, and how that would affect your valuation approach in an M&A context?",
+        "flag": null
+      },
+      "latency_ms": 2281.0
+    },
+    {
+      "utterance_id": "utt_36",
+      "utterance_text": "So if a company has excessive cash on their balance sheet",
+      "notes": {
+        "key_points": [
+          "Company with excessive cash on balance sheet can have negative enterprise value",
+          "Enterprise value formula subtracts cash, allowing for negative EV outcomes",
+          "Negative equity value is impossible (cannot have negative shares outstanding or share price)"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Balance sheet analysis",
+          "Financial statement mechanics"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "In a mid-market M&A context, how would you handle valuation and deal structuring if the target had significant excess cash—would you adjust WACC, or treat it separately in the purchase price negotiation?",
+        "flag": null
+      },
+      "latency_ms": 2219.0
+    },
+    {
+      "utterance_id": "utt_37",
+      "utterance_text": "more so than the debt and the capitalization of the business, you could have a negative",
+      "notes": {
+        "key_points": [
+          "Enterprise value can be negative if cash balance exceeds debt and business capitalization",
+          "Negative EV results from subtracting cash in the EV formula",
+          "Excessive cash on balance sheet can drive negative enterprise value"
+        ],
+        "skills_mentioned": [
+          "Enterprise value calculation",
+          "Balance sheet analysis"
+        ],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk through a specific example of when you'd encounter negative enterprise value in a mid-market M&A context, and how that would affect valuation?",
+        "flag": null
+      },
+      "latency_ms": 1922.0
+    },
+    {
+      "utterance_id": "utt_38",
+      "utterance_text": "enterprise value. Cool. Awesome. That concludes it",
+      "notes": {
+        "key_points": [
+          "Enterprise value can be negative if cash exceeds debt and market cap",
+          "Negative EV occurs when subtracting cash from the formula results in negative number"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Given your understanding of enterprise value mechanics, how would you approach valuing a mid-market target with significant net cash on the balance sheet?",
+        "flag": null
+      },
+      "latency_ms": 2078.0
+    },
+    {
+      "utterance_id": "utt_39",
+      "utterance_text": "for the enterprise value based questions. I have a few more questions on industry based.",
+      "notes": {
+        "key_points": [
+          "Candidate completed discussion on enterprise value and negative EV scenarios",
+          "Candidate indicated readiness to move to industry-based valuation questions"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Which industry sectors are you most interested in discussing — financial services, infrastructure, energy, or TMT?",
+        "flag": null
+      },
+      "latency_ms": 1812.0
+    },
+    {
+      "utterance_id": "utt_40",
+      "utterance_text": "And my first one for you is, let's say you had $10,000,000 to invest in anything that you want, what would you invest it in?",
+      "notes": {
+        "key_points": [
+          "Candidate has not yet answered the $10M investment question"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What sectors or asset classes are you most interested in, and what are your investment objectives—growth, income, diversification?",
+        "flag": null
+      },
+      "latency_ms": 1594.0
+    },
+    {
+      "utterance_id": "utt_41",
+      "utterance_text": "It's a really good question. I think that if",
+      "notes": {
+        "key_points": [
+          "Candidate began responding to $10M investment hypothetical question"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific sectors or asset classes are you considering, and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 1422.0
+    },
+    {
+      "utterance_id": "utt_42",
+      "utterance_text": "I was given $10,000,000, I would create a diversified portfolio",
+      "notes": {
+        "key_points": [
+          "Would create a diversified portfolio with $10M investment capital"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What sectors or asset classes would you prioritize in that diversified portfolio, and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 1343.0
+    },
+    {
+      "utterance_id": "utt_43",
+      "utterance_text": "that had a heightened level of risk just based on the fact that I'm young.",
+      "notes": {
+        "key_points": [
+          "Would invest $10M in a diversified portfolio if given the opportunity",
+          "Acknowledges youth as a factor affecting risk tolerance"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk me through what sectors or asset classes you'd include in that diversified portfolio, and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 1625.0
+    },
+    {
+      "utterance_id": "utt_44",
+      "utterance_text": "And so because I'm young, I can increase my risk level because if I were to lose",
+      "notes": {
+        "key_points": [
+          "Would create diversified portfolio with heightened risk due to young age",
+          "Risk tolerance justified by ability to recover from losses given age"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific asset classes or sectors would you prioritize within that diversified portfolio?",
+        "flag": "gap"
+      },
+      "latency_ms": 1656.0
+    },
+    {
+      "utterance_id": "utt_45",
+      "utterance_text": "I would have a longer period of time to be able to, make up those losses.",
+      "notes": {
+        "key_points": [
+          "Would create diversified portfolio with heightened risk due to young age",
+          "Longer time horizon allows recovery from potential losses",
+          "Risk tolerance justified by age and ability to absorb downside"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Within that diversified portfolio, which sectors or asset classes would you prioritize given your interest in M&A and investment banking?",
+        "flag": null
+      },
+      "latency_ms": 1860.0
+    },
+    {
+      "utterance_id": "utt_46",
+      "utterance_text": "I would have 40% of my portfolio be invested in venture capital",
+      "notes": {
+        "key_points": [
+          "Would allocate 40% of portfolio to venture capital",
+          "Context: young investor with longer time horizon to recover losses",
+          "Willing to take heightened risk due to age"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What would comprise the remaining 60% of your portfolio, and why those allocations?",
+        "flag": null
+      },
+      "latency_ms": 1968.0
+    },
+    {
+      "utterance_id": "utt_47",
+      "utterance_text": "and private equity. I would have 20% of my portfolio be invested in",
+      "notes": {
+        "key_points": [
+          "Young age allows higher risk tolerance due to longer recovery period",
+          "Would allocate 40% of portfolio to venture capital and private equity",
+          "Would allocate 20% of portfolio to [incomplete statement]"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What would you allocate the remaining 40% of your portfolio to, and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 1656.0
+    },
+    {
+      "utterance_id": "utt_48",
+      "utterance_text": "private and public real estate. I would have 20% of my portfolio be invested",
+      "notes": {
+        "key_points": [
+          "Portfolio allocation: 40% venture capital and private equity",
+          "Portfolio allocation: 20% private and public real estate",
+          "Rationale: youth allows higher risk tolerance due to longer recovery period",
+          "Investment strategy assumes 40+ year time horizon"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You mentioned 40% in VC/PE and 20% in real estate—how would you allocate the remaining 40% of the portfolio?",
+        "flag": null
+      },
+      "latency_ms": 2265.0
+    },
+    {
+      "utterance_id": "utt_49",
+      "utterance_text": "in public equities and the remainder of the $10,000,000, I would",
+      "notes": {
+        "key_points": [
+          "40% of portfolio in venture capital and private equity",
+          "20% in private and public real estate",
+          "20% in public equities",
+          "Rationale: younger age allows higher risk tolerance and longer recovery period",
+          "Response incomplete — sentence cuts off mid-thought"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What would you allocate the remaining portion of the $1 million to, and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 1594.0
+    },
+    {
+      "utterance_id": "utt_50",
+      "utterance_text": "spread across angel investments. Okay. And that",
+      "notes": {
+        "key_points": [
+          "Would allocate 40% of portfolio to venture capital and private equity",
+          "Would allocate 20% to private and public real estate",
+          "Would allocate 20% to public equities",
+          "Remainder of $10M portfolio would go to angel investments",
+          "Longer investment time horizon allows recovery from losses"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": "$10,000,000 portfolio size mentioned",
+        "questions_asked": null,
+        "follow_up_suggested": "Can you walk me through your rationale for that 40% allocation to VC/PE, particularly given Santander's focus on mid-market M&A?",
+        "flag": null
+      },
+      "latency_ms": 2109.0
+    },
+    {
+      "utterance_id": "utt_51",
+      "utterance_text": "if you own a small business and you were approached by a larger company about an acquisition,",
+      "notes": {
+        "key_points": [
+          "Candidate was asked hypothetical: if small business owner approached by larger company about acquisition, how would you think about offer and make decision"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Walk me through how you'd actually evaluate an offer—what financial metrics or strategic factors would matter most to you as a business owner?",
+        "flag": "gap"
+      },
+      "latency_ms": 1985.0
+    },
+    {
+      "utterance_id": "utt_52",
+      "utterance_text": "how would you think about the offer, and how would you make a decision on what to do? And",
+      "notes": {
+        "key_points": [
+          "Question posed but candidate response not yet provided in transcript"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": null,
+        "flag": "gap"
+      },
+      "latency_ms": 1125.0
+    },
+    {
+      "utterance_id": "utt_53",
+      "utterance_text": "would you just do it? Yeah. Well, if I was approached,",
+      "notes": {
+        "key_points": [
+          "Candidate began responding to hypothetical about receiving acquisition offer for small business"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What factors would be most important to you in evaluating an acquisition offer—valuation, earnout terms, role post-close, or something else?",
+        "flag": "gap"
+      },
+      "latency_ms": 1500.0
+    },
+    {
+      "utterance_id": "utt_54",
+      "utterance_text": "to, have my business be a",
+      "notes": {
+        "key_points": [
+          "Candidate's response appears incomplete or cut off mid-sentence"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Could you complete that thought? You were saying you'd want your business to be...",
+        "flag": "gap"
+      },
+      "latency_ms": 1375.0
+    },
+    {
+      "utterance_id": "utt_55",
+      "utterance_text": "acquired, I would first be excited about the opportunity. The factors that would",
+      "notes": {
+        "key_points": [
+          "Would be excited about acquisition opportunity",
+          "Would evaluate factors before deciding (factors not yet specified)"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific factors would you evaluate when deciding whether to accept an acquisition offer?",
+        "flag": "gap"
+      },
+      "latency_ms": 1641.0
+    },
+    {
+      "utterance_id": "utt_56",
+      "utterance_text": "that I would consider in a sale would be number one, the price of the acquisition.",
+      "notes": {
+        "key_points": [
+          "Would be excited about acquisition opportunity if approached",
+          "Price of acquisition is the primary consideration in evaluating a sale"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Beyond price, what other factors would influence your decision—timing, buyer credibility, retention terms, or strategic fit?",
+        "flag": "gap"
+      },
+      "latency_ms": 1469.0
+    },
+    {
+      "utterance_id": "utt_57",
+      "utterance_text": "How much was this company looking to buy my business for?",
+      "notes": {
+        "key_points": [
+          "Candidate asked how much the company was looking to buy their business for",
+          "Question indicates candidate is role-playing a business owner in acquisition scenario"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": "How much was this company looking to buy my business for?",
+        "follow_up_suggested": "What price range or valuation multiple would have made you seriously consider the offer?",
+        "flag": "gap"
+      },
+      "latency_ms": 1781.0
+    },
+    {
+      "utterance_id": "utt_58",
+      "utterance_text": "The second would be, in what form of payment would this acquire",
+      "notes": {
+        "key_points": [
+          "Candidate would be excited about acquisition opportunity",
+          "Price of acquisition is primary consideration in sale decision",
+          "Form of payment is second key consideration in evaluating acquisition offer"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You mentioned form of payment as the second factor — can you walk through how you'd evaluate cash versus stock versus debt, and what trade-offs matter most to you?",
+        "flag": "gap"
+      },
+      "latency_ms": 2265.0
+    },
+    {
+      "utterance_id": "utt_59",
+      "utterance_text": "by my business for? Would they give me stock options?",
+      "notes": {
+        "key_points": [
+          "Candidate considers form of payment in acquisition scenarios",
+          "Interested in stock options as potential compensation vehicle"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": "Would acquirer provide stock options as payment form?",
+        "follow_up_suggested": "Can you walk me through how you'd evaluate stock vs. cash consideration in an actual M&A transaction you've worked on?",
+        "flag": "gap"
+      },
+      "latency_ms": 1735.0
+    },
+    {
+      "utterance_id": "utt_60",
+      "utterance_text": "Would they try to buy me in form of debt? Or would they give me a cash option?",
+      "notes": {
+        "key_points": [
+          "Candidate considering payment form in hypothetical acquisition scenario",
+          "Evaluating debt vs. cash vs. stock options as payment methods",
+          "Framing acquisition consideration from seller's perspective"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": "Would acquirer use debt financing or cash option for payment?",
+        "follow_up_suggested": "Beyond payment form, what other deal terms would matter most to you as a seller—earnout structure, retention agreements, or post-close involvement?",
+        "flag": null
+      },
+      "latency_ms": 2266.0
+    },
+    {
+      "utterance_id": "utt_61",
+      "utterance_text": "And then I would look at, you know, as I built this business, I had a vision for it originally.",
+      "notes": {
+        "key_points": [
+          "Candidate considers acquisition price as primary factor in sale decision",
+          "Form of payment is second key consideration (stock, debt, or cash)",
+          "Candidate had original vision for the business they built"
+        ],
+        "skills_mentioned": null,
+        "experience_details": "Candidate built a business and is considering sale scenarios",
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "You mentioned you had an original vision for the business — how would the acquirer's strategic direction align with or diverge from that vision?",
+        "flag": "gap"
+      },
+      "latency_ms": 2171.0
+    },
+    {
+      "utterance_id": "utt_62",
+      "utterance_text": "And so I would like to see what this acquirer",
+      "notes": {
+        "key_points": [
+          "Candidate evaluating acquisition offer for their own business",
+          "Concerned with purchase price valuation",
+          "Considering payment structure: stock options, debt, or cash",
+          "Built business with original vision; wants acquirer alignment with that vision"
+        ],
+        "skills_mentioned": null,
+        "experience_details": "Candidate has built a business and received acquisition interest",
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific aspects of your original vision for the business are most important to preserve in any acquisition?",
+        "flag": "gap"
+      },
+      "latency_ms": 2265.0
+    },
+    {
+      "utterance_id": "utt_63",
+      "utterance_text": "has in store for the future plans of the company.",
+      "notes": {
+        "key_points": [
+          "Candidate considers form of payment in acquisition scenarios (stock, debt, cash)",
+          "Evaluates acquirer's future vision and strategic plans for the business",
+          "Built original vision for business; wants alignment with acquirer's direction"
+        ],
+        "skills_mentioned": null,
+        "experience_details": "Candidate has built a business with an original vision; considering acquisition scenarios",
+        "compensation_mentioned": null,
+        "questions_asked": "Would acquirer provide stock options? Would they use debt financing? Would they offer cash? What are acquirer's future plans for the company?",
+        "follow_up_suggested": "You mentioned you had an original vision for the business — can you walk me through what that was and how you'd evaluate whether a potential acquirer's strategy aligns with it?",
+        "flag": null
+      },
+      "latency_ms": 2469.0
+    },
+    {
+      "utterance_id": "utt_64",
+      "utterance_text": "Sense. So",
+      "notes": {
+        "key_points": [
+          "Candidate considering acquisition scenarios for own business",
+          "Evaluating deal structure options: stock, debt, or cash",
+          "Prioritizing acquirer's future vision and plans for company"
+        ],
+        "skills_mentioned": null,
+        "experience_details": "Built a business with original vision; considering acquisition scenarios",
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific aspects of an acquirer's strategic vision would be most important to you in evaluating a potential deal?",
+        "flag": null
+      },
+      "latency_ms": 1969.0
+    },
+    {
+      "utterance_id": "utt_65",
+      "utterance_text": "I'll close out with a final question, and I just wanna know what's a company that you admire and want?",
+      "notes": {
+        "key_points": [
+          "Candidate was asked to name a company they admire"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Which company do you admire and why?",
+        "flag": "gap"
+      },
+      "latency_ms": 1281.0
+    },
+    {
+      "utterance_id": "utt_66",
+      "utterance_text": "A company that I admire is a company called Early Admit.",
+      "notes": {
+        "key_points": [
+          "Admires a company called Early Admit"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specifically about Early Admit's business model or approach appeals to you in the context of M&A?",
+        "flag": null
+      },
+      "latency_ms": 1453.0
+    },
+    {
+      "utterance_id": "utt_67",
+      "utterance_text": "And this business operates in the educational consulting market.",
+      "notes": {
+        "key_points": [
+          "Admires a company called Early Admit",
+          "Early Admit operates in the educational consulting market"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specifically about Early Admit's business model or approach appeals to you in the context of M&A?",
+        "flag": null
+      },
+      "latency_ms": 1390.0
+    },
+    {
+      "utterance_id": "utt_68",
+      "utterance_text": "The value proposition of this business is twofold.",
+      "notes": {
+        "key_points": [
+          "Admires Early Admit, a company in educational consulting market",
+          "Early Admit has a twofold value proposition (details not yet provided)"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What are the two components of Early Admit's value proposition, and what specifically attracts you to their business model?",
+        "flag": null
+      },
+      "latency_ms": 2062.0
+    },
+    {
+      "utterance_id": "utt_69",
+      "utterance_text": "One is a focus on affordability, and the second is a focus on diversity.",
+      "notes": {
+        "key_points": [
+          "Admires company called Early Admit in educational consulting market",
+          "Early Admit's value proposition: affordability and diversity focus"
+        ],
+        "skills_mentioned": [],
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "How does Early Admit's business model achieve affordability while maintaining quality, and what role do you see M&A playing in scaling that mission?",
+        "flag": "gap"
+      },
+      "latency_ms": 1969.0
+    },
+    {
+      "utterance_id": "utt_70",
+      "utterance_text": "The business originally went to market servicing deferred MBA candidates.",
+      "notes": {
+        "key_points": [
+          "Admires company called Early Admit",
+          "Early Admit operates in educational consulting market",
+          "Value proposition: affordability and diversity focus",
+          "Originally targeted deferred MBA candidates as initial market"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "How does Early Admit's business model connect to your interest in M&A at Santander, or what specifically draws you to this company?",
+        "flag": null
+      },
+      "latency_ms": 1547.0
+    },
+    {
+      "utterance_id": "utt_71",
+      "utterance_text": "And has since focused on the early career consulting market.",
+      "notes": {
+        "key_points": [
+          "Business operates in educational consulting market",
+          "Value proposition: affordability and diversity focus",
+          "Originally targeted deferred MBA candidates",
+          "Has since shifted focus to early career consulting market"
+        ],
+        "skills_mentioned": null,
+        "experience_details": "Candidate describing a business model in educational consulting; original market was deferred MBA candidates, now serves early career consulting market",
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific services or consulting offerings does the business provide to early career professionals?",
+        "flag": null
+      },
+      "latency_ms": 1719.0
+    },
+    {
+      "utterance_id": "utt_72",
+      "utterance_text": "Their mission is to help college students recruit and land jobs",
+      "notes": {
+        "key_points": [
+          "Business operates in educational consulting market",
+          "Value proposition: affordability and diversity focus",
+          "Originally targeted deferred MBA candidates",
+          "Pivoted to early career consulting market",
+          "Mission: help college students recruit and land jobs"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What was the specific reason for the pivot from deferred MBA candidates to early career consulting, and how did that shift impact the business model?",
+        "flag": null
+      },
+      "latency_ms": 1343.0
+    },
+    {
+      "utterance_id": "utt_73",
+      "utterance_text": "at top finance and consulting firms. I'm really excited to see the impact that this business",
+      "notes": {
+        "key_points": [
+          "Business has dual value proposition: affordability and diversity",
+          "Originally targeted deferred MBA candidates",
+          "Pivoted to early career consulting market",
+          "Mission: help college students recruit and land jobs at top finance/consulting firms",
+          "Candidate expresses excitement about business impact"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "What specific role did you play in this business, and what were your measurable contributions to its pivot or growth?",
+        "flag": "gap"
+      },
+      "latency_ms": 1906.0
+    },
+    {
+      "utterance_id": "utt_74",
+      "utterance_text": "is gonna have. Awesome. Thank you so much.",
+      "notes": {
+        "key_points": [
+          "Business originally served deferred MBA candidates",
+          "Pivoted to early career consulting market",
+          "Focus on helping college students recruit at top finance/consulting firms",
+          "Two stated focuses: affordability and diversity",
+          "Candidate expressed excitement about business impact"
+        ],
+        "skills_mentioned": null,
+        "experience_details": null,
+        "compensation_mentioned": null,
+        "questions_asked": null,
+        "follow_up_suggested": "Can you tell me about your specific role or contributions to this business?",
+        "flag": null
+      },
+      "latency_ms": 1922.0
+    }
+  ]
+}

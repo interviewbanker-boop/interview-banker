@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { AuthProvider } from "@/lib/useAuth";
+import { FirebaseAuthProvider } from "@/lib/firebase-auth";
+import ChatbotWrapper from "@/components/ChatbotWrapper";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Website Clone",
-  description: "Pixel-perfect website clone",
+  title: "InterviewBanker — AI-Powered Finance Interview Preparation Platform",
+  description:
+    "Master investment banking, private equity, and finance interviews with AI-powered feedback, mock interviews, quizzes, and comprehensive study tools.",
+  keywords: [
+    "finance interview prep", "investment banking", "private equity", "AI interview coach",
+    "mock interview", "DCF", "LBO", "valuation", "interview questions", "InterviewBanker",
+  ],
+  authors: [{ name: "InterviewBanker" }],
+  creator: "InterviewBanker",
+  publisher: "InterviewBanker",
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "InterviewBanker — AI-Powered Finance Interview Prep",
+    description: "Master finance interviews with AI-powered feedback and comprehensive study tools. Land your dream job in investment banking, private equity, and more.",
+    type: "website",
+    locale: "en_US",
+    siteName: "InterviewBanker",
+  },
 };
 
 export default function RootLayout({
@@ -23,11 +31,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-full antialiased scroll-smooth">
+      <head>
+        <link
+          rel="icon"
+          href="/logo-icon.png"
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <FirebaseAuthProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </FirebaseAuthProvider>
+        <ChatbotWrapper />
+      </body>
     </html>
   );
 }

@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "interviewbanker"
+  },
+  "targets": {
+    "interviewbanker": {
+      "hosting": {
+        "production": ["interviewbanker"]
+      }
+    }
+  }
+}

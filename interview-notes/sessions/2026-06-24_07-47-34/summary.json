@@ -1,0 +1,20 @@
+{
+  "session_id": "2026-06-24_07-47-34",
+  "language": "en",
+  "language_name": "English",
+  "mode": "both",
+  "model": {
+    "stt": "nova-3",
+    "llm": "claude-haiku-4-5-20251001"
+  },
+  "stats": {
+    "utterances_processed": 74,
+    "questions_detected": 15,
+    "avg_extraction_latency_ms": 1992.8,
+    "avg_hint_latency_ms": 2909.5,
+    "transcript_lines": 74,
+    "notes_extracted": 74,
+    "hints_generated": 15
+  },
+  "job_context": "ROLE: M&A Associate at Santander Corporate & Investment Banking\n\nOVERVIEW:\nSantander CIB is a mid-market focused investment bank with strong European and Latin American connectivity. The M&A Associate sits within the Advisory team and supports senior bankers in originating and executing M&A transactions across sectors. Santander's M&A practice punches above its weight in cross-border deals between Europe and the Americas, particularly in financial services, infrastructure, energy, and telecom. T"
+}

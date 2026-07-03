@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Users Collection ----
+    match /users/{userId} {
+      // Users can read their own profile
+      allow read: if request.auth != null && request.auth.uid == userId;
+      // Users can create their own profile on signup
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Users can update their own profile
+      allow update: if request.auth != null && request.auth.uid == userId;
+
+      // ---- User Sub-collections ----
+
+      // Interview records
+      match /interviews/{interviewId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Exam results
+      match /exams/{examId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Job applications
+      match /applications/{applicationId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Self-test results
+      match /selfTests/{testId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Invites sent
+      match /invites/{inviteId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null;
+      }
+    }
+
+    // ---- Public Collections ----
+
+    // Blog posts — public read, admin write
+    match /blogPosts/{postId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Interview questions — public read, admin write
+    match /questions/{questionId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Campus recruitment listings — public read
+    match /campusJobs/{jobId} {
+      allow read: if true;
+    }
+
+    // ---- Subscription & Payments ----
+    match /subscriptions/{subscriptionId} {
+      allow read: if request.auth != null &&
+        request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null;
+    }
+
+    // ---- Global Leaderboard (public read) ----
+    match /leaderboard/{entryId} {
+      allow read: if true;
+    }
+
+    // ---- Default deny ----
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

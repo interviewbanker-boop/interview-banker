@@ -1,0 +1,49 @@
+Interview Notes — Session 2026-06-21_18-04-37
+Language: English
+Mode: interviewer
+Utterances: 0
+Questions detected: 0
+============================================================
+
+[00:00] Speaker 0: Hello.
+
+[00:02] Speaker 0: Yeah. Please help me provide an explanation.
+
+[00:05] Speaker 0: For
+
+[00:06] Speaker 0: the issues that we have talked before.
+
+[01:04] Speaker 0: Hello?
+
+[01:06] Speaker 0: Explain me.
+
+[00:01] Speaker 0: Talk about in the description. But now, let's dive in.
+
+[00:10] Speaker 0: My fin and foundation was solid but pretty rusty.
+
+[00:13] Speaker 0: So I built a focused study system around two resources.
+
+[00:18] Speaker 0: The 400 questions and the Wall Street Prep Red Book.
+
+[00:21] Speaker 0: I think with these two resources, you'll be more than covered. I will also mention some additional
+
+[00:27] Speaker 0: at the end if you wanna go further. The main questions you will get asked
+
+[00:30] Speaker 0: could be summarized in a few technical topics. They are, of course,
+
+[00:33] Speaker 0: accounting, questions about enterprise value and equity values, your
+
+[00:37] Speaker 0: also get evaluation questions. You'll get discounted cash flow questions or DCF
+
+[00:41] Speaker 0: questions. And lastly, you might also get questions about merger models
+
+[00:45] Speaker 0: or LBOs depending on the bank and the position you're interviewing for.
+
+[00:49] Speaker 0: In my opinion, the guy that best prepared me was the 400 questions, so let's start with that one.
+
+[00:59] Speaker 0: The 400 questions is quite literally a
+
+[01:02] Speaker 0: with 400 potential questions you can get asked
+
+[01:05] Speaker 0: in an interview. It is very likely that 90% of the questions you
+

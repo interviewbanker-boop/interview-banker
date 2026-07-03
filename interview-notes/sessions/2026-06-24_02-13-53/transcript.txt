@@ -1,0 +1,105 @@
+Interview Notes — Session 2026-06-24_02-13-53
+Language: English
+Mode: both
+Utterances: 0
+Questions detected: 0
+============================================================
+
+Context:
+ROLE: M&A Associate at Santander Corporate & Investment Banking
+
+OVERVIEW:
+Santander CIB is a mid-market focused investment bank with strong European and Latin American connectivity. The M&A Associate sits within the Advisory team and supports senior bankers in originating and executing M&A transactions across sectors. Santander's M&A practice punches above its weight in cross-border deals between Europe and the Americas, particularly in financial services, infrastructure, energy, and telecom. The firm has been aggressively growing its US presence and typically competes with BBVA, BNP Paribas, and Societe Generale for mid-market mandates.
+
+KEY TECHNICAL SKILLS ASSESSED:
+- DCF, LBO, and accretion/dilution modeling — you MUST show proficiency in building 3-statement models from scratch
+- Comparable company analysis and precedent transaction analysis
+- Understanding of mid-market deal dynamics (EBITDA $50M-$500M) vs. large-cap
+- Cross-border M&A mechanics: FX considerations, regulatory approvals (CFIUS, EU Commission), tax structuring
+- Buy-side vs. sell-side process management and CIM preparation
+- Knowledge of Santander's sector verticals: FIG, Infrastructure, Energy, TMT
+
+LIKELY INTERVIEW TOPICS:
+- Walk me through a DCF with mid-cap assumptions
+- How would you value a cross-border target with different tax regimes?
+- Explain the accretion/dilution impact of a stock vs. cash deal
+- What are the key considerations in a sell-side mandate for a family-owned business?
+- How do you think about WACC for a Latin American infrastructure asset?
+- Tell me about a deal you worked on and your specific contributions
+- How would you approach an unsolicited bid defense?
+
+EVALUATION CRITERIA:
+- Technical precision: models must be error-free under pressure
+- Cross-border sophistication: understanding of multi-jurisdiction deals
+- Client communication: ability to distill complex analyses for mid-market clients
+- Cultural fit: Santander values relationship-orientation and long-term thinking
+- Language skills: Spanish, Portuguese, or French are significant advantages
+
+----------------------------------------
+
+[00:01] Speaker 0: For a shot interview. Walk me through a DCS.
+
+[00:03] Speaker 0: Those who are not familiar, DCF stands for discounted cash flow. This is one of the most
+
+[00:07] Speaker 0: popular topics that investment bankers like to test candidates on during interviews because there are a lot of different
+
+[00:12] Speaker 0: concepts they can test for when it comes to the DCF. For example, you have to know, one,
+
+[00:16] Speaker 0: how to calculate free cash flow. Two, how to calculate terminal value.
+
+[00:19] Speaker 0: Three, how to calculate the discount rate, also known as WACC or
+
+[00:22] Speaker 0: weighted average cost of capital. And four, how to calculate cost
+
+[00:25] Speaker 0: equity. Don't worry because in this video, sixth grade Now with that said Yeah. If this is done, put a decent
+
+[00:30] Speaker 0: understand how a DCF works once and for all. First things first.
+
+[00:33] Speaker 0: What is a DCF? Simply put, a DCF is a way to value a business or figure out
+
+[00:38] Speaker 0: how much it's worth. And the way this is done is by calculate Now what does it mean to
+
+[00:42] Speaker 0: discount something back to its present value? Well, let's say I want to give you some money.
+
+[00:47] Speaker 0: And I want to give you two options to choose from. Dollars a year for the next ten years. Now in both options, I'm giving you a $100 in total. So which option
+
+[01:02] Speaker 1: Use for the discount rate. For the discount rate, assuming we're
+
+[01:06] Speaker 2: talking about a
+
+[01:07] Speaker 1: Revenue to free cash flow in the projections? Yeah, of course.
+
+[01:11] Speaker 2: So with starting with revenue, you subtract cost of goods sold
+
+[01:16] Speaker 2: minus operating expenses, which brings you down to operating income.
+
+[01:20] Speaker 2: At operating in
+
+[01:21] Speaker 1: income,
+
+[01:23] Speaker 0: back
+
+[01:24] Speaker 2: capital expenditures, and changes in working capital.
+
+[01:28] Speaker 1: And then what do you usually use for the discount rate?
+
+[01:32] Speaker 2: For the discount rate, assuming we're talking about a public
+
+[01:36] Speaker 2: company, is it okay to make that assumption? Yes. For a public company,
+
+[01:39] Speaker 2: would use the weighted average cost of capital for, the discount rate.
+
+[01:43] Speaker 1: Okay. And, how do you calculate that?
+
+[01:47] Speaker 2: The equation to calculate the weighted average cost of capital
+
+[01:51] Speaker 2: and I'll use WACC from here on forward, is
+
+[01:54] Speaker 2: the cost of equity times the percentage of equity
+
+[01:58] Speaker 2: plus the cost of debt times, the percentage of debt
+
+[02:03] Speaker 2: times one minus the tax rate
+
+[02:05] Speaker 2: plus the cost of preferred stock times the percentage of preferred stock.
+

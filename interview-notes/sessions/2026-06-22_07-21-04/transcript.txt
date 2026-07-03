@@ -1,0 +1,79 @@
+Interview Notes — Session 2026-06-22_07-21-04
+Language: English
+Mode: both
+Utterances: 0
+Questions detected: 0
+============================================================
+
+Context:
+ROLE: M&A Associate at Santander Corporate & Investment Banking
+
+OVERVIEW:
+Santander CIB is a mid-market focused investment bank with strong European and Latin American connectivity. The M&A Associate sits within the Advisory team and supports senior bankers in originating and executing M&A transactions across sectors. Santander's M&A practice punches above its weight in cross-border deals between Europe and the Americas, particularly in financial services, infrastructure, energy, and telecom. The firm has been aggressively growing its US presence and typically competes with BBVA, BNP Paribas, and Societe Generale for mid-market mandates.
+
+KEY TECHNICAL SKILLS ASSESSED:
+- DCF, LBO, and accretion/dilution modeling — you MUST show proficiency in building 3-statement models from scratch
+- Comparable company analysis and precedent transaction analysis
+- Understanding of mid-market deal dynamics (EBITDA $50M-$500M) vs. large-cap
+- Cross-border M&A mechanics: FX considerations, regulatory approvals (CFIUS, EU Commission), tax structuring
+- Buy-side vs. sell-side process management and CIM preparation
+- Knowledge of Santander's sector verticals: FIG, Infrastructure, Energy, TMT
+
+LIKELY INTERVIEW TOPICS:
+- Walk me through a DCF with mid-cap assumptions
+- How would you value a cross-border target with different tax regimes?
+- Explain the accretion/dilution impact of a stock vs. cash deal
+- What are the key considerations in a sell-side mandate for a family-owned business?
+- How do you think about WACC for a Latin American infrastructure asset?
+- Tell me about a deal you worked on and your specific contributions
+- How would you approach an unsolicited bid defense?
+
+EVALUATION CRITERIA:
+- Technical precision: models must be error-free under pressure
+- Cross-border sophistication: understanding of multi-jurisdiction deals
+- Client communication: ability to distill complex analyses for mid-market clients
+- Cultural fit: Santander values relationship-orientation and long-term thinking
+- Language skills: Spanish, Portuguese, or French are significant advantages
+
+----------------------------------------
+
+[00:00] Speaker 0: Revenue to free cash flow in the projections? Yeah. Of course.
+
+[00:03] Speaker 0: So with starting with revenue, you subtract cost of goods sold
+
+[00:08] Speaker 0: minus operating expenses, which brings you down to operating income.
+
+[00:12] Speaker 0: At operating income, you multiply that by one minus the tax rate,
+
+[00:16] Speaker 0: to take you to net income. Net income will be the
+
+[00:20] Speaker 0: first line item on your cash flow statement. You will add back
+
+[00:24] Speaker 0: depreciation and other non cash expenses and then you will
+
+[00:28] Speaker 0: subtract, capital expenditures
+
+[00:31] Speaker 0: and changes in working capital. And then,
+
+[00:34] Speaker 0: what do you usually use for the discount rate?
+
+[00:37] Speaker 0: For the discount rate, assuming we're talking about a public
+
+[00:40] Speaker 0: company, is it okay to make that assumption? Yes. For a public company,
+
+[00:44] Speaker 0: would use the weighted average cost of capital for, the discount rate.
+
+[00:48] Speaker 0: Okay. And, how do you calculate that?
+
+[00:52] Speaker 0: The equation to calculate the weighted average cost of capital
+
+[00:55] Speaker 0: and I'll use WACC from here on forward, is the cost of equity
+
+[01:00] Speaker 0: times the percentage of equity
+
+[01:03] Speaker 0: plus the cost of debt times, the percentage of debt
+
+[01:07] Speaker 0: times one minus the tax rate
+
+[01:10] Speaker 0: plus the cost of preferred stock times the percentage of preferred stock.
+

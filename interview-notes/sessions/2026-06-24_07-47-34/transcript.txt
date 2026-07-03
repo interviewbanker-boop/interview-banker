@@ -1,0 +1,187 @@
+Interview Notes — Session 2026-06-24_07-47-34
+Language: English
+Mode: both
+Utterances: 74
+Questions detected: 15
+============================================================
+
+Context:
+ROLE: M&A Associate at Santander Corporate & Investment Banking
+
+OVERVIEW:
+Santander CIB is a mid-market focused investment bank with strong European and Latin American connectivity. The M&A Associate sits within the Advisory team and supports senior bankers in originating and executing M&A transactions across sectors. Santander's M&A practice punches above its weight in cross-border deals between Europe and the Americas, particularly in financial services, infrastructure, energy, and telecom. The firm has been aggressively growing its US presence and typically competes with BBVA, BNP Paribas, and Societe Generale for mid-market mandates.
+
+KEY TECHNICAL SKILLS ASSESSED:
+- DCF, LBO, and accretion/dilution modeling — you MUST show proficiency in building 3-statement models from scratch
+- Comparable company analysis and precedent transaction analysis
+- Understanding of mid-market deal dynamics (EBITDA $50M-$500M) vs. large-cap
+- Cross-border M&A mechanics: FX considerations, regulatory approvals (CFIUS, EU Commission), tax structuring
+- Buy-side vs. sell-side process management and CIM preparation
+- Knowledge of Santander's sector verticals: FIG, Infrastructure, Energy, TMT
+
+LIKELY INTERVIEW TOPICS:
+- Walk me through a DCF with mid-cap assumptions
+- How would you value a cross-border target with different tax regimes?
+- Explain the accretion/dilution impact of a stock vs. cash deal
+- What are the key considerations in a sell-side mandate for a family-owned business?
+- How do you think about WACC for a Latin American infrastructure asset?
+- Tell me about a deal you worked on and your specific contributions
+- How would you approach an unsolicited bid defense?
+
+EVALUATION CRITERIA:
+- Technical precision: models must be error-free under pressure
+- Cross-border sophistication: understanding of multi-jurisdiction deals
+- Client communication: ability to distill complex analyses for mid-market clients
+- Cultural fit: Santander values relationship-orientation and long-term thinking
+- Language skills: Spanish, Portuguese, or French are significant advantages
+
+----------------------------------------
+
+[00:00] Speaker 0: K. And let's say that you use the leverage free cash
+
+[00:04] Speaker 0: flow rather than the unlevered free cash flow in your DCF.
+
+[00:08] Speaker 0: Would be the effect of doing so? The effect of doing so would calculate your cost of
+
+[00:13] Speaker 0: equity and the free cash flows
+
+[00:18] Speaker 0: free cash flows would give you your cost of equity, say
+
+[00:22] Speaker 0: you're effectively repaying your debt back through interest payments.
+
+[00:26] Speaker 0: So you mentioned that for public companies, you would use WACC as the discount rate.
+
+[00:30] Speaker 1: What would you use for private companies? So for a private company, it's
+
+[00:35] Speaker 0: fairly difficult to use WACC based on the idea that
+
+[00:40] Speaker 0: there is no private market or there is no market
+
+[00:43] Speaker 0: capitalization in a private market. And so
+
+[00:46] Speaker 0: typically, the best way to use a discounted rate in a in private markets
+
+[00:51] Speaker 0: is to either run it through an auditor, or to take a
+
+[00:55] Speaker 0: public market comparable and to use the WAC that they use.
+
+[00:58] Speaker 0: And you can find that through some of the their public filings.
+
+[01:02] Speaker 1: What does beta mean intuitively?
+
+[01:05] Speaker 0: Intuitively, beta is measuring a stock
+
+[01:08] Speaker 0: prices volatility against
+
+[01:10] Speaker 0: the volatility of the market. Got it.
+
+[01:14] Speaker 1: Okay. Awesome. So we finished the finance portion. I wanna move
+
+[01:17] Speaker 1: on to the equity value based interview questions.
+
+[01:20] Speaker 1: And let's just start with the first one, which is what is the formula for enterprise value?
+
+[01:25] Speaker 0: Formula for enterprise value is calculated
+
+[01:28] Speaker 0: by market capitalization plus debt plus
+
+[01:32] Speaker 0: preferred stock, plus minority interest, minus cash.
+
+[01:36] Speaker 1: Why do we look at both enterprise value and equity value?
+
+[01:39] Speaker 0: So the reason we look at enterprise value and equity value is because equity value is a
+
+[01:44] Speaker 0: attributed only to shareholders who own equity.
+
+[01:47] Speaker 0: If you were to bring in debt holders, debt holders plus equity would get you to enterprise value, which would represent the value of the entire
+
+[01:55] Speaker 0: firm. And then could a company have a negative equity value?
+
+[01:59] Speaker 1: And if so, what would that mean? No. A company cannot have a negative equity value.
+
+[02:04] Speaker 0: Because you cannot have a negative shares outstanding, and you also cannot have a negative share price.
+
+[02:09] Speaker 1: And can a company's enterprise value ever be negative?
+
+[02:13] Speaker 0: Yes. The reason why a company's enterprise value can be negative
+
+[02:17] Speaker 0: is because as I mentioned before, as part of the formula, you subtract cash.
+
+[02:21] Speaker 0: So if a company has excessive cash on their balance sheet
+
+[02:26] Speaker 0: more so than the debt and the capitalization of the business, you could have a negative
+
+[02:30] Speaker 0: enterprise value. Cool. Awesome. That concludes it
+
+[02:34] Speaker 1: for the enterprise value based questions. I have a few more questions on industry based.
+
+[02:39] Speaker 1: And my first one for you is, let's say you had $10,000,000 to invest in anything that you want, what would you invest it in?
+
+[02:47] Speaker 0: It's a really good question. I think that if
+
+[02:50] Speaker 0: I was given $10,000,000, I would create a diversified portfolio
+
+[02:54] Speaker 0: that had a heightened level of risk just based on the fact that I'm young.
+
+[02:59] Speaker 0: And so because I'm young, I can increase my risk level because if I were to lose
+
+[03:03] Speaker 0: I would have a longer period of time to be able to, make up those losses.
+
+[03:08] Speaker 0: I would have 40% of my portfolio be invested in venture capital
+
+[03:13] Speaker 0: and private equity. I would have 20% of my portfolio be invested in
+
+[03:17] Speaker 0: private and public real estate. I would have 20% of my portfolio be invested
+
+[03:22] Speaker 0: in public equities and the remainder of the $10,000,000, I would
+
+[03:26] Speaker 0: spread across angel investments. Okay. And that
+
+[03:30] Speaker 1: if you own a small business and you were approached by a larger company about an acquisition,
+
+[03:35] Speaker 1: how would you think about the offer, and how would you make a decision on what to do? And
+
+[03:39] Speaker 2: would you just do it? Yeah. Well, if I was approached,
+
+[03:43] Speaker 2: to, have my business be a
+
+[03:46] Speaker 0: acquired, I would first be excited about the opportunity. The factors that would
+
+[03:50] Speaker 0: that I would consider in a sale would be number one, the price of the acquisition.
+
+[03:55] Speaker 0: How much was this company looking to buy my business for?
+
+[03:59] Speaker 0: The second would be, in what form of payment would this acquire
+
+[04:02] Speaker 0: by my business for? Would they give me stock options?
+
+[04:06] Speaker 0: Would they try to buy me in form of debt? Or would they give me a cash option?
+
+[04:11] Speaker 0: And then I would look at, you know, as I built this business, I had a vision for it originally.
+
+[04:15] Speaker 0: And so I would like to see what this acquirer
+
+[04:19] Speaker 0: has in store for the future plans of the company.
+
+[04:22] Speaker 2: Sense. So
+
+[04:25] Speaker 1: I'll close out with a final question, and I just wanna know what's a company that you admire and want?
+
+[04:31] Speaker 0: A company that I admire is a company called Early Admit.
+
+[04:34] Speaker 0: And this business operates in the educational consulting market.
+
+[04:38] Speaker 0: The value proposition of this business is twofold.
+
+[04:41] Speaker 0: One is a focus on affordability, and the second is a focus on diversity.
+
+[04:46] Speaker 0: The business originally went to market servicing deferred MBA candidates.
+
+[04:50] Speaker 0: And has since focused on the early career consulting market.
+
+[04:55] Speaker 0: Their mission is to help college students recruit and land jobs
+
+[05:00] Speaker 0: at top finance and consulting firms. I'm really excited to see the impact that this business
+
+[05:04] Speaker 0: is gonna have. Awesome. Thank you so much.
+
