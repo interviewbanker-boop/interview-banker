@@ -100,16 +100,17 @@ export function middleware(request: NextRequest) {
   );
 
   // CSP — report-only mode initially (won't block, just report violations)
+  // Includes reCAPTCHA domains to avoid silent script-load failures
   response.headers.set(
     "Content-Security-Policy-Report-Only",
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self'",
-      "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://api.anthropic.com https://api.sendgrid.com https://api.deepgram.com",
-      "frame-src 'self' https://*.firebaseapp.com",
+      "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://api.anthropic.com https://api.sendgrid.com https://api.deepgram.com https://www.google.com",
+      "frame-src 'self' https://*.firebaseapp.com https://www.google.com/recaptcha/",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

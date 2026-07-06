@@ -1,85 +1,659 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/lib/useAuth";
-import { ArrowRightIcon } from "@/components/icons";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useFirebaseAuth } from "@/lib/firebase-auth";
+import { cn, passwordStrength, COUNTRIES } from "@/lib/utils";
+import { ArrowRightIcon, EyeIcon, EyeOffIcon, CheckIcon, XIcon, Loader2Icon } from "lucide-react";
 
-export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
-  const { login, user } = useAuth();
+// ── reCAPTCHA v3 helpers ──────────────────────────────────
+declare global {
+  interface Window { grecaptcha: { ready: (cb: () => void) => void; execute: (key: string, opts: { action: string }) => Promise<string>; } | undefined; onRecaptchaLoad: (() => void) | undefined; }
+}
+
+let recaptchaLoadFailed = false; // Module-level — persists across re-renders
+
+function loadRecaptchaScript(siteKey: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    // Already loaded — return immediately
+    if (window.grecaptcha?.ready) { resolve(true); return; }
+    // Already failed in this session — don't retry
+    if (recaptchaLoadFailed) { resolve(false); return; }
+    // Timeout after 8 seconds — don't block the form forever
+    const timeout = setTimeout(() => {
+      console.warn("[reCAPTCHA] Script load timed out");
+      recaptchaLoadFailed = true;
+      resolve(false);
+    }, 8000);
+    window.onRecaptchaLoad = () => {
+      clearTimeout(timeout);
+      // Wait a tick for grecaptcha to fully initialize
+      setTimeout(() => resolve(true), 300);
+    };
+    const script = document.createElement("script");
+    script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
+    script.async = true; script.defer = true;
+    script.onerror = () => {
+      clearTimeout(timeout);
+      console.warn("[reCAPTCHA] Script failed to load — network or blocker issue");
+      recaptchaLoadFailed = true;
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+}
+
+async function getRecaptchaToken(siteKey: string): Promise<string | null> {
+  if (!siteKey) return null;
+  try {
+    const loaded = await loadRecaptchaScript(siteKey);
+    if (!loaded || !window.grecaptcha?.execute) return null;
+    const token = await window.grecaptcha.execute(siteKey, { action: "signup" });
+    return token || null;
+  } catch (e) {
+    console.warn("[reCAPTCHA] Token generation failed:", e);
+    return null;
+  }
+}
+
+// ── Inner component (uses useSearchParams) ────────────────
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { user, loading: authLoading, signInWithEmail, signUpWithEmail, signInWithGoogle, resetPassword } = useFirebaseAuth();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.includes("@")) {
-      setError("Please enter a valid email address");
-      return;
+  const defaultMode = (searchParams.get("mode") === "signup" ? "signup" : "signin") as "signin" | "signup";
+  const [mode, setMode] = useState<"signin" | "signup">(defaultMode);
+
+  // Redirect if already signed in with real account
+  useEffect(() => {
+    if (!authLoading && user && !user.isGuest) {
+      router.push("/app");
     }
-    setError("");
-    setLoading(true);
-    setTimeout(() => {
-      login(email);
-      setLoading(false);
-      setSuccess(true);
-      setTimeout(() => router.push("/app"), 800);
-    }, 1200);
+  }, [user, authLoading, router]);
+
+  // ── Form state ──────────────────────────────────────────
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [username, setUsername] = useState("");
+  const [country, setCountry] = useState("");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [captchaBlocked, setCaptchaBlocked] = useState(false);
+
+  // ── Username availability ───────────────────────────────
+  const [usernameStatus, setUsernameStatus] = useState<"idle" | "available" | "taken" | "checking">("idle");
+  const usernameTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const checkUsername = useCallback(async (val: string) => {
+    if (val.trim().length < 2) { setUsernameStatus("idle"); return; }
+    setUsernameStatus("checking");
+    try {
+      const res = await fetch("/api/auth/check-username", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: val.trim() }),
+      });
+      const data = await res.json();
+      setUsernameStatus(data.available ? "available" : "taken");
+    } catch {
+      setUsernameStatus("idle"); // Graceful — allow on error
+    }
+  }, []);
+
+  const handleUsernameChange = (val: string) => {
+    setUsername(val);
+    setUsernameStatus("idle");
+    if (usernameTimer.current) clearTimeout(usernameTimer.current);
+    if (val.trim().length >= 2) {
+      usernameTimer.current = setTimeout(() => checkUsername(val), 500);
+    }
   };
 
+  // ── Validation ──────────────────────────────────────────
+  function validateSignUp(): boolean {
+    const errs: Record<string, string> = {};
+    if (!email.includes("@")) errs.email = "Please enter a valid email";
+    if (password.length < 8) errs.password = "Password must be at least 8 characters";
+    else if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) errs.password = "Password must contain letters and numbers";
+    if (password !== confirmPassword) errs.confirmPassword = "Passwords do not match";
+    if (username.trim().length < 2) errs.username = "Username must be at least 2 characters";
+    else if (!/^[a-zA-Z0-9_]+$/.test(username.trim())) errs.username = "Only letters, numbers, and underscores";
+    if (!country) errs.country = "Please select your country";
+    if (!agreedToTerms) errs.terms = "You must agree to the Terms and Privacy Policy";
+    setFieldErrors(errs);
+    return Object.keys(errs).length === 0;
+  }
+
+  function validateSignIn(): boolean {
+    const errs: Record<string, string> = {};
+    if (!email.includes("@")) errs.email = "Please enter a valid email";
+    if (!password) errs.password = "Password is required";
+    setFieldErrors(errs);
+    return Object.keys(errs).length === 0;
+  }
+
+  // ── Password strength ───────────────────────────────────
+  const pwStrength = password.length > 0 ? passwordStrength(password) : null;
+
+  // ── Handlers ────────────────────────────────────────────
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateSignIn()) return;
+    setError(""); setSuccess(""); setSubmitting(true);
+
+    // CAPTCHA verification — must pass before any credential check
+    const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+    const captchaToken = await getRecaptchaToken(siteKey);
+    if (captchaToken) {
+      try {
+        const verifyRes = await fetch("/api/auth/verify-recaptcha", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: captchaToken }),
+        });
+        const verifyData = await verifyRes.json();
+        if (!verifyData.success) {
+          setError("Security verification failed. Please try again.");
+          setSubmitting(false);
+          return;
+        }
+      } catch {
+        setError("Security check failed. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+    } else if (siteKey && recaptchaLoadFailed) {
+      // reCAPTCHA couldn't load — warn but proceed with server-side protections
+      console.warn("[reCAPTCHA] Skipped for sign-in — server-side rate limiting + bot detection still active");
+      setCaptchaBlocked(true);
+      // Don't block — fall through to auth. Server-side middleware still enforces
+      // rate limiting (5/min), bot scoring, and rapid-fire detection.
+    }
+    // If siteKey is empty (not configured), silently skip — dev fallback
+
+    try {
+      await signInWithEmail(email, password);
+      localStorage.setItem("gank_user", JSON.stringify({
+        id: "user_" + new Date().getTime().toString(36), name: email.split("@")[0], email, isGuest: false, isPremium: false
+      }));
+      setSuccess("Signed in! Redirecting...");
+      setTimeout(() => router.push("/app"), 800);
+    } catch (err) {
+      console.error("[SignIn]", err);
+      const msg = err instanceof Error ? err.message : "";
+      if (msg.includes("invalid-credential") || msg.includes("wrong-password")) {
+        setError("Invalid email or password. Please check your credentials and try again.");
+      } else if (msg.includes("too-many-requests")) {
+        setError("Too many attempts. Please wait a moment and try again.");
+      } else if (msg.includes("user-not-found")) {
+        // Don't leak whether the email exists — use the same message as invalid password
+        setError("Invalid email or password. Please check your credentials and try again.");
+      } else if (msg.includes("Firebase not available")) {
+        setError("Authentication service is temporarily unavailable. Please refresh the page and try again.");
+      } else {
+        setError("Sign in failed. Please refresh and try again.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateSignUp()) return;
+    if (usernameStatus === "taken") { setError("That username is already taken. Please choose another."); return; }
+    setError(""); setSuccess(""); setSubmitting(true);
+
+    // CAPTCHA verification
+    const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+    const captchaToken = await getRecaptchaToken(siteKey);
+    if (captchaToken) {
+      try {
+        const verifyRes = await fetch("/api/auth/verify-recaptcha", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: captchaToken }),
+        });
+        const verifyData = await verifyRes.json();
+        if (!verifyData.success) {
+          setError("Security verification failed. Please try again.");
+          setSubmitting(false);
+          return;
+        }
+      } catch {
+        setError("Security check failed. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+    } else if (siteKey && recaptchaLoadFailed) {
+      // reCAPTCHA couldn't load — warn but proceed with server-side protections
+      console.warn("[reCAPTCHA] Skipped for sign-up — server-side rate limiting + bot detection still active");
+      setCaptchaBlocked(true);
+      // Don't block — fall through to auth
+    }
+    // If siteKey is empty (not configured), silently skip — dev fallback
+
+    try {
+      await signUpWithEmail(email, password, username.trim(), {
+        username: username.trim(),
+        country,
+        acceptedTerms: agreedToTerms,
+      });
+      localStorage.setItem("gank_user", JSON.stringify({
+        id: "user_" + new Date().getTime().toString(36), name: username.trim() || email.split("@")[0], email, isGuest: false, isPremium: false
+      }));
+      try {
+        const existing = JSON.parse(localStorage.getItem("ib_user_settings") || "{}");
+        localStorage.setItem("ib_user_settings", JSON.stringify({
+          ...existing, username: username.trim(), country, email,
+        }));
+      } catch { /* best effort */ }
+
+      // Immediately trigger verification email (Firebase native, always works)
+      try {
+        const { firebase } = await import("@/lib/firebase");
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const currentUser = (firebase.auth as any)?.currentUser;
+        if (currentUser && firebase.modules?.sendEmailVerification) {
+          await firebase.modules.sendEmailVerification(currentUser);
+          console.log("[SignUp] Verification email sent automatically");
+        }
+      } catch (e) { console.warn("[SignUp] Could not auto-send verification:", e); }
+
+      setSuccess("Account created! Redirecting...");
+      setTimeout(() => router.push("/auth/onboarding"), 1000);
+    } catch (err) {
+      console.error("[SignUp]", err);
+      const msg = err instanceof Error ? err.message : "";
+      if (msg.includes("email-already-in-use")) {
+        setError(""); // Clear to avoid duplicate messages
+        setError("An account with this email already exists.");
+        // Don't switch automatically — show a button instead
+      } else if (msg.includes("Firebase not available")) {
+        setError("Authentication service is temporarily unavailable. Please refresh the page and try again.");
+      } else {
+        setError(msg || "Account creation failed. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setError(""); setSubmitting(true);
+    try {
+      await signInWithGoogle();
+      localStorage.setItem("gank_user", JSON.stringify({
+        id: "google_" + new Date().getTime().toString(36), name: email || "User", email: email || "user@gmail.com", isGuest: false, isPremium: false
+      }));
+    } catch (err) {
+      console.error("[GoogleSignIn]", err);
+      const msg = err instanceof Error ? err.message : "";
+      if (msg.includes("popup-closed-by-user")) {
+        setError("Sign-in popup was closed. Please try again.");
+      } else if (msg.includes("Firebase not available")) {
+        setError("Authentication service unavailable. Please refresh and try again.");
+      } else {
+        setError("Google sign-in failed. Please try again or use email sign-in.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    if (!email.includes("@")) { setError("Enter your email address first"); return; }
+    setError(""); setSubmitting(true);
+    try {
+      await resetPassword(email);
+      setSuccess("Password reset link sent! Check your inbox.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to send reset email");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // ── Loading state ───────────────────────────────────────
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-hero">
+        <div className="text-muted-foreground text-sm">Loading...</div>
+      </div>
+    );
+  }
+
+  // ── Render ──────────────────────────────────────────────
   return (
     <div className="min-h-screen flex flex-col bg-gradient-hero">
       <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-md">
+          {/* Logo */}
           <div className="text-center mb-8">
             <Link href="/" className="inline-flex items-center gap-2 mb-6">
               <img src="/logo-icon.png" alt="InterviewBanker" className="w-10 h-10 rounded-lg" />
               <span className="font-semibold text-lg">InterviewBanker</span>
             </Link>
-            <h1 className="text-2xl font-bold text-foreground mb-2">Sign In or Create Account</h1>
-            <p className="text-sm text-muted-foreground">Enter your email to continue</p>
           </div>
 
+          {/* Guest banner */}
           {user?.isGuest && (
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-6 text-sm text-blue-800">
-              You are browsing as a <strong>guest</strong>. Sign in to save your progress.
+              You are browsing as a <strong>guest</strong>. Create an account to save your progress.
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <input
-                type="email" value={email}
-                onChange={(e) => { setEmail(e.target.value); setError(""); }}
-                placeholder="Enter your email"
-                className="w-full px-4 py-3 rounded-xl border border-border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                disabled={loading || success}
-              />
-              {error && <p className="text-xs text-red-500 mt-1.5 ml-1">{error}</p>}
-              {success && <p className="text-xs text-green-600 mt-1.5 ml-1">Signed in! Redirecting...</p>}
-            </div>
+          {/* Mode tabs */}
+          <div className="flex bg-muted rounded-xl p-1 mb-6">
             <button
-              type="submit" disabled={loading || success || !email}
-              className="w-full bg-gradient-brand text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              type="button"
+              onClick={() => { setMode("signin"); setError(""); setSuccess(""); setFieldErrors({}); }}
+              className={cn(
+                "flex-1 py-2.5 rounded-lg text-sm font-medium transition-all",
+                mode === "signin" ? "bg-white text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              )}
             >
-              {loading ? "Sending link..." : success ? "Signed In" : <>Continue <ArrowRightIcon size={16} /></>}
+              Sign In
             </button>
-          </form>
+            <button
+              type="button"
+              onClick={() => { setMode("signup"); setError(""); setSuccess(""); setFieldErrors({}); }}
+              className={cn(
+                "flex-1 py-2.5 rounded-lg text-sm font-medium transition-all",
+                mode === "signup" ? "bg-white text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Create Account
+            </button>
+          </div>
 
+          <h1 className="text-2xl font-bold text-foreground mb-1 text-center">
+            {mode === "signin" ? "Welcome Back" : "Create Your Account"}
+          </h1>
+          <p className="text-sm text-muted-foreground mb-6 text-center">
+            {mode === "signin"
+              ? "Sign in to continue your interview preparation"
+              : "Start your journey to ace those interviews"}
+          </p>
+
+          {/* Success/Error messages */}
+          {captchaBlocked && (
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-sm">
+              <p className="font-semibold text-amber-800 mb-1">Additional security check unavailable</p>
+              <p className="text-amber-700 mb-2">
+                Our security check couldn&apos;t load right now. Server-side verification is still active to protect your account.
+              </p>
+              <p className="text-amber-700 text-xs">
+                You can continue, but if this happens often, check whether your network or security software blocks connections to Google services.
+              </p>
+            </div>
+          )}
+          {error && (
+            <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-4 text-sm text-red-700">
+              {error}
+              {error.includes("already exists") && (
+                <button
+                  type="button"
+                  onClick={() => { setMode("signin"); setError(""); setFieldErrors({}); }}
+                  className="block mt-2 text-primary font-medium hover:underline text-xs"
+                >
+                  Switch to Sign In with this email →
+                </button>
+              )}
+            </div>
+          )}
+          {success && (
+            <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-4 text-sm text-green-700">{success}</div>
+          )}
+
+          {/* reCAPTCHA notice — required by Google ToS for invisible reCAPTCHA v3 */}
+          <p className="text-[10px] text-muted-foreground text-center mt-2 mb-4">
+            This site is protected by reCAPTCHA and the Google{" "}
+            <a href="https://policies.google.com/privacy" className="underline" target="_blank" rel="noopener">Privacy Policy</a>{" "}
+            and{" "}
+            <a href="https://policies.google.com/terms" className="underline" target="_blank" rel="noopener">Terms of Service</a> apply.
+          </p>
+
+          {/* ── Sign In Form ─────────────────────────────── */}
+          {mode === "signin" && (
+            <form onSubmit={handleSignIn} className="space-y-4">
+              <div>
+                <label className="text-xs font-medium text-foreground block mb-1.5">Email</label>
+                <input
+                  type="email" value={email}
+                  onChange={(e) => { setEmail(e.target.value); setError(""); setFieldErrors(f => ({ ...f, email: "" })); }}
+                  placeholder="you@example.com"
+                  className={cn(
+                    "w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors",
+                    fieldErrors.email ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                  )}
+                  disabled={submitting}
+                  autoComplete="email"
+                />
+                {fieldErrors.email && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.email}</p>}
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-medium text-foreground">Password</label>
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    disabled={submitting}
+                    className="text-xs text-primary hover:underline font-medium"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => { setPassword(e.target.value); setError(""); setFieldErrors(f => ({ ...f, password: "" })); }}
+                    placeholder="Enter your password"
+                    className={cn(
+                      "w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors pr-10",
+                      fieldErrors.password ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                    )}
+                    disabled={submitting}
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
+                  </button>
+                </div>
+                {fieldErrors.password && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.password}</p>}
+              </div>
+              <button
+                type="submit"
+                disabled={submitting || !email || !password}
+                className="w-full bg-gradient-brand text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                {submitting ? "Signing in..." : <>Sign In <ArrowRightIcon size={16} /></>}
+              </button>
+            </form>
+          )}
+
+          {/* ── Sign Up Form ─────────────────────────────── */}
+          {mode === "signup" && (
+            <form onSubmit={handleSignUp} className="space-y-4">
+              {/* Email */}
+              <div>
+                <label className="text-xs font-medium text-foreground block mb-1.5">Email</label>
+                <input
+                  type="email" value={email}
+                  onChange={(e) => { setEmail(e.target.value); setError(""); setFieldErrors(f => ({ ...f, email: "" })); }}
+                  placeholder="you@example.com"
+                  className={cn(
+                    "w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors",
+                    fieldErrors.email ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                  )}
+                  disabled={submitting}
+                  autoComplete="email"
+                />
+                {fieldErrors.email && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.email}</p>}
+              </div>
+
+              {/* Username */}
+              <div>
+                <label className="text-xs font-medium text-foreground block mb-1.5">
+                  Username <span className="text-muted-foreground/50">(public)</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type="text" value={username}
+                    onChange={(e) => handleUsernameChange(e.target.value)}
+                    placeholder="your_username"
+                    className={cn(
+                      "w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors font-mono",
+                      fieldErrors.username ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                    )}
+                    disabled={submitting}
+                    autoComplete="username"
+                  />
+                  {usernameStatus !== "idle" && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2">
+                      {usernameStatus === "checking" && <Loader2Icon size={14} className="animate-spin text-muted-foreground" />}
+                      {usernameStatus === "available" && <CheckIcon size={14} className="text-green-500" />}
+                      {usernameStatus === "taken" && <XIcon size={14} className="text-red-500" />}
+                    </span>
+                  )}
+                </div>
+                {fieldErrors.username && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.username}</p>}
+                {usernameStatus === "available" && <p className="text-xs text-green-600 mt-1 ml-1">Username available</p>}
+                {usernameStatus === "taken" && <p className="text-xs text-red-500 mt-1 ml-1">Username already taken</p>}
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="text-xs font-medium text-foreground block mb-1.5">Password</label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => { setPassword(e.target.value); setError(""); setFieldErrors(f => ({ ...f, password: "" })); }}
+                    placeholder="Min. 8 characters with letters & numbers"
+                    className={cn(
+                      "w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors pr-10",
+                      fieldErrors.password ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                    )}
+                    disabled={submitting}
+                    autoComplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
+                  </button>
+                </div>
+                {pwStrength && (
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <div className="flex-1 h-1 bg-muted rounded-full overflow-hidden">
+                      <div className={cn(
+                        "h-full rounded-full transition-all",
+                        pwStrength.score <= 2 ? "w-1/3 bg-red-500" : pwStrength.score <= 4 ? "w-2/3 bg-amber-500" : "w-full bg-green-500"
+                      )} />
+                    </div>
+                    <span className={cn("text-[10px] font-medium", pwStrength.color)}>{pwStrength.label}</span>
+                  </div>
+                )}
+                {fieldErrors.password && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.password}</p>}
+              </div>
+
+              {/* Confirm Password */}
+              <div>
+                <label className="text-xs font-medium text-foreground block mb-1.5">Confirm Password</label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => { setConfirmPassword(e.target.value); setFieldErrors(f => ({ ...f, confirmPassword: "" })); }}
+                  placeholder="Re-enter your password"
+                  className={cn(
+                    "w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors",
+                    fieldErrors.confirmPassword ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                  )}
+                  disabled={submitting}
+                  autoComplete="new-password"
+                />
+                {fieldErrors.confirmPassword && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.confirmPassword}</p>}
+              </div>
+
+              {/* Country */}
+              <div>
+                <label className="text-xs font-medium text-foreground block mb-1.5">Country</label>
+                <select
+                  value={country}
+                  onChange={(e) => { setCountry(e.target.value); setFieldErrors(f => ({ ...f, country: "" })); }}
+                  className={cn(
+                    "w-full px-4 py-3 rounded-xl border bg-white text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors",
+                    fieldErrors.country ? "border-red-300 ring-1 ring-red-200" : "border-border"
+                  )}
+                  disabled={submitting}
+                >
+                  <option value="">Select country...</option>
+                  {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
+                </select>
+                {fieldErrors.country && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.country}</p>}
+              </div>
+
+              {/* Terms */}
+              <div>
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={agreedToTerms}
+                    onChange={(e) => { setAgreedToTerms(e.target.checked); setFieldErrors(f => ({ ...f, terms: "" })); }}
+                    className="mt-0.5 w-4 h-4 rounded border-border text-primary focus:ring-primary/20"
+                    disabled={submitting}
+                  />
+                  <span className="text-xs text-muted-foreground leading-relaxed">
+                    I agree to the{" "}
+                    <Link href="/legal/terms" className="text-primary hover:underline font-medium">Terms of Service</Link>
+                    {" "}and{" "}
+                    <Link href="/legal/privacy-policy" className="text-primary hover:underline font-medium">Privacy Policy</Link>
+                  </span>
+                </label>
+                {fieldErrors.terms && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.terms}</p>}
+              </div>
+
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={submitting || !email || !password || !confirmPassword || !username || !country || !agreedToTerms}
+                className="w-full bg-gradient-brand text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                {submitting ? "Creating Account..." : <>Create Account <ArrowRightIcon size={16} /></>}
+              </button>
+            </form>
+          )}
+
+          {/* Divider + Google */}
           <div className="flex items-center gap-4 my-6">
             <hr className="flex-1 border-border" />
             <span className="text-xs text-muted-foreground">Or continue with</span>
             <hr className="flex-1 border-border" />
           </div>
 
-          {/* Google Sign-In (Firebase Auth) */}
           <button
+            type="button"
             className="w-full border-2 border-border rounded-xl py-3 flex items-center justify-center gap-3 hover:border-gray-400 hover:bg-gray-50 transition-all font-medium text-sm"
-            disabled={loading}
-            onClick={() => { login("google_user@interviewbanker.com"); setSuccess(true); setTimeout(() => router.push("/app"), 800); }}
+            disabled={submitting}
+            onClick={handleGoogleSignIn}
           >
             <svg width="20" height="20" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
@@ -90,13 +664,14 @@ export default function LoginPage() {
             Continue with Google
           </button>
 
+          {/* Guest / Footer */}
           <div className="text-center mt-4">
             <Link href="/app" className="text-xs text-muted-foreground hover:text-primary transition-colors">
               <span className="text-primary font-medium underline">Continue as guest</span> — dev mode only
             </Link>
           </div>
 
-          <div className="text-center mt-10">
+          <div className="text-center mt-6">
             <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
               <Link href="/legal/privacy-policy" className="hover:text-foreground">Privacy Policy</Link>
               <span>·</span>
@@ -106,5 +681,18 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// ── SSR-safe export with Suspense boundary ────────────────
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-gradient-hero">
+        <Loader2Icon size={24} className="text-primary animate-spin" />
+      </div>
+    }>
+      <LoginContent />
+    </Suspense>
   );
 }
