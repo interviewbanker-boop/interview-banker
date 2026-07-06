@@ -1,11 +1,34 @@
 // POST /api/email/send
-// Sends email via SendGrid. Server-side only — not exposed to client.
+// Sends email via SendGrid. Server-side only — requires auth.
 // Body: { to, subject, text, html? }
 // Requires SENDGRID_API_KEY in .env.local
 
 import { NextRequest, NextResponse } from "next/server";
+import { getAuthFromRequest } from "@/lib/auth-guard";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { getBotScore } from "@/lib/bot-detection";
 
 export async function POST(request: NextRequest) {
+  // 1. Bot check — block bots from email endpoint (spam vector)
+  if (getBotScore(request) >= 50) {
+    return NextResponse.json({ error: "Access denied" }, { status: 403 });
+  }
+
+  // 2. Auth required
+  const user = await getAuthFromRequest(request);
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  }
+
+  // 3. Rate limiting — very strict (prevents email spam)
+  const rate = checkRateLimit(`email-send:${user.uid}`, 5, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded — please wait before sending another email" },
+      { status: 429, headers: { "Retry-After": String(rate.resetSeconds) } }
+    );
+  }
+
   try {
     const body = await request.json();
     const { to, subject, text, html } = body;
@@ -36,7 +59,7 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         personalizations: [{ to: [{ email: to }] }],
         from: {
-          email: process.env.SENDGRID_FROM_EMAIL || process.env.SUPPORT_EMAIL || "interviewbanker@gmail.com",
+          email: process.env.SENDGRID_FROM_EMAIL || "noreply@www.interviewbanker.com",
           name: "InterviewBanker",
         },
         subject,

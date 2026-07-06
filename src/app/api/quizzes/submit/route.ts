@@ -1,8 +1,33 @@
 // POST /api/quizzes/submit — Grade quiz answers
+// Requires authentication.
+
 import { NextRequest, NextResponse } from "next/server";
 import { QUIZZES } from "@/lib/quizData";
+import { getAuthFromRequest } from "@/lib/auth-guard";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { getBotScore } from "@/lib/bot-detection";
 
 export async function POST(request: NextRequest) {
+  // 1. Bot check
+  if (getBotScore(request) >= 70) {
+    return NextResponse.json({ error: "Access denied" }, { status: 403 });
+  }
+
+  // 2. Auth required
+  const user = await getAuthFromRequest(request);
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  }
+
+  // 3. Rate limiting
+  const rate = checkRateLimit(`quiz-submit:${user.uid}`, 10, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded" },
+      { status: 429, headers: { "Retry-After": String(rate.resetSeconds) } }
+    );
+  }
+
   try {
     const body = await request.json();
     const { quizId, answers } = body as { quizId: string; answers: number[] };

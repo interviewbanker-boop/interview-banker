@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /checkout/
+
+# Crawl-delay: 10 (uncomment if bots are hitting too hard)
+Sitemap: https://www.interviewbanker.com/sitemap.xml

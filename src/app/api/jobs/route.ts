@@ -1,13 +1,32 @@
 // GET  /api/jobs?region=&industry=&seniority=&city=&search=&limit=20&page=1
 //      Returns regional reference listings + ATS-ingested jobs merged.
+//      Public directory data — rate-limited, no auth required.
 // POST /api/jobs — trigger data refresh (delegates to /api/jobs/ingest)
 
 import { NextRequest, NextResponse } from "next/server";
 import { REGIONAL_JOBS, REGIONS } from "@/lib/jobsByRegion";
 import { loadIngestedJobs } from "@/lib/ingestedJobs";
 import { getSourceSummary } from "@/lib/jobPipeline";
+import { getIP } from "@/lib/auth-guard";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { getBotScore } from "@/lib/bot-detection";
 
 export async function GET(request: NextRequest) {
+  // 1. Bot check
+  if (getBotScore(request) >= 70) {
+    return NextResponse.json({ error: "Access denied" }, { status: 403 });
+  }
+
+  // 2. Rate limiting (per-IP — public directory data)
+  const ip = getIP(request);
+  const rate = checkRateLimit(`jobs:${ip}`, 30, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded" },
+      { status: 429, headers: { "Retry-After": String(rate.resetSeconds) } }
+    );
+  }
+
   const { searchParams } = new URL(request.url);
   const region = searchParams.get("region") || "All";
   const industry = searchParams.get("industry") || "All";
@@ -62,7 +81,14 @@ export async function GET(request: NextRequest) {
   });
 }
 
-export async function POST() {
+export async function POST(request: NextRequest) {
+  // POST triggers data refresh — auth required
+  const { getAuthFromRequest } = await import("@/lib/auth-guard");
+  const user = await getAuthFromRequest(request);
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  }
+
   // Delegate to the real ingestion pipeline
   try {
     const { runFullIngestion } = await import("@/lib/jobPipeline");
