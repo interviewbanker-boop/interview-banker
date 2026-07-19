@@ -1,5 +1,5 @@
 // POST /api/faq/ask
-// Claude-powered FAQ retrieval — expensive endpoint, aggressively rate-limited.
+// DeepSeek-powered FAQ retrieval — expensive endpoint, aggressively rate-limited.
 // Public (no auth) but very strict rate limiting to prevent cost exploitation.
 
 import { NextRequest, NextResponse } from "next/server";
@@ -7,15 +7,17 @@ import { ALL_FAQS } from "@/lib/faqDatabase";
 import { getIP } from "@/lib/auth-guard";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getBotScore } from "@/lib/bot-detection";
+import { getServerEnv } from "@/lib/server-env";
 
-const CLAUDE_API_URL = "https://api.anthropic.com/v1/messages";
+const DEEPSEEK_URL = "https://api.deepseek.com/v1/chat/completions";
 
-function getClaudeKey(): string {
-  return process.env.CLAUDE_API_KEY || process.env.NEXT_PUBLIC_CLAUDE_API_KEY || "";
+// Unified key read — same source as the relay and all other DeepSeek callers.
+function getApiKey(): string {
+  return getServerEnv("DEEPSEEK_API_KEY");
 }
 
-function isClaudeReady(): boolean {
-  return getClaudeKey().length > 10;
+function isConfigured(): boolean {
+  return getApiKey().length > 10;
 }
 
 function buildFAQContext(): string {
@@ -24,16 +26,15 @@ function buildFAQContext(): string {
   ).join("\n\n");
 }
 
-const SYSTEM_PROMPT = `You are a helpful support assistant for InterviewBanker, an AI-powered finance interview preparation platform. Your job is to help users with questions about the website itself — how features work, account management, troubleshooting, subscriptions, navigation, and similar.
+const SYSTEM_PROMPT = `You are a helpful support assistant for InterviewBanker, an AI-powered finance interview preparation platform. Answer user questions about the website — features, accounts, subscriptions, navigation, troubleshooting.
 
-You have access to the site's FAQ database. Answer the user's question based on the FAQ content provided below. If the FAQ content does contain a relevant answer, extract and summarize it clearly. If the FAQ content does NOT contain a relevant answer, say so honestly and suggest the user contact support.
+Return your response as JSON: { "answer": string, "confidence": "high"|"medium"|"low", "category": string|null }
 
-IMPORTANT RULES:
-1. Answer ONLY from the FAQ content provided — do not make up information
-2. Be concise and direct — users want quick help, not essays
-3. If the question is about finance technical topics (DCF, LBO, valuation, etc.), politely redirect them to the Question Bank or Mock Interview features instead of answering
-4. If you are unsure or the FAQ doesn't cover the topic, set confidence to "low"
-5. Return your response as a JSON object with fields: answer (string), confidence ("high"|"medium"|"low"), category (string or null)
+Rules:
+1. Answer ONLY from the FAQ content below — do not make up information
+2. If the FAQ doesn't cover the topic, set confidence to "low" and suggest contacting support
+3. Finance technical questions (DCF, LBO, etc.) → redirect to the Question Bank or Finance Quizzes
+4. Be concise — users want quick help
 
 FAQ CONTENT:
 ---
@@ -41,17 +42,15 @@ ${buildFAQContext()}
 ---`;
 
 export async function POST(request: NextRequest) {
-  // 1. Bot check — block bots from expensive endpoint
   if (getBotScore(request) >= 50) {
     return NextResponse.json({ error: "Access denied" }, { status: 403 });
   }
 
-  // 2. Aggressive rate limiting — Claude API calls cost money
   const ip = getIP(request);
-  const rate = checkRateLimit(`faq-ask:${ip}`, 5, 60_000); // 5 req/min
+  const rate = checkRateLimit(`faq-ask:${ip}`, 5, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(
-      { error: "Rate limit exceeded — this endpoint is rate-limited to prevent abuse" },
+      { error: "Rate limit exceeded" },
       { status: 429, headers: { "Retry-After": String(rate.resetSeconds) } }
     );
   }
@@ -62,37 +61,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Query too short" }, { status: 400 });
     }
 
-    // If Claude is not configured, fall back to keyword matching
-    if (!isClaudeReady()) {
+    if (!isConfigured()) {
       const { searchFAQs } = await import("@/lib/faqDatabase");
       const result = searchFAQs(query);
       return NextResponse.json({
-        query,
-        found: !!result,
-        answer: result?.answer || "I couldn't find an answer to your question. Try rephrasing or contact support.",
-        category: result?.category || null,
-        confidence: result ? "medium" : "low",
-        method: "keyword",
+        query, found: !!result,
+        answer: result?.answer || "I couldn't find an answer. Try rephrasing or contact support.",
+        category: result?.category || null, confidence: result ? "medium" : "low", method: "keyword",
       });
     }
 
-    const apiKey = getClaudeKey();
-    const response = await fetch(CLAUDE_API_URL, {
+    const response = await fetch(DEEPSEEK_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-      },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${getApiKey()}` },
       body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 500,
-        system: SYSTEM_PROMPT,
+        model: "deepseek-chat", max_tokens: 500, temperature: 0.3,
         messages: [
-          {
-            role: "user",
-            content: `User question: "${query}"\n\nPlease find the most relevant FAQ answer and respond in the JSON format specified.`,
-          },
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: `User question: "${query}"\n\nFind the most relevant FAQ answer and respond in the JSON format specified.` },
         ],
       }),
     });
@@ -101,55 +87,39 @@ export async function POST(request: NextRequest) {
       const { searchFAQs } = await import("@/lib/faqDatabase");
       const result = searchFAQs(query);
       return NextResponse.json({
-        query,
-        found: !!result,
-        answer: result?.answer || "I couldn't find an answer to your question. Try rephrasing or contact support.",
-        category: result?.category || null,
-        confidence: result ? "medium" : "low",
-        method: "keyword-fallback",
+        query, found: !!result,
+        answer: result?.answer || "I couldn't find an answer.", category: result?.category || null,
+        confidence: result ? "medium" : "low", method: "keyword-fallback",
       });
     }
 
     const data = await response.json();
-    const text = data.content?.[0]?.text || "";
+    const text = data.choices?.[0]?.message?.content || "";
 
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (jsonMatch) {
       try {
         const parsed = JSON.parse(jsonMatch[0]);
         return NextResponse.json({
-          query,
-          found: parsed.confidence !== "low",
-          answer: parsed.answer || "I couldn't find a specific answer to your question.",
-          category: parsed.category || null,
-          confidence: parsed.confidence || "medium",
-          method: "claude",
+          query, found: parsed.confidence !== "low",
+          answer: parsed.answer || "No specific answer found.",
+          category: parsed.category || null, confidence: parsed.confidence || "medium", method: "deepseek",
         });
       } catch {
         return NextResponse.json({
-          query,
-          found: true,
-          answer: text.trim() || "I received your question but couldn't process the response. Please try again.",
-          category: null,
-          confidence: "medium",
-          method: "claude-raw",
+          query, found: true, answer: text.trim(), category: null, confidence: "medium", method: "deepseek-raw",
         });
       }
     }
 
     return NextResponse.json({
-      query,
-      found: text.trim().length > 10,
-      answer: text.trim() || "I couldn't generate a response. Please try rephrasing your question.",
-      category: null,
-      confidence: "medium",
-      method: "claude-raw",
+      query, found: text.trim().length > 10, answer: text.trim(), category: null, confidence: "medium", method: "deepseek-raw",
     });
 
   } catch (e) {
-    console.error("[FAQ Ask] Failed:", e instanceof Error ? e.message : e);
+    console.error("[FAQ Ask]", e instanceof Error ? e.message : e);
     return NextResponse.json(
-      { error: "Failed to process your question", answer: "Sorry, something went wrong. Please try again or contact support.", confidence: "low", found: false },
+      { error: "Failed to process", answer: "Something went wrong. Please try again.", confidence: "low", found: false },
       { status: 500 }
     );
   }

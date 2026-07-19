@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 const companies = [
   { name: "Goldman Sachs", logo: "/companies/Goldman-Sachs-Logo.jpg" },
   { name: "JPMorgan Chase", logo: "/companies/jp morgan chase.png" },
@@ -33,52 +31,60 @@ const companies = [
   { name: "Perella Weinberg", logo: "/companies/PWP_logo.png" },
   { name: "Rabobank", logo: "/companies/rabobank.jpg" },
   { name: "Rothschild & Co", logo: "/companies/rothschild-co-logo-png.png" },
+  { name: "Tata Capital", logo: "/companies/tata_capital_logo.webp" },
 ];
 
-export default function CompanyLogosCarousel() {
-  const doubled = [...companies, ...companies];
+// Render 4 copies to guarantee the viewport is always filled + seamless wrap
+const track = [...companies, ...companies, ...companies, ...companies];
 
+export default function CompanyLogosCarousel() {
   return (
-    <div className="max-w-6xl mx-auto">
-      <p className="text-center text-xs text-muted-foreground mb-5">
-        Trusted by candidates interviewing at 30+ leading firms
-      </p>
-      <div
-        className="relative overflow-hidden group"
-        style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}
-      >
-        <div className="flex animate-marquee-fast group-hover:[animation-play-state:paused]">
-          {doubled.map((c, i) => (
-            <div
-              key={`${c.name}-${i}`}
-              className="flex-shrink-0 w-[180px] flex flex-col items-center gap-2 mx-4 group/logo cursor-default"
-            >
-              <div className="h-14 flex items-center justify-center transition-all duration-300">
-                <Image
-                  src={c.logo}
-                  alt={c.name}
-                  width={150}
-                  height={48}
-                  className="max-w-full max-h-full object-contain grayscale opacity-40 group-hover/logo:grayscale-0 group-hover/logo:opacity-100 transition-all duration-300 scale-95 group-hover/logo:scale-105"
-                  unoptimized
-                />
-              </div>
-              <span className="text-[10px] text-muted-foreground font-medium whitespace-nowrap opacity-0 group-hover/logo:opacity-100 transition-opacity duration-200">
-                {c.name}
-              </span>
-            </div>
-          ))}
+    <section className="py-14 bg-white overflow-hidden">
+      <div className="max-w-full mx-auto px-2">
+        <div className="text-center mb-8">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-[0.15em]">AI-powered prep for candidates interviewing at</p>
         </div>
+
+        <div className="relative marquee-container">
+          <div className="marquee-track group">
+            {track.map((c, i) => (
+              <div
+                key={`${c.name}-${i}`}
+                className="flex-shrink-0 w-[140px] flex items-center justify-center mx-1.5 group/logo cursor-default"
+              >
+                <div className="h-20 flex items-center justify-center">
+                  <img
+                    src={c.logo}
+                    alt={c.name}
+                    className="max-w-full max-h-full h-16 object-contain grayscale opacity-50 group-hover/logo:grayscale-0 group-hover/logo:opacity-100 transition-[opacity,filter] duration-200 group-hover/logo:scale-[1.03]"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
+
       <style jsx>{`
-        @keyframes marquee-fast {
+        .marquee-container {
+          overflow: hidden;
+          mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+          -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+        }
+        .marquee-track {
+          display: flex;
+          width: max-content;
+          animation: marquee 24s linear infinite;
+        }
+        .marquee-track:hover {
+          animation-play-state: paused;
+        }
+        @keyframes marquee {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
-        .animate-marquee-fast {
-          animation: marquee-fast 30s linear infinite;
-        }
       `}</style>
-    </div>
+    </section>
   );
 }

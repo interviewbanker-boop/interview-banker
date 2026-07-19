@@ -1,0 +1,207 @@
+[setup] seeded verified user: paddle.mrpaz64i@ib-test.com
+[action] clicking 'Upgrade to Pro' …
+
+================ CAPTURED EVIDENCE ================
+
+--- Main-frame navigations ---
+[nav] http://localhost:3000/auth/login
+[nav] http://localhost:3000/auth/login
+[nav] http://localhost:3000/app
+[nav] http://localhost:3000/app/subscription
+[nav] http://localhost:3000/app/subscription
+[nav] http://localhost:3000/?_ptxn=txn_01kxrq7874pajn1vc1a3qn9s4f
+[nav] http://localhost:3000/?_ptxn=txn_01kxrq7874pajn1vc1a3qn9s4f
+
+--- Paddle-related network responses ---
+[response 200] POST http://localhost:3000/api/paddle/checkout
+    body: {"url":"https://localhost:3000?_ptxn=txn_01kxrq7874pajn1vc1a3qn9s4f","transactionId":"txn_01kxrq7874pajn1vc1a3qn9s4f","error":null}
+[response 200] GET https://cdn.paddle.com/paddle/v2/paddle.js
+    body: !function(t,e){if("object"==typeof exports&&"object"==typeof module)module.exports=e();else if("function"==typeof define&&define.amd)define([],e);else{var n=e();for(var o in n)("object"==typeof exports?exports:t)[o]=n[o]}}(self,(function(){return function(){"use strict";var t,e={d:function(t,n){for(var o in n)e.o(n,o)&&!e.o(t,o)&&Object.defineProperty(t,o,{enumerable:!0,get:n[o]})},o:function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},r:function(t){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(t,"__esModule",{value:!0})}},n={};e.r(n),e.d(n,{Paddle:function(){return Wt},PaddleBillingV1:function(){return Wt}}),function(t){t.OVERLAY="overlay",t.INLINE="inline"}(t||(t={}));var o,r,i,a,d,s,c="multi-
+[response 200] GET https://sandbox-cdn.paddle.com/paddle/v2/assets/css/paddle.css
+    body: .paddle-hidden {
+  display: none !important;
+}
+
+.paddle-visible {
+  display: block !important;
+}
+
+.paddle_styled_button {
+  -webkit-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+  -webkit-appearance: none;
+}
+
+.paddle_styled_button.light {
+  font-family: 'Helvetica Neue', Helvetica, Arial, 'lucida grande', tahoma, verdana, arial, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+  color: #4e5665;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 9px;
+  padding-right: 9px;
+  box-sizing: content-box;
+  border: 1px solid;
+  border-color: #cdced0 #c5c6c8 #b6b7b9;
+  font-weight: bold;
+  font-size: 13px;
+  text-shadow: 0px 1px 0px #fff;
+  background: -webkit-linear-gradient(#fdfdfd 0%, #f6f7f8 100%);
+  background: -moz-l
+[response 200] GET https://sandbox-buy.paddle.com/paddlejs/v2?source_page=http%3A%2F%2Flocalhost%3A3000%2F%3F_ptxn%3Dtxn_01kxrq7874pajn1vc1a3qn9s4f
+    body: <!doctype html><html lang="en"><head><meta name="revision" value="6d91ffe797f840c2341137a4cd90ebf27fc1c09b"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,shrink-to-fit=no,user-scalable=no"/><meta name="theme-color" content="#000000"/><meta http-equiv="X-UA-Compatible" content="ie=edge"/><meta name="robots" content="noindex"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" media="print" id="fonts-css"/><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript><link rel="manifest" href="/manifest.json"/><link rel="apple-touch-icon"
+[response 200] GET https://sandbox-buy.paddle.com/assets/6d91ffe/index-CLO-E3BU.js
+    body: (function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const c of document.querySelectorAll('link[rel="modulepreload"]'))r(c);new MutationObserver(c=>{for(const a of c)if(a.type==="childList")for(const i of a.addedNodes)i.tagName==="LINK"&&i.rel==="modulepreload"&&r(i)}).observe(document,{childList:!0,subtree:!0});function n(c){const a={};return c.integrity&&(a.integrity=c.integrity),c.referrerPolicy&&(a.referrerPolicy=c.referrerPolicy),c.crossOrigin==="use-credentials"?a.credentials="include":c.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function r(c){if(c.ep)return;c.ep=!0;const a=n(c);fetch(c.href,a)}})();const q="modulepreload",M=function(t){return"/"+t},G={},J=function(e,n,r){let c=Promise.re
+[response 200] GET https://sandbox-buy.paddle.com/js/preInit.js
+    body: // Start Body Background Colour
+
+/**
+ * Adjusts the body background color based on the viewport width.
+ * On desktop, sets a semi-transparent dark overlay background.
+ * On mobile, skips the adjustment unless in preview mode.
+ */
+function adjustBodyBackgroundColor() {
+  try {
+    // window.innerWidth might return 0 if we lose focus from the current window while loading the checkout.
+    // e.g. clicking on a different browser tab when checkout is not loaded yet
+    var isMobile = window.innerWidth && window.innerWidth < 611
+    if (isMobile) {
+      // mobile
+
+      // we want to prevent the background color from being adjusted if the checkout is loaded as a preview in the dashboard
+      var isCheckoutLoadedInPreview = window.location.pathname.indexOf('/preview') !== -1
+      if (isChecko
+[response 200] GET https://sandbox-buy.paddle.com/js/config.js
+    body: env = { VITE_APP_ENV: 'sandbox',
+VITE_APPLE_PAY_MERCHANT_ID: 'merchant.paddle-sandbox',
+VITE_LOCALIZE_API_KEY: 'y5zO0syh5Yobq',
+VITE_CHECKOUT_API_URL: 'https://sandbox-checkout-service.paddle.com',
+VITE_CHECKOUT_ANALYTICS_API_URL: 'https://sandbox-checkout-analytics.paddle.com',
+VITE_SPREEDLY_API_URL: 'https://core.spreedly.com/v1',
+VITE_VGS_API_URL: 'https://sandbox.vgsapi.com',
+VITE_LOADING_TIME_KEY: 'paddleLoadingTime',
+VITE_CHECKOUT_PREFETCH_ROLLOUT_PERCENTAGE: '0',
+VITE_PADDLE_URL: 'https://sandbox-vendors.paddle.com',
+VITE_SENTRY_PUBLIC_DSN: 'https://60ac0563573f45389801089541e2c93c@o522631.ingest.sentry.io/5637177',
+VITE_NAME: 'checkout',
+ }
+
+[response 200] GET https://sandbox-buy.paddle.com/assets/6d91ffe/checkout-etEi_x_f.js
+    body: var Lte=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(n){throw t=0,n}};import{$ as Ae,a as Mh,c as Lf,b as Uj,g as $te,U as Mt,d as Hn,e as Bj,E as a4,s as Ac,L as Fte,f as jte,S as Ute,v as Bte,h as Hte,i as al,j as Yte,k as Vte,l as zte,H as Gte,C as Wte,m as qte,N as Kte,_ as pw,n as Hj,o as Zte}from"./index-CLO-E3BU.js";var jit=Lte((Da,La)=>{function Yj(e,t){for(var n=0;n<t.length;n++){const r=t[n];if(typeof r!="string"&&!Array.isArray(r)){for(const o in r)if(o!=="default"&&!(o in e)){const i=Object.getOwnPropertyDescriptor(r,o);i&&Object.defineProperty(e,o,i.get?i:{enumerable:!0,get:()=>r[o]})}}}return Object.freeze(Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}))}function rp(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"defa
+[response 201] POST https://sandbox-checkout-service.paddle.com/transaction-checkout
+    body: {"data":{"id":"che_01kxrq7bc0q3wewm73gt27ms6v","type":"transaction-checkout","status":"draft","transaction_id":"txn_01kxrq7874pajn1vc1a3qn9s4f","currency_code":"EUR","settings":{"feature_flags":{"show_save_payment_details_UI_without_taking_payment":false,"show_save_payment_details_UI_and_take_payment":false,"marketing_consent":true,"customer_name":true,"tax_code":false,"coupon":true,"hide_compliance_bar":false,"disable_logout":true,"one_page":{"checkout_frontend_show_address":"visible","checkout_frontend_show_email":"visible"}},"allow_discount_removal":true,"expires":"2026-09-15T00:00:00+00:00","marketing_consent_message":"InterviewBanker may send me product updates and offers via email. It is possible to opt-out at any time.","language_code":"en","styles":{"primary_colour":"#006cfa","them
+[response 200] GET https://sandbox-buy.paddle.com/assets/6d91ffe/txencrypt-DBKiRKZI.js
+    body: var Ot="0123456789abcdefghijklmnopqrstuvwxyz";function V(r){return Ot.charAt(r)}function Vt(r,t){return r&t}function J(r,t){return r|t}function ct(r,t){return r^t}function vt(r,t){return r&~t}function It(r){if(r==0)return-1;var t=0;return(r&65535)==0&&(r>>=16,t+=16),(r&255)==0&&(r>>=8,t+=8),(r&15)==0&&(r>>=4,t+=4),(r&3)==0&&(r>>=2,t+=2),(r&1)==0&&++t,t}function Nt(r){for(var t=0;r!=0;)r&=r-1,++t;return t}var k="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",Dt="=";function Z(r){var t,e,i="";for(t=0;t+3<=r.length;t+=3)e=parseInt(r.substring(t,t+3),16),i+=k.charAt(e>>6)+k.charAt(e&63);for(t+1==r.length?(e=parseInt(r.substring(t,t+1),16),i+=k.charAt(e<<2)):t+2==r.length&&(e=parseInt(r.substring(t,t+2),16),i+=k.charAt(e>>2)+k.charAt((e&3)<<4));(i.length&3)>0;)i+=Dt;return i}
+[response 200] GET https://sandbox-buy.paddle.com/images/icons/close.svg
+    body: <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 9.25283L7.18896 5.49038L10.9473 1.69446L9.25283 0L5.489 3.81242L1.68025 0.0527083L0 1.73296L3.81379 5.50962L0.0527083 9.31975L1.73296 11L5.50825 7.18758L9.30554 10.9473L11 9.25283Z" fill="#7B7B7B"/>
+</svg>
+
+[response 200] GET https://sandbox-buy.paddle.com/images/icons/new-logo.svg
+    body: <svg width="92" height="29" viewBox="0 0 92 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4553_1486)">
+<path d="M0 14.906V14.1212C0.94507 14.1209 1.85137 13.7389 2.51963 13.0592C3.1879 12.3794 3.56342 11.4576 3.56365 10.4963H4.2769C4.27633 10.9727 4.36809 11.4446 4.54692 11.8849C4.72574 12.3253 4.98814 12.7254 5.3191 13.0626C5.65006 13.3997 6.0431 13.6672 6.47574 13.8497C6.90839 14.0323 7.37216 14.1263 7.84055 14.1264V14.9112C6.89548 14.9114 5.98918 15.2934 5.32092 15.9731C4.65265 16.6529 4.27712 17.5748 4.2769 18.5361H3.56365C3.56421 18.0596 3.47246 17.5878 3.29363 17.1474C3.11481 16.7071 2.85241 16.3069 2.52145 15.9698C2.19049 15.6326 1.79745 15.3652 1.36481 15.1826C0.932159 15.0001 0.468387 14.9061 0 14.906ZM3.56365 9.13508H9.6931C12.6867 9.13508 14.8255 1
+[response 200] GET https://sandbox-buy.paddle.com/assets/6d91ffe/index-DRRlztD0.js
+    body: var E="v3",h=function(r){return r===3?"v3":r},f="https://js.stripe.com",w="".concat(f,"/v3"),L=/^https:\/\/js\.stripe\.com\/v3\/?(\?.*)?$/,j=/^https:\/\/js\.stripe\.com\/(v3|[a-z]+)\/stripe\.js(\?.*)?$/;var g=function(r){return L.test(r)||j.test(r)},R=function(){for(var r=document.querySelectorAll('script[src^="'.concat(f,'"]')),e=0;e<r.length;e++){var t=r[e];if(g(t.src))return t}return null},p=function(r){var e="",t=document.createElement("script");t.src="".concat(w).concat(e);var n=document.head||document.body;if(!n)throw new Error("Expected document.body not to be null. Stripe.js requires a <body> element.");return n.appendChild(t),t},P=function(r,e){!r||!r._registerWrapper||r._registerWrapper({name:"stripe-js",version:"5.10.0",startTime:e})},a=null,c=null,l=null,T=function(r){return fu
+[response 200] GET https://sandbox-buy.paddle.com/images/icons/info.svg
+    body: <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_820_1064)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.5 8C14.5 11.5899 11.5899 14.5 8 14.5C4.41015 14.5 1.5 11.5899 1.5 8C1.5 4.41015 4.41015 1.5 8 1.5C11.5899 1.5 14.5 4.41015 14.5 8ZM16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8ZM7.27459 5.60041C7.09877 5.4246 7 5.18614 7 4.9375C7 4.68886 7.09877 4.4504 7.27459 4.27459C7.4504 4.09877 7.68886 4 7.9375 4C8.18614 4 8.4246 4.09877 8.60041 4.27459C8.77623 4.4504 8.875 4.68886 8.875 4.9375C8.875 5.18614 8.77623 5.4246 8.60041 5.60041C8.4246 5.77623 8.18614 5.875 7.9375 5.875C7.68886 5.875 7.4504 5.77623 7.27459 5.60041ZM7.3125 7.28125C7.3125 7.19531 7.38
+[response 204] POST https://sandbox-checkout-service.paddle.com/transaction-checkout/che_01kxrq7bc0q3wewm73gt27ms6v/event
+    body: 
+[response 204] POST https://sandbox-checkout-analytics.paddle.com/events
+    body: 
+
+--- FAILED network requests ---
+[requestfailed] GET https://www.google.com/recaptcha/api.js?render=6LdI8UUtAAAAANtdHdPex1yRMwRCpprO_Tn7joUr → net::ERR_FAILED
+[requestfailed] GET http://localhost:3000/logo-icon.png → net::ERR_ABORTED
+
+--- Console output ---
+[console.info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[console.log] [HMR] connected
+[console.log] [AUTHFIX v3] 1784314826969 hasConfig: true loading->false, guest created
+[console.log] [AUTHFIX v3] guest uid: guest_em4grni
+[console.log] [AUTHFIX v3] setLoading(false) called
+[console.log] [AUTHFIX v3] ensureFirebase starting...
+[console.log] [LOGIN-PAGE v3] render — authLoading: true user: undefined isGuest: undefined
+[console.log] [LOGIN-PAGE v3] rendering 'Loading...' because authLoading is true
+[console.log] [LOGIN-PAGE v3] render — authLoading: true user: undefined isGuest: undefined
+[console.log] [LOGIN-PAGE v3] rendering 'Loading...' because authLoading is true
+[console.log] [LOGIN-REDIRECT v3] checking — authLoading: true user: undefined isGuest: undefined
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-REDIRECT v3] checking — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [Firebase] Client SDK loaded successfully
+[console.log] [AUTHFIX v3] ensureFirebase result: true cancelled: false
+[console.log] [AUTHFIX v3] registering onAuthStateChanged...
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [AUTHFIX v3] onAuthStateChanged fired, user: null
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.error] Failed to load resource: net::ERR_FAILED
+[console.warning] [reCAPTCHA] Script blocked/unreachable (e.g. ERR_BLOCKED_BY_ORB / network proxy) — falling back to server-side protection
+[console.warning] [reCAPTCHA] Skipped for sign-in — server-side rate limiting + bot detection still active
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: guest_em4grni isGuest: true
+[console.log] [AUTHFIX v3] onAuthStateChanged fired, user: Fq8j0dUm6RWAsiXA8ouY9tESusF2
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: Fq8j0dUm6RWAsiXA8ouY9tESusF2 isGuest: false
+[console.log] [LOGIN-PAGE v3] render — authLoading: false user: Fq8j0dUm6RWAsiXA8ouY9tESusF2 isGuest: false
+[console.log] [LOGIN-REDIRECT v3] checking — authLoading: false user: Fq8j0dUm6RWAsiXA8ouY9tESusF2 isGuest: false
+[console.log] [LOGIN-REDIRECT v3] redirecting to /app
+[console.log] [Fast Refresh] rebuilding
+[console.log] [Fast Refresh] done in 111ms
+[console.info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[console.log] [HMR] connected
+[console.log] [AUTHFIX v3] 1784314828392 hasConfig: true loading->false, guest created
+[console.log] [AUTHFIX v3] guest uid: guest_iqd2h8p
+[console.log] [AUTHFIX v3] setLoading(false) called
+[console.log] [AUTHFIX v3] ensureFirebase starting...
+[console.log] [Firebase] Client SDK loaded successfully
+[console.log] [AUTHFIX v3] ensureFirebase result: true cancelled: false
+[console.log] [AUTHFIX v3] registering onAuthStateChanged...
+[console.log] [AUTHFIX v3] onAuthStateChanged fired, user: Fq8j0dUm6RWAsiXA8ouY9tESusF2
+[console.log] [Paddle] Starting checkout: {plan: pro, billing: monthly, priceId: pri_01kxcgyr9z8gwxqxgfdg6a98y2, email: paddle.mrpaz64i@ib-test.com}
+[console.log] [Paddle] Checkout URL (raw): https://localhost:3000?_ptxn=txn_01kxrq7874pajn1vc1a3qn9s4f
+[console.log] [Paddle] Checkout URL (fixed): http://localhost:3000/?_ptxn=txn_01kxrq7874pajn1vc1a3qn9s4f
+[console.log] [Fast Refresh] rebuilding
+[console.log] [Fast Refresh] done in 1363ms
+[console.info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[console.log] [HMR] connected
+[console.log] [AUTHFIX v3] 1784314832821 hasConfig: true loading->false, guest created
+[console.log] [AUTHFIX v3] guest uid: guest_3igij4z
+[console.log] [AUTHFIX v3] setLoading(false) called
+[console.log] [AUTHFIX v3] ensureFirebase starting...
+[console.log] [Firebase] Client SDK loaded successfully
+[console.log] [AUTHFIX v3] ensureFirebase result: true cancelled: false
+[console.log] [AUTHFIX v3] registering onAuthStateChanged...
+[console.log] [Fast Refresh] rebuilding
+[console.log] [Fast Refresh] done in 114ms
+[console.log] [Paddle] Initialized successfully in sandbox mode
+[console.error] Framing 'https://sandbox-buy.paddle.com/' violates the following report-only Content Security Policy directive: "frame-ancestors http://localhost". The violation has been logged, but no further action has been taken.
+
+[console.log] [AUTHFIX v3] onAuthStateChanged fired, user: Fq8j0dUm6RWAsiXA8ouY9tESusF2
+[console.log] [Paddle] Event: checkout.loaded {id: che_01kxrq7bc0q3wewm73gt27ms6v, transaction_id: txn_01kxrq7874pajn1vc1a3qn9s4f, status: draft, custom_data: null, currency_code: EUR}
+[console.error] Framing 'https://sandbox-buy.paddle.com/' violates the following report-only Content Security Policy directive: "frame-ancestors http://localhost". The violation has been logged, but no further action has been taken.
+
+
+--- Page errors ---
+(none)
+
+--- Final state ---
+final URL: http://localhost:3000/?_ptxn=txn_01kxrq7874pajn1vc1a3qn9s4f
+paddle frames: [
+  'https://sandbox-buy.paddle.com/checkout/che_01kxrq7bc0q3wewm73gt27ms6v?display_mode=wide-overlay&variant=multi-page&display_mode_theme=light&checkout_type=transaction-checkout&apple_pay_enabled=false',
+  'https://js.stripe.com/v3/m-outer-3437aaddcdf6922d623e172c2d6f9278.html#url=https%3A%2F%2Fsandbox-buy.paddle.com%2Fcheckout%2Fche_01kxrq7bc0q3wewm73gt27ms6v%3Fdisplay_mode%3Dwide-overlay%26variant%3Dmulti-page%26display_mode_theme%3Dlight%26checkout_type%3Dtransaction-checkout%26apple_pay_enabled%3Dfalse&title=Paddle%20Checkout&referrer=http%3A%2F%2Flocalhost%3A3000%2F&muid=NA&sid=NA&version=6&preview=false&__shared_params__[version]=v3',
+  'https://m.stripe.network/inner.html#url=https%3A%2F%2Fsandbox-buy.paddle.com%2Fcheckout%2Fche_01kxrq7bc0q3wewm73gt27ms6v%3Fdisplay_mode%3Dwide-overlay%26variant%3Dmulti-page%26display_mode_theme%3Dlight%26checkout_type%3Dtransaction-checkout%26apple_pay_enabled%3Dfalse&title=Paddle%20Checkout&referrer=http%3A%2F%2Flocalhost%3A3000%2F&muid=NA&sid=NA&version=6&preview=false&__shared_params__[version]=v3'
+]
+paddle overlay iframes in DOM: 1
+body text (first 600 chars): InterviewBanker Features Job Board Pricing Docs paddle.mrpaz64i Sign Out 1,100+ Interview Questions 94% Average Score Improvement 99 Research Tools & Sources 24/7 AI Practice Available Land Your Six-Figure Investment Banking JobAI-Powered 1,100+ questions, live AI coaching, 127 downloadable models, 33 CV templates, and 99 research tools — everything you need to break into high-paying finance, in one platform. Get Started View Pricing Trusted by thousands of finance candidates LIVE 1275 Active Users Right Now Preparing for Interviews ⭐ Top AI Interview Assistant Certification Powered by AI · Ad
+
+[done] evidence run complete (user cleaned up)

@@ -1,6 +1,9 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect -- deriving local user state from the
+   live Firebase auth context (external system sync) is the intended use of this effect. */
 
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { useFirebaseAuth } from "@/lib/firebase-auth";
 
 export interface User {
   id: string; name: string; email: string; isGuest: boolean; isPremium: boolean;
@@ -14,44 +17,70 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 function createGuestUser(): User {
-  return { id: "guest_" + Math.random().toString(36).substring(2, 9), name: "Guest User", email: "guest@interviewbanker.com", isGuest: true, isPremium: false };
+  return { id: "guest", name: "Guest User", email: "guest@interviewbanker.com", isGuest: true, isPremium: false };
 }
 
-function createRealUser(email: string): User {
-  return { id: "user_" + Date.now().toString(36), name: email.split("@")[0], email, isGuest: false, isPremium: false };
+/** Derive premium status from the active subscription snapshot (+ dev override in dev). */
+function derivePremium(fallback: boolean): boolean {
+  if (typeof window === "undefined") return fallback;
+  try {
+    if (process.env.NODE_ENV === "development") {
+      const override = localStorage.getItem("ib_dev_plan_override");
+      if (override === "pro" || override === "premium") return true;
+      if (override === "free") return false;
+    }
+    const sub = localStorage.getItem("ib_subscription");
+    if (sub) {
+      const d = JSON.parse(sub);
+      if (d.status === "active" || d.status === "trialing") return true;
+      if (d.status === "canceled") return false;
+    }
+  } catch {}
+  return fallback;
 }
 
+/**
+ * AuthProvider — legacy auth surface, now backed by LIVE Firebase auth state
+ * (it is mounted inside FirebaseAuthProvider). Previously it read a one-time
+ * localStorage snapshot ("gank_user") that went stale after sign-in/sign-up via
+ * client navigation, leaving a "Guest" badge on real accounts. Deriving from
+ * useFirebaseAuth() keeps every useAuth() consumer in sync with the real user.
+ */
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const { user: fbUser, loading: fbLoading } = useFirebaseAuth();
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("gank_user");
-      if (saved) { setUser(JSON.parse(saved)); } else {
-        const guest = createGuestUser(); setUser(guest);
-        localStorage.setItem("gank_user", JSON.stringify(guest));
-      }
-    } catch { const guest = createGuestUser(); setUser(guest); }
-    setLoading(false);
-  }, []);
+    if (fbLoading) return;
+    if (!fbUser || fbUser.isGuest) {
+      setUser(createGuestUser());
+      return;
+    }
+    setUser({
+      id: fbUser.uid,
+      name: fbUser.displayName || fbUser.email?.split("@")[0] || "User",
+      email: fbUser.email || "",
+      isGuest: false,
+      isPremium: derivePremium(fbUser.isPremium),
+    });
+  }, [fbUser, fbLoading]);
 
+  // Kept for backwards-compat with existing callers. Firebase is the source of
+  // truth, so these are best-effort local nudges (real auth happens via Firebase).
   const login = useCallback((email: string) => {
-    const realUser = createRealUser(email); setUser(realUser);
-    localStorage.setItem("gank_user", JSON.stringify(realUser));
+    setUser((prev) => ({ id: prev?.id || "user", name: email.split("@")[0], email, isGuest: false, isPremium: prev?.isPremium ?? false }));
   }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem("gank_user");
-    const guest = createGuestUser(); setUser(guest);
-    localStorage.setItem("gank_user", JSON.stringify(guest));
+    setUser(createGuestUser());
   }, []);
 
   const upgradeToPremium = useCallback(() => {
-    setUser((prev) => { if (!prev) return prev; const updated = { ...prev, isPremium: true }; localStorage.setItem("gank_user", JSON.stringify(updated)); return updated; });
+    setUser((prev) => (prev ? { ...prev, isPremium: true } : prev));
   }, []);
 
-  return <AuthContext.Provider value={{ user, loading, login, logout, upgradeToPremium }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading: fbLoading, login, logout, upgradeToPremium }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

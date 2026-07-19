@@ -9,7 +9,7 @@ export default function QuizzesPage() {
   const [quizzes] = useState(()=>QUIZZES.map(({id,name,description,category,estimatedTime,passingScore,difficulty,questions})=>({id,name,description,category,estimatedTime,passingScore,difficulty,questionCount:questions.length})));
   return (
     <div className="space-y-6">
-      <div><h1 className="text-2xl font-bold text-foreground">Finance Knowledge Quizzes</h1><p className="text-sm text-muted-foreground mt-1">6 quizzes, 85+ questions to test your finance expertise</p></div>
+      <div><h1 className="text-2xl font-bold text-foreground">Finance Knowledge Quizzes</h1><p className="text-sm text-muted-foreground mt-1">7 quizzes, 125+ questions to test your finance expertise</p></div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {quizzes.map(q=><Link key={q.id} href={`/app/quizzes/${q.id}`} className="bg-white border border-border rounded-2xl p-6 hover:border-primary/30 hover:shadow-md transition-all group">
           <div className="flex items-center justify-between mb-4"><span className="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded-full font-medium">{q.category}</span><span className="text-xs text-muted-foreground">{q.estimatedTime}</span></div>

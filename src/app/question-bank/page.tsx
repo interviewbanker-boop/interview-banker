@@ -50,7 +50,7 @@ export default function QuestionBankPage() {
                   </h2>
                   <div className="space-y-3">
                     {questions.map(q => (
-                      <div key={q.id} className="border border-border rounded-xl p-5 hover:border-primary/20 hover:shadow-sm transition-all">
+                      <div key={q.id} className="border border-border rounded-xl p-5 hover:border-primary/20 hover:shadow-sm transition-[box-shadow,border-color] duration-200">
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
@@ -76,7 +76,7 @@ export default function QuestionBankPage() {
                             <div className="absolute inset-0 flex items-center justify-center">
                               <Link
                                 href="/auth/login"
-                                className="bg-gradient-brand text-white px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 shadow-lg transition-all hover:scale-105"
+                                className="bg-gradient-brand text-white px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 shadow-lg transition-opacity duration-200"
                               >
                                 Sign In to View Answer
                               </Link>

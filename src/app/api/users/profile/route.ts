@@ -33,6 +33,13 @@ export async function PATCH(request: NextRequest) {
   if (!db) return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
   const updates = await request.json();
   delete updates.uid; delete updates.role; delete updates.createdAt;
-  await db.collection("users").doc(uid).update({ ...updates, updatedAt: new Date().toISOString() });
+  // set(merge:true) — NOT update() — so this works even when the user doc doesn't
+  // exist yet (client profile creation is rules-blocked on the named DB, and the
+  // onUserCreated trigger targets the dead (default) DB). Without this, onboarding
+  // answers were silently discarded to localStorage only.
+  await db.collection("users").doc(uid).set(
+    { uid, ...updates, updatedAt: new Date().toISOString() },
+    { merge: true }
+  );
   return NextResponse.json({ success: true });
 }

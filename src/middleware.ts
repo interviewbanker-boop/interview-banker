@@ -96,7 +96,7 @@ export function middleware(request: NextRequest) {
   // Restrict browser features (none needed by default)
   response.headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    "camera=(self), microphone=(self), display-capture=(self), geolocation=(), interest-cohort=()"
   );
 
   // CSP — report-only mode initially (won't block, just report violations)
@@ -109,7 +109,7 @@ export function middleware(request: NextRequest) {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self'",
-      "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://api.anthropic.com https://api.sendgrid.com https://api.deepgram.com https://www.google.com",
+      "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://api.deepseek.com https://api.sendgrid.com https://api.deepgram.com https://www.google.com wss://agent.deepgram.com https://agent.deepgram.com wss://*.livekit.cloud https://*.livekit.cloud",
       "frame-src 'self' https://*.firebaseapp.com https://www.google.com/recaptcha/",
       "object-src 'none'",
       "base-uri 'self'",
@@ -127,6 +127,15 @@ export function middleware(request: NextRequest) {
 
   // ── API route protection ────────────────────────────────
   if (pathname.startsWith("/api/")) {
+    // --- Webhook exemption: server-to-server callers (Paddle) are always
+    // "bot-like" (minimal headers, non-browser UA) and would fail bot
+    // scoring. They authenticate via HMAC signature INSIDE the route
+    // (PADDLE_WEBHOOK_SECRET), which is stronger than heuristics — skip
+    // bot/rate checks entirely for them.
+    if (pathname.startsWith("/api/webhooks/")) {
+      return response;
+    }
+
     // --- Bot scoring block (high-confidence bots only) ---
     const botScore = getBotScore(request);
     if (botScore >= 90) {

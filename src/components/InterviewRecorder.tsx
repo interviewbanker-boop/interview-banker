@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import { MicIcon, ZapIcon, CheckCircleIcon } from "@/components/icons";
+import { classifyMicError } from "@/hooks/useMicrophoneCapture";
 
 interface InterviewRecorderProps {
   onTranscription?: (text: string, questionCount: number) => void;
@@ -91,8 +92,16 @@ export default function InterviewRecorder({ onTranscription, onRecordingComplete
           return p + 1;
         });
       }, 1000);
-    } catch {
-      setError("Microphone access denied. Please allow microphone permissions in your browser settings.");
+    } catch (err) {
+      const micErr = classifyMicError(err);
+      setError(micErr.type === "NotAllowedError"
+        ? "Microphone permission denied. Please allow microphone access in your browser settings (click the lock icon → Microphone → Allow)."
+        : micErr.type === "NotReadableError"
+          ? "Microphone is in use by another app or tab. Close it and try again."
+          : micErr.type === "NotFoundError"
+            ? "No microphone detected. Connect one and try again."
+            : micErr.message
+      );
     }
   }, [maxDuration, onRecordingComplete, stopRecording]);
 

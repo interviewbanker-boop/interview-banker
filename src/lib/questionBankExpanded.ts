@@ -3,15 +3,18 @@
 // Combined with existing 350+ to reach 1000+ total
 // ============================================================
 
+import type { Region } from "./questionBank1000";
+
 export interface QuizQuestion {
   id: string; text: string; category: string; difficulty: "Easy"|"Medium"|"Hard";
   options: string[]; correctIndex: number; explanation: string; companies: string[];
+  region: Region;
 }
 
 export const EXPANDED_QUESTIONS: QuizQuestion[] = [];
 const q = EXPANDED_QUESTIONS;
 let _id = 1;
-const add = (j: Omit<QuizQuestion, "id">) => { q.push({ id: `x${_id++}`, ...j }); };
+const add = (j: Omit<QuizQuestion, "id"|"region"> & { region?: Region }) => { q.push({ id: `x${_id++}`, region: "All" as Region, ...j }); };
 
 // ========== VALUATION (100 questions) ==========
 const valQs: [string,string[],number,string,string[]][] = [
@@ -177,7 +180,7 @@ for (const [cat, topics] of Object.entries(bulkTopics)) {
         `It relates to the regulatory and compliance aspects of ${cat}`
       ],
       correctIndex: 1,
-      explanation: `${topic} is a key concept in ${cat} that professionals are expected to understand thoroughly. Master this through practice quizzes and mock interviews.`,
+      explanation: `${topic} is a key concept in ${cat} that professionals are expected to understand thoroughly. Master this through practice quizzes and the question bank.`,
       companies: cos,
     });
     bulkCount++;

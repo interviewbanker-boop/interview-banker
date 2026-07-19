@@ -22,7 +22,7 @@ export default function Header({ navItems }: HeaderProps) {
   }, []);
 
   return (
-    <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300", scrolled ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-border" : "bg-transparent")}>
+    <header className={cn("fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300", scrolled ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-border" : "bg-transparent")}>
       <div className="container-page flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <img src="/logo-icon.png" alt="InterviewBanker" className="w-8 h-8 rounded-lg" />
@@ -58,7 +58,7 @@ export default function Header({ navItems }: HeaderProps) {
             <>
               <span className="text-xs text-muted-foreground bg-muted px-2.5 py-1 rounded-full">Guest</span>
               <Link href="/auth/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Sign In</Link>
-              <Link href="/auth/login" className="inline-flex items-center gap-1.5 text-sm bg-gradient-brand text-white px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"><SparklesIcon size={14} />Get 3 Days Free</Link>
+              <Link href="/auth/login" className="inline-flex items-center gap-1.5 text-sm bg-gradient-brand text-white px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"><SparklesIcon size={14} />Get 1 Day Free</Link>
             </>
           ) : user ? (
             <>
@@ -68,7 +68,7 @@ export default function Header({ navItems }: HeaderProps) {
           ) : (
             <>
               <Link href="/auth/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Sign In</Link>
-              <Link href="/auth/login" className="inline-flex items-center gap-1.5 text-sm bg-gradient-brand text-white px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"><SparklesIcon size={14} />Get 3 Days Free</Link>
+              <Link href="/auth/login" className="inline-flex items-center gap-1.5 text-sm bg-gradient-brand text-white px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"><SparklesIcon size={14} />Get 1 Day Free</Link>
             </>
           )}
         </div>
@@ -97,7 +97,7 @@ export default function Header({ navItems }: HeaderProps) {
             ))}
             <div className="pt-3 flex gap-2">
               {user?.isGuest ? (
-                <Link href="/auth/login" className="flex-1 text-center text-sm bg-gradient-brand text-white rounded-lg py-2.5 font-medium" onClick={() => setMobileOpen(false)}>Get 3 Days Free</Link>
+                <Link href="/auth/login" className="flex-1 text-center text-sm bg-gradient-brand text-white rounded-lg py-2.5 font-medium" onClick={() => setMobileOpen(false)}>Get 1 Day Free</Link>
               ) : (
                 <>
                   <Link href="/app" className="flex-1 text-center text-sm border border-border rounded-lg py-2.5 hover:bg-accent transition-colors" onClick={() => setMobileOpen(false)}>Open App</Link>

@@ -26,7 +26,7 @@ export default function InterviewPlatforms() {
           {platforms.map((p) => (
             <div
               key={p.name}
-              className="group flex flex-col items-center gap-3 bg-white rounded-xl p-5 border border-border hover:border-primary/20 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              className="group flex flex-col items-center gap-3 bg-white rounded-xl p-5 border border-border hover:border-primary/20 hover:shadow-md hover:-translate-y-0.5 transition-[box-shadow,transform,border-color] duration-200 ease-out"
             >
               <div className="h-12 flex items-center justify-center">
                 <Image
@@ -34,7 +34,7 @@ export default function InterviewPlatforms() {
                   alt={p.name}
                   width={80}
                   height={36}
-                  className="max-h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+                  className="max-h-10 w-auto object-contain transition-opacity duration-200"
                   unoptimized
                 />
               </div>

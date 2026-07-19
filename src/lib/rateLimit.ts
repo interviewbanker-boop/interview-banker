@@ -108,32 +108,101 @@ export function checkRateLimitWithUser(
   ip: string,
   uid: string,
   maxTokens = 60,
-  windowMs = 60_000
+  windowMs = 60_000,
+  bucket = ""
 ): RateLimitResult {
-  const ipResult = checkRateLimit(`ip:${ip}`, maxTokens, windowMs);
-  const userResult = checkRateLimit(`uid:${uid}`, maxTokens, windowMs);
+  // Namespace by bucket so distinct endpoints don't share (and drain) one
+  // counter. Empty bucket preserves the legacy global key for any caller that
+  // hasn't been migrated.
+  const ns = bucket ? `${bucket}:` : "";
+  const ipResult = checkRateLimit(`${ns}ip:${ip}`, maxTokens, windowMs);
+  const userResult = checkRateLimit(`${ns}uid:${uid}`, maxTokens, windowMs);
 
   // Return the stricter result (fewer remaining tokens = stricter)
-  if (!ipResult.allowed) return ipResult;
-  if (!userResult.allowed) return userResult;
+  if (!ipResult.allowed) {
+    logRateLimitDenied(bucket, "ip", ip, uid, maxTokens, windowMs, ipResult);
+    return ipResult;
+  }
+  if (!userResult.allowed) {
+    logRateLimitDenied(bucket, "uid", ip, uid, maxTokens, windowMs, userResult);
+    return userResult;
+  }
   return ipResult.remaining < userResult.remaining ? ipResult : userResult;
 }
 
-/**
- * Rate limiter tuned for content-heavy endpoints.
- * 20 req/min per IP, 30 req/min per user — whichever is stricter.
- * Content endpoints return question banks, quizzes, etc.
- */
-export function checkContentEndpointRateLimit(ip: string, uid: string): RateLimitResult {
-  return checkRateLimitWithUser(ip, uid, 30, 60_000);
+/** Partially mask an IP so denial logs are useful without storing full IPs. */
+function maskIp(ip: string): string {
+  if (!ip || ip === "unknown") return "unknown";
+  if (ip.includes(":")) return ip.split(":").slice(0, 2).join(":") + ":…"; // IPv6
+  const parts = ip.split(".");
+  return parts.length === 4 ? `${parts[0]}.${parts[1]}.x.x` : ip;
 }
 
 /**
- * Rate limiter for expensive endpoints (AI, transcription).
- * Very strict to prevent cost-exploitation.
+ * Informative denial log: which bucket, which dimension tripped, masked IP,
+ * uid, the configured limit/window, and when it resets. Makes a recurring 429
+ * fast to diagnose (is it a real burst, or a too-strict limit?).
  */
-export function checkExpensiveEndpointRateLimit(ip: string, uid: string): RateLimitResult {
-  return checkRateLimitWithUser(ip, uid, 5, 60_000);
+function logRateLimitDenied(
+  bucket: string,
+  dimension: "ip" | "uid",
+  ip: string,
+  uid: string,
+  maxTokens: number,
+  windowMs: number,
+  result: RateLimitResult
+): void {
+  console.warn(
+    `[rateLimit] DENIED bucket=${bucket || "(global)"} dimension=${dimension} ` +
+    `ip=${maskIp(ip)} uid=${uid} limit=${maxTokens}/${Math.round(windowMs / 1000)}s ` +
+    `resetSeconds=${result.resetSeconds}`
+  );
+}
+
+/**
+ * Rate limiter tuned for content-heavy endpoints (question bank, quizzes,
+ * courses, resources, etc.).
+ *
+ * `bucket` NAMESPACES the limit per logical endpoint. This matters: without it,
+ * every content endpoint (and, before the fix, every *expensive* endpoint too)
+ * shared ONE per-IP/per-user counter, so unrelated endpoints drained each
+ * other's budget. Always pass a distinct bucket per endpoint.
+ *
+ * Default 30 req/min (per IP and per user, stricter wins). Override maxTokens
+ * for endpoints with different legitimate call patterns.
+ */
+export function checkContentEndpointRateLimit(
+  ip: string,
+  uid: string,
+  bucket = "content",
+  maxTokens = 30,
+  windowMs = 60_000
+): RateLimitResult {
+  return checkRateLimitWithUser(ip, uid, maxTokens, windowMs, `content:${bucket}`);
+}
+
+/**
+ * Rate limiter for expensive endpoints (AI generation, transcription, token
+ * minting). Stricter than content to deter cost-exploitation.
+ *
+ * `bucket` NAMESPACES the limit per logical endpoint — REQUIRED in practice.
+ * Previously all expensive endpoints shared a single 5/min per-user counter,
+ * so one voice-session lifecycle (create session + mint token + looped
+ * transcript writes + PATCH + summary) blew the budget and the next token
+ * request got a 429. Give each endpoint its own bucket, and size maxTokens to
+ * its real call pattern (e.g. looped batch writes need a higher ceiling than a
+ * one-shot AI summary).
+ *
+ * Default 5 req/min — genuinely-expensive one-shot calls (AI summary/feedback).
+ */
+export function checkExpensiveEndpointRateLimit(
+  ip: string,
+  uid: string,
+  bucket = "default",
+  maxTokens = 5,
+  windowMs = 60_000
+): RateLimitResult {
+  return checkRateLimitWithUser(ip, uid, maxTokens, windowMs, `exp:${bucket}`);
 }
 
 // ── Behavioral anomaly detection ─────────────────────────────

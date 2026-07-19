@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
 
   // 3. Rate limiting — strict (expensive endpoint)
   const ip = getIP(request);
-  const rateCheck = checkExpensiveEndpointRateLimit(ip, user.uid);
+  const rateCheck = checkExpensiveEndpointRateLimit(ip, user.uid, "deepgram", 30);
   if (!rateCheck.allowed) {
     return NextResponse.json(
       { error: "Rate limit exceeded — transcription is rate-limited to prevent abuse" },

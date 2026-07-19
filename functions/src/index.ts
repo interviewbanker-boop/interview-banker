@@ -34,7 +34,8 @@ export const onUserCreated = functions.auth.user().onCreate(async (user) => {
     inviteCode: generateInviteCode(user.uid),
   };
 
-  await db.collection("users").doc(user.uid).set(userDoc);
+  // Use merge to preserve any fields the client already wrote (username, country, etc.)
+  await db.collection("users").doc(user.uid).set(userDoc, { merge: true });
   functions.logger.info("User profile created:", user.uid);
 });
 

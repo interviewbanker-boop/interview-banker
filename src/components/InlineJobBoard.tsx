@@ -1,76 +1,128 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { REGIONAL_JOBS, REGIONS } from "@/lib/jobsByRegion";
+import { BANK_CAREERS, RECRUITING_PLATFORMS, buildLinkedInSearch, buildIndeedSearch, LAST_REVIEWED, TOTAL_SOURCES } from "@/lib/careerSources";
 import { cn } from "@/lib/utils";
-
-const PER_PAGE = 12;
+import { ExternalLinkIcon, ChevronDownIcon } from "@/components/icons";
 
 export default function InlineJobBoard() {
-  const [region, setRegion] = useState("All");
   const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
-
-  const filtered = useMemo(() => {
-    let jobs = [...REGIONAL_JOBS];
-    if (region !== "All") jobs = jobs.filter(j => j.region === region);
-    if (search) { const q = search.toLowerCase(); jobs = jobs.filter(j => j.company.toLowerCase().includes(q) || j.position.toLowerCase().includes(q) || j.city.toLowerCase().includes(q)); }
-    return jobs;
-  }, [region, search]);
-
-  const totalPages = Math.ceil(filtered.length / PER_PAGE) || 1;
-  const displayed = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const [expandedBank, setExpandedBank] = useState(true);
+  const [expandedPlatform, setExpandedPlatform] = useState(true);
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-        <h3 className="font-semibold text-lg">Finance Job Board</h3>
-        <Link href="/campus" className="text-xs text-primary font-medium hover:underline">Open Full Board →</Link>
+    <div className="space-y-4">
+      <div>
+        <h3 className="font-semibold text-lg">Finance Career Sources</h3>
+        <p className="text-sm text-muted-foreground">
+          {TOTAL_SOURCES} verified sources — last reviewed {LAST_REVIEWED}
+        </p>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2 mb-4">
-        <input type="text" placeholder="Search company or role..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
-          className="text-xs border border-border rounded-lg px-3 py-2 bg-white flex-1 min-w-[180px] focus:outline-none focus:ring-2 focus:ring-primary/20" />
-        <div className="flex gap-1 flex-wrap">
-          {REGIONS.map(r => (
-            <button key={r} onClick={() => { setRegion(r); setPage(1); }}
-              className={cn("text-[10px] px-2.5 py-1.5 rounded-full font-medium transition-colors", region === r ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:bg-accent")}>{r === "All" ? "🌍 All" : r}</button>
-          ))}
+      {/* External search */}
+      <div className="bg-primary/5 border border-primary/10 rounded-xl p-4">
+        <p className="text-xs font-medium text-foreground mb-2.5">🔎 Search for current openings</p>
+        <div className="flex gap-2 flex-wrap">
+          <input
+            type="text"
+            placeholder="e.g. Analyst, M&A, London…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 min-w-[180px] text-xs border border-border rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-primary/50"
+          />
+          <a
+            href={buildLinkedInSearch(search || "Investment Banking Analyst")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs bg-primary text-white px-3 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
+          >
+            Search LinkedIn
+          </a>
+          <a
+            href={buildIndeedSearch(search || "Investment Banking Analyst")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs border border-border bg-white px-3 py-2 rounded-lg font-medium hover:bg-accent transition-colors whitespace-nowrap"
+          >
+            Search Indeed
+          </a>
         </div>
       </div>
 
-      <div className="space-y-2">
-        {displayed.map(j => (
-          <div key={j.id} className="bg-white border border-border rounded-xl p-4 hover:border-primary/30 transition-colors flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-semibold text-foreground">{j.company}</span>
-                <span className={cn("text-[10px] font-medium px-2 py-0.5 rounded-full",
-                  j.industry === "Investment Banking" ? "bg-blue-50 text-blue-600" : j.industry === "Private Equity" ? "bg-purple-50 text-purple-600" : "bg-gray-50 text-gray-600")}>{j.industry}</span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-0.5">{j.position} · {j.city} · {j.seniority}</p>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[10px] text-muted-foreground">{j.deadline}</span>
-              <a href={j.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] bg-primary/10 text-primary px-3 py-1.5 rounded-full font-medium hover:bg-primary/20 transition-colors">Apply</a>
-            </div>
+      {/* Bank Careers */}
+      <div className="border border-border rounded-lg overflow-hidden">
+        <button
+          onClick={() => setExpandedBank(!expandedBank)}
+          className="w-full flex items-center gap-2 px-3 py-2 bg-muted/30 hover:bg-muted/50 transition-colors text-left"
+        >
+          <ChevronDownIcon size={12} className={cn("text-muted-foreground transition-transform shrink-0", !expandedBank && "-rotate-90")} />
+          <span className="text-xs font-semibold text-foreground">Bank Career Pages</span>
+          <span className="text-[10px] text-muted-foreground ml-auto">{BANK_CAREERS.length}</span>
+        </button>
+        {expandedBank && (
+          <div className="divide-y divide-border">
+            {BANK_CAREERS.map((b, i) => (
+              <a
+                key={i}
+                href={b.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 px-3 py-2.5 hover:bg-accent/20 transition-colors group"
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground group-hover:text-primary transition-colors">{b.name}</span>
+                    <span className="text-[9px] text-muted-foreground">{b.region}</span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">{b.description}</p>
+                </div>
+                <ExternalLinkIcon size={13} className="text-muted-foreground/40 group-hover:text-primary shrink-0 mt-0.5" />
+              </a>
+            ))}
           </div>
-        ))}
+        )}
       </div>
 
-      {filtered.length === 0 && <div className="text-center py-12 text-muted-foreground text-sm">No jobs match your filters.</div>}
+      {/* Recruiting Platforms */}
+      <div className="border border-border rounded-lg overflow-hidden">
+        <button
+          onClick={() => setExpandedPlatform(!expandedPlatform)}
+          className="w-full flex items-center gap-2 px-3 py-2 bg-muted/30 hover:bg-muted/50 transition-colors text-left"
+        >
+          <ChevronDownIcon size={12} className={cn("text-muted-foreground transition-transform shrink-0", !expandedPlatform && "-rotate-90")} />
+          <span className="text-xs font-semibold text-foreground">Platforms & Resources</span>
+          <span className="text-[10px] text-muted-foreground ml-auto">{RECRUITING_PLATFORMS.length}</span>
+        </button>
+        {expandedPlatform && (
+          <div className="divide-y divide-border">
+            {RECRUITING_PLATFORMS.map((p, i) => (
+              <a
+                key={i}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 px-3 py-2.5 hover:bg-accent/20 transition-colors group"
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground group-hover:text-primary transition-colors">{p.name}</span>
+                    <span className="text-[9px] text-muted-foreground">{p.category}</span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">{p.description}</p>
+                </div>
+                <ExternalLinkIcon size={13} className="text-muted-foreground/40 group-hover:text-primary shrink-0 mt-0.5" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
 
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-4">
-          {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-            const p = page <= 3 ? i + 1 : page >= totalPages - 2 ? totalPages - 4 + i : page - 2 + i;
-            if (p < 1 || p > totalPages) return null;
-            return <button key={p} onClick={() => setPage(p)} className={cn("w-7 h-7 rounded-lg text-xs font-medium transition-colors", page === p ? "bg-primary text-white" : "hover:bg-accent")}>{p}</button>;
-          })}
-        </div>
-      )}
+      <div className="text-center">
+        <Link href="/campus" className="text-xs text-primary font-medium hover:underline">
+          Open Full Career Hub →
+        </Link>
+      </div>
     </div>
   );
 }

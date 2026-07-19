@@ -13,9 +13,9 @@ const faqData: FAQCategory[] = [
     name: "Features & Functions",
     items: [
       { q: "What interview platforms does InterviewBanker support?", a: "InterviewBanker works with all major platforms including Zoom, Microsoft Teams, Google Meet, Webex, Chrome, Edge, and HackerRank. It runs invisibly alongside any video conferencing or browser-based interview platform." },
-      { q: "How does the AI interview feedback work?", a: "After you record a mock interview, our AI powered by Claude analyzes your response across multiple dimensions: technical accuracy, clarity, structure, terminology use, and confidence. You receive a score (0-100) with specific strengths and improvement suggestions." },
-      { q: "Can I practice for specific companies?", a: "Yes! Our platform includes company-specific presets for Goldman Sachs, JPMorgan, Morgan Stanley, Evercore, Lazard, and more. Each preset tailors questions to that bank's typical interview style and focus areas." },
-      { q: "How many practice interviews can I do?", a: "Free plan: 5 interviews/month. Pro plan (€29.99/month): Unlimited interviews. Premium plan (€79.99/month): Unlimited interviews plus 1-on-1 expert feedback sessions." },
+      { q: "How does the AI interview feedback work?", a: "During a Live Coach session, our AI captures each question and your answer, then analyzes the response across multiple dimensions: technical accuracy, clarity, structure, terminology use, and confidence. You receive a score (0-100) with specific strengths and improvement suggestions." },
+      { q: "Can I practice for specific companies?", a: "Yes! Set a target company when configuring your AI Assistant session, and browse company-tagged questions in the Question Bank for Goldman Sachs, JPMorgan, Morgan Stanley, Evercore, Lazard, and more." },
+      { q: "How much AI practice is included in each plan?", a: "The AI Assistant's live voice features are plan-based: Pro (€29.99/month) includes 500 voice minutes per month, and Premium (€79.99/month) includes 1,500 voice minutes per month. The question bank, quizzes, and course library are available on every plan." },
       { q: "What types of questions are in the quiz library?", a: "We have 6 finance quizzes covering LBO Basics (10 questions), Valuation Methods (15), Investment Banking Fundamentals (15), Accounting Crash Course (15), Market Knowledge (15), and M&A Deal Mechanics (15). All questions include detailed explanations." },
       { q: "How does the interview notes feature work?", a: "Create, organize, and export interview notes with our rich text editor. Tag notes by company, difficulty, and topic. Link notes to specific interviews. Pro and Premium users can export notes as PDF, Word, or Markdown." },
       { q: "Is there a mobile version available?", a: "InterviewBanker is fully responsive and works on all mobile browsers (iPhone, Android, iPad). You can record interviews using your phone's microphone. Native mobile apps are in development." },
@@ -25,8 +25,8 @@ const faqData: FAQCategory[] = [
   {
     name: "Pricing & Subscriptions",
     items: [
-      { q: "What's included in the Free plan?", a: "The Free plan includes: 5 interviews/month, 50+ practice quizzes, 10 interview notes, AI chatbot access, and basic analytics. No credit card required." },
-      { q: "How does the Pro plan (€29.99/month) compare?", a: "Pro includes: unlimited interviews, all quizzes, unlimited notes, note export (PDF/Word/Markdown), advanced analytics, priority support, and no advertisements." },
+      { q: "What's included in the Free plan?", a: "The Free plan includes: 3 interviews/month, 50+ practice quizzes, 10 interview notes, AI chatbot access, and basic analytics. No credit card required." },
+      { q: "How does the Pro plan (€29.99/month) compare?", a: "Pro includes: 50 interviews/month, all quizzes, unlimited notes, note export (PDF/Word/Markdown), advanced analytics, priority support, and no advertisements." },
       { q: "What does the Premium plan (€79.99/month) offer?", a: "Premium includes everything in Pro plus: 1-on-1 expert feedback, custom interview recordings, monthly coaching sessions, guaranteed 24-hour support response, and early access to new features." },
       { q: "Can I upgrade or downgrade anytime?", a: "Yes! You can upgrade or downgrade at any time. Upgrades take effect immediately. Downgrades take effect at the end of your current billing period. Prorated credits are applied for mid-cycle upgrades." },
       { q: "Do you offer student discounts?", a: "Yes! We offer a 50% discount for verified students. Use your .edu email address to verify. Valid for up to 4 years of undergraduate or graduate study." },
@@ -47,7 +47,7 @@ const faqData: FAQCategory[] = [
     items: [
       { q: "How does the AI Finance Assistant chatbot work?", a: "The chatbot searches our knowledge base of 78+ FAQs covering finance concepts, platform features, and interview tips. Type any question and get instant answers. The chatbot appears on every page (bottom-right corner)." },
       { q: "What finance topics does the chatbot cover?", a: "The chatbot covers: Valuation (DCF, WACC, comps), LBO mechanics, M&A deal structures, Accounting fundamentals, Market knowledge (rates, bonds, spreads), Private Equity fund structures, and Investment Banking processes." },
-      { q: "Is the AI feedback accurate?", a: "Our AI feedback is powered by Claude and trained on investment banking interview evaluation criteria. While highly accurate, it should be used as a coaching tool — not a replacement for human feedback. Scores provide directional guidance on your performance." },
+      { q: "Is the AI feedback accurate?", a: "Our AI feedback is powered by AI and trained on investment banking interview evaluation criteria. While highly accurate, it should be used as a coaching tool — not a replacement for human feedback. Scores provide directional guidance on your performance." },
       { q: "Can I trust the AI's technical explanations?", a: "The AI's finance knowledge is based on industry-standard frameworks used by investment banks. All quiz answers include detailed explanations with references. For complex topics, cross-reference with official study materials." },
       { q: "How does AI privacy work?", a: "Your interview recordings and transcripts are never used to train public AI models. Anonymized data may be used to improve our feedback algorithms. Personal information is never shared with third parties." },
     ],
@@ -128,7 +128,7 @@ export default function ComprehensiveFAQ() {
         </div>
 
         <div className="mt-10 text-center">
-          <p className="text-sm text-muted-foreground mb-4">Still have questions? We're here to help.</p>
+          <p className="text-sm text-muted-foreground mb-4">Still have questions? We&apos;re here to help.</p>
           <Link
             href="mailto:interviewbanker@gmail.com"
             className="inline-flex items-center gap-2 bg-gradient-brand text-white px-6 py-3 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"

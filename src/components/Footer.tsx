@@ -17,7 +17,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4 text-sm">Quick Links</h4>
             <ul className="space-y-2.5 text-sm">
-              {[{label:"Blog",href:"/blog"},{label:"Mock Interviews",href:"/mock-interview"},{label:"Interview Prep",href:"/app/interviews"},{label:"Job Board",href:"/campus"},{label:"Get Started",href:"/get-started"},{label:"Documentation",href:"/docs"},{label:"Finance Quiz",href:"/app/self-test"},{label:"Pricing",href:"/pricing"}].map(l=><li key={l.href}><Link href={l.href} className="hover:text-white transition-colors">{l.label}</Link></li>)}
+              {[{label:"AI Assistant",href:"/app/ai-assistant"},{label:"Job Board",href:"/campus"},{label:"Get Started",href:"/get-started"},{label:"Documentation",href:"/docs"},{label:"Finance Quiz",href:"/app/self-test"},{label:"Pricing",href:"/pricing"}].map(l=><li key={l.href}><Link href={l.href} className="hover:text-white transition-colors">{l.label}</Link></li>)}
             </ul>
           </div>
           <div>

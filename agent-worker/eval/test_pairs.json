@@ -1,0 +1,33 @@
+{
+  "_note": "Benchmark set for the live-interview matcher. Each positive pair is a natural SPOKEN paraphrase of a real bank question (with fillers/disfluency, as STT would produce) + a distinctive substring of the exact bank question it should match. Negatives are plausible interview chatter that should match NOTHING (used to measure the false-positive floor). Used by eval/benchmark.py for Steps 2, 4, 8.",
+  "positives": [
+    { "spoken": "so um can you kind of walk me through a DCF", "expect": "walk me through a dcf" },
+    { "spoken": "how do you actually get from enterprise value down to equity value", "expect": "from enterprise value to equity value" },
+    { "spoken": "yeah so like what's a unitranche loan exactly", "expect": "unitranche loan structure" },
+    { "spoken": "tell me about a time your team kind of failed at something", "expect": "team project that failed" },
+    { "spoken": "so walk me through your resume and why banking", "expect": "walk me through your resume and why investment banking" },
+    { "spoken": "how would you calculate the WACC", "expect": "how do you calculate wacc" },
+    { "spoken": "what's the most common multiple people use for valuation", "expect": "most common valuation multiple" },
+    { "spoken": "what kind of IRR do private equity firms usually shoot for", "expect": "irr do pe firms typically target" },
+    { "spoken": "can you explain what MOIC means", "expect": "what is moic" },
+    { "spoken": "so how do you figure out terminal value", "expect": "terminal value and how is it calculated" },
+    { "spoken": "what does the acronym LBO even stand for", "expect": "what does lbo stand for" },
+    { "spoken": "explain what a smart contract is", "expect": "what is a smart contract" },
+    { "spoken": "what's this whole DeFi thing about", "expect": "what is defi" },
+    { "spoken": "what do people mean by embedded finance", "expect": "what is embedded finance" },
+    { "spoken": "what is beta in the CAPM model", "expect": "what is beta in capm" },
+    { "spoken": "which discount rate do you use for unlevered free cash flow", "expect": "discount rate is used for unlevered fcf" },
+    { "spoken": "why do you want to work in investment banking", "expect": "why investment banking" },
+    { "spoken": "how does an LBO actually generate returns for the fund", "expect": "source of returns in an lbo" },
+    { "spoken": "what's the difference between first lien and second lien debt", "expect": "first lien and second lien" },
+    { "spoken": "how does proof of work differ from proof of stake", "expect": "proof of work" }
+  ],
+  "negatives": [
+    { "spoken": "okay great so let's take a quick five minute break" },
+    { "spoken": "can you hear me alright is my audio coming through" },
+    { "spoken": "so how has your week been going so far" },
+    { "spoken": "let me just pull up your resume one second" },
+    { "spoken": "do you have any questions for me at the end" },
+    { "spoken": "alright thanks so much for coming in today" }
+  ]
+}

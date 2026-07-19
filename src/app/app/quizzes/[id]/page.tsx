@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, use } from "react";
+import { useState, useEffect, use } from "react";
 import Link from "next/link";
 import { QUIZZES } from "@/lib/quizData";
 import { cn } from "@/lib/utils";
@@ -8,7 +8,11 @@ import { cn } from "@/lib/utils";
 export default function TakeQuizPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const quiz = QUIZZES.find((q) => q.id === id);
-  const [shuffled] = useState(() => quiz ? [...quiz.questions].sort(() => Math.random() - 0.5) : []);
+  // Start with the deterministic order so the server render and the first client paint
+  // match; shuffle AFTER mount (Math.random() in a useState initializer runs differently
+  // on server vs client and causes a hydration mismatch).
+  const [shuffled, setShuffled] = useState(() => quiz ? quiz.questions : []);
+  useEffect(() => { if (quiz) setShuffled([...quiz.questions].sort(() => Math.random() - 0.5)); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [answers, setAnswers] = useState<number[]>(new Array(shuffled.length).fill(-1));
   const [submitted, setSubmitted] = useState(false);
   const [currentQ, setCurrentQ] = useState(0);

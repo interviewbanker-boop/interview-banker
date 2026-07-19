@@ -37,13 +37,13 @@ const POSTS_KEY = "ib_community_posts";
 const REPLIES_KEY = "ib_community_replies";
 const LIKES_KEY = "ib_community_likes";
 const FLAGS_KEY = "ib_community_flags";
-const SEEDED_KEY = "ib_community_seeded_v4";
+const SEEDED_KEY = "ib_community_seeded_v5";
 
 // ── Seed data: 1000+ posts across finance topics ───────────
 const SEED_AUTHORS = [
-  "sharp_panda_2847", "calm_falcon_6102", "keen_otter_3951", "bright_wolf_7284", "swift_raven_1539",
-  "bold_tiger_8462", "clear_eagle_2710", "eager_fox_5038", "focused_hawk_9145", "steady_bear_3671",
-  "sharp_eagle_4290", "calm_wolf_7853", "keen_hawk_1367", "bright_panda_6592", "swift_otter_4183",
+  "alex_rivera", "traderjoe", "max827", "cobalt", "yieldcurve",
+  "jordan_kim", "quant_kid", "leo341", "zenith_42", "dealflow",
+  "sam_patel", "ibanker", "ben556", "atlas_17", "capmarkets",
 ];
 const SEED_AUTHOR_IDS = SEED_AUTHORS.map((_, i) => `seed_author_${i}`);
 

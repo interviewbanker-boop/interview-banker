@@ -7,28 +7,43 @@
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let firebaseModules: any = null;
 let firebaseLoadAttempted = false;
+let firebaseLoadPromise: Promise<boolean> | null = null;
 
 export async function ensureFirebase(): Promise<boolean> {
-  if (firebaseLoadAttempted) return firebaseModules !== null;
-  firebaseLoadAttempted = true;
-
-  try {
-    const [appMod, authMod, fsMod] = await Promise.all([
-      import("firebase/app"),
-      import("firebase/auth"),
-      import("firebase/firestore"),
-    ]);
-
-    firebaseModules = {
-      ...appMod,
-      ...authMod,
-      ...fsMod,
-    };
-    return true;
-  } catch {
-    firebaseModules = null;
-    return false;
+  // If already loaded successfully, return immediately
+  if (firebaseModules !== null) return true;
+  // If a load is in progress, wait for it
+  if (firebaseLoadPromise) return firebaseLoadPromise;
+  // If previous attempt failed, allow retry
+  if (firebaseLoadAttempted) {
+    firebaseLoadAttempted = false; // reset to allow retry
   }
+
+  firebaseLoadAttempted = true;
+  firebaseLoadPromise = (async () => {
+    try {
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import("firebase/app"),
+        import("firebase/auth"),
+        import("firebase/firestore"),
+      ]);
+
+      firebaseModules = {
+        ...appMod,
+        ...authMod,
+        ...fsMod,
+      };
+      console.log("[Firebase] Client SDK loaded successfully");
+      return true;
+    } catch (e) {
+      console.error("[Firebase] Failed to load SDK:", e);
+      firebaseModules = null;
+      firebaseLoadPromise = null;
+      return false;
+    }
+  })();
+
+  return firebaseLoadPromise;
 }
 
 export function isFirebaseAvailable(): boolean {
@@ -70,7 +85,11 @@ export const firebase = {
     if (_db) return _db;
     const app = this.app;
     if (!app || !firebaseModules) return null;
-    _db = firebaseModules.getFirestore(app);
+    // This project has NO "(default)" Firestore DB — it is named via
+    // NEXT_PUBLIC_FIREBASE_DATABASE_ID. Using the default id returns
+    // "5 NOT_FOUND" on every read/write.
+    const dbId = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID;
+    _db = dbId ? firebaseModules.getFirestore(app, dbId) : firebaseModules.getFirestore(app);
     return _db;
   },
   get modules() { return firebaseModules; },

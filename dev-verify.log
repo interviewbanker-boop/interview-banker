@@ -1,0 +1,1024 @@
+
+> ai-website-clone-template@0.3.1 dev
+> node --use-system-ca scripts/dev-server.js
+
+(node:31312) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/dpy88/Documents/my-clone/scripts/dev-server.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\dpy88\Documents\my-clone\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[dev-server] --use-system-ca active: true
+[dev-server] NODE_OPTIONS = --use-system-ca
+[dev-server]   overrode stale env var DEEPSEEK_API_KEY
+[dev-server] preloaded 41 vars from .env.local (DEEPSEEK_API_KEY len=35 ✅)
+[dev-server] Starting Next.js + relay on http://localhost:3000
+⚠ turbopack.root should be absolute, using: C:\Users\dpy88\Documents\my-clone
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[TLS] Startup config:
+[TLS]   NODE_ENV = development
+[TLS]   NODE_OPTIONS = --use-system-ca
+[TLS]   NODE_EXTRA_CA_CERTS = C:\ProgramData\Norton\Antivirus\\wscert.pem
+[TLS]   NODE_TLS_REJECT_UNAUTHORIZED = (not set)
+[TLS] ✅ NODE_OPTIONS=--use-system-ca is active — TLS workaround NOT needed
+[relay]   Attached to server (ws://localhost/ws) DG:✅
+
+╔══════════════════════════════════════════════╗
+║  ✅ Next.js ready on :3000                    ║
+║  ✅ Relay ready on ws://localhost:3000/ws     ║
+║     Tab audio + Mic → Deepgram STT            ║
+║     No separate ports or processes needed     ║
+╚══════════════════════════════════════════════╝
+
+[relay] upgrade event: url="/_next/webpack-hmr?id=-Ibjjyt9wjdpYDpdRIqtb" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+○ Compiling /app/subscription ...
+ GET /app/subscription 200 in 4.1s (next.js: 3.8s, proxy.ts: 100ms, application-code: 237ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=Vnh3E4s1dVTQw-S4-yhpe" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 1063ms (next.js: 704ms, proxy.ts: 14ms, application-code: 346ms)
+ GET /app/subscription 200 in 70ms (next.js: 4ms, proxy.ts: 3ms, application-code: 63ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=AhZLYMo05O0pG5lOJPzMb" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 302ms (next.js: 7ms, proxy.ts: 8ms, application-code: 287ms)
+ GET /app/subscription 200 in 69ms (next.js: 3ms, proxy.ts: 9ms, application-code: 57ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=NfGfbtNfORAffvgun0zOj" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 328ms (next.js: 3ms, proxy.ts: 5ms, application-code: 320ms)
+ GET /app/subscription 200 in 89ms (next.js: 6ms, proxy.ts: 3ms, application-code: 81ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=_vNZHDjVuQiukIK6f3NiD" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 528ms (next.js: 6ms, proxy.ts: 5ms, application-code: 516ms)
+ GET /app/subscription 200 in 87ms (next.js: 4ms, proxy.ts: 3ms, application-code: 79ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=XBYaXVcSWMkVZUZUsrWC0" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 217ms (next.js: 2ms, proxy.ts: 3ms, application-code: 211ms)
+ GET /app/subscription 200 in 63ms (next.js: 3ms, proxy.ts: 4ms, application-code: 55ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=_oLMPmpgXGz2WECStzF-R" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 253ms (next.js: 3ms, proxy.ts: 2ms, application-code: 248ms)
+ GET /app/subscription 200 in 91ms (next.js: 6ms, proxy.ts: 3ms, application-code: 82ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=v2Ta5TpYUFJZSexonxzcw" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 250ms (next.js: 6ms, proxy.ts: 5ms, application-code: 239ms)
+ GET /app/subscription 200 in 77ms (next.js: 7ms, proxy.ts: 4ms, application-code: 66ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=9iKYqB4G19S_2AW0e6cZG" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 229ms (next.js: 3ms, proxy.ts: 3ms, application-code: 224ms)
+ GET /app/subscription 200 in 67ms (next.js: 4ms, proxy.ts: 3ms, application-code: 60ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=S_1i4jqbLC-pGMT9k7z6a" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 224ms (next.js: 3ms, proxy.ts: 5ms, application-code: 216ms)
+ GET /app/subscription 200 in 56ms (next.js: 3ms, proxy.ts: 2ms, application-code: 51ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=-uNSS9V-Fov_oRd_D9juu" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 262ms (next.js: 3ms, proxy.ts: 3ms, application-code: 256ms)
+ GET /app/subscription 200 in 72ms (next.js: 3ms, proxy.ts: 3ms, application-code: 66ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=TJAbdCaveW6r5nJs4saSw" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ POST /api/paddle/checkout 200 in 1213ms (next.js: 5ms, proxy.ts: 3ms, application-code: 1205ms)
+ GET /?_ptxn=txn_01kxtgwbevhn51r3r8cxbeme3z 200 in 1019ms (next.js: 868ms, application-code: 151ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=2X39jfWzERcOGWgTXRcu9" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+[browser] [Paddle] Checkout error: (no event data — likely a network/proxy block; see Network tab) 
+    at PaddleCheckoutHandler.useEffect.ok (src/components/PaddleCheckoutHandler.tsx:44:21)
+    at yt (https://cdn.paddle.com/paddle/v2/paddle.js:1:38113)
+    at gt (https://cdn.paddle.com/paddle/v2/paddle.js:1:37469)
+  42 |           const data = event.data as Record<string, unknown> | undefined;
+  43 |           try {
+> 44 |             console.error("[Paddle] Checkout error:", data ? JSON.stringify(data) : "(no e...
+     |                     ^
+  45 |           } catch { console.error("[Paddle] Checkout error: (non-serializable data — see N...
+  46 |           const err = (data?.error ?? data) as Record<string, unknown> | undefined;
+  47 |           setErrorDetail(String(err?.detail || err?.message || err?.code || "")); (src/components/PaddleCheckoutHandler.tsx:44:21)
+ GET /app/subscription?checkout=success 200 in 27ms (next.js: 4ms, proxy.ts: 4ms, application-code: 19ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/paddle/checkout?action=subscription 200 in 235ms (next.js: 3ms, proxy.ts: 3ms, application-code: 229ms)
+ GET /api/paddle/checkout?action=subscription 200 in 226ms (next.js: 4ms, proxy.ts: 3ms, application-code: 220ms)
+ POST /api/paddle/checkout?action=transactions 200 in 244ms (next.js: 3ms, proxy.ts: 4ms, application-code: 237ms)
+ GET /app/subscription 200 in 28ms (next.js: 7ms, proxy.ts: 8ms, application-code: 13ms)
+ GET /app/subscription 200 in 45ms (next.js: 6ms, proxy.ts: 3ms, application-code: 36ms)
+ GET /app/subscription 200 in 88ms (next.js: 5ms, proxy.ts: 7ms, application-code: 76ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=W74OA34hQs6Uewj3MrlDZ" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 472ms (next.js: 3ms, proxy.ts: 4ms, application-code: 465ms)
+ GET /app/subscription 200 in 105ms (next.js: 40ms, proxy.ts: 28ms, application-code: 38ms)
+✓ Compiled in 105ms
+ GET /app/subscription 200 in 110ms (next.js: 52ms, proxy.ts: 19ms, application-code: 39ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ POST /api/paddle/checkout?action=transactions 200 in 321ms (next.js: 48ms, proxy.ts: 4ms, application-code: 269ms)
+ GET /api/paddle/checkout?action=subscription 200 in 457ms (next.js: 68ms, proxy.ts: 4ms, application-code: 385ms)
+✓ Compiled in 85ms
+ GET /app/subscription 200 in 102ms (next.js: 55ms, proxy.ts: 17ms, application-code: 30ms)
+[browser] [app-error] Dashboard page error: isGuest is not defined undefined 
+    at AppError.useEffect (src/app/app/error.tsx:16:13)
+  14 | }) {
+  15 |   useEffect(() => {
+> 16 |     console.error("[app-error] Dashboard page error:", error.message, error.digest);
+     |             ^
+  17 |   }, [error]);
+  18 |
+  19 |   return ( (src/app/app/error.tsx:16:13)
+[browser] [app-error] Dashboard page error: isGuest is not defined undefined 
+    at AppError.useEffect (src/app/app/error.tsx:16:13)
+  14 | }) {
+  15 |   useEffect(() => {
+> 16 |     console.error("[app-error] Dashboard page error:", error.message, error.digest);
+     |             ^
+  17 |   }, [error]);
+  18 |
+  19 |   return ( (src/app/app/error.tsx:16:13)
+✓ Compiled in 162ms
+ GET /app/subscription 200 in 91ms (next.js: 43ms, proxy.ts: 16ms, application-code: 32ms)
+[browser] [app-error] Dashboard page error: isGuest is not defined undefined 
+    at AppError.useEffect (src/app/app/error.tsx:16:13)
+  14 | }) {
+  15 |   useEffect(() => {
+> 16 |     console.error("[app-error] Dashboard page error:", error.message, error.digest);
+     |             ^
+  17 |   }, [error]);
+  18 |
+  19 |   return ( (src/app/app/error.tsx:16:13)
+✓ Compiled in 89ms
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ GET /app/subscription 200 in 178ms (next.js: 64ms, proxy.ts: 23ms, application-code: 91ms)
+ POST /api/paddle/checkout?action=transactions 200 in 380ms (next.js: 105ms, proxy.ts: 8ms, application-code: 267ms)
+ GET /api/paddle/checkout?action=subscription 200 in 402ms (next.js: 98ms, proxy.ts: 13ms, application-code: 291ms)
+✓ Compiled in 88ms
+ GET /app/subscription 200 in 85ms (next.js: 41ms, proxy.ts: 13ms, application-code: 30ms)
+✓ Compiled in 95ms
+ GET /app/subscription 200 in 74ms (next.js: 36ms, proxy.ts: 13ms, application-code: 26ms)
+✓ Compiled in 132ms
+✓ Compiled in 126ms
+ GET /app/subscription 200 in 147ms (next.js: 79ms, proxy.ts: 24ms, application-code: 44ms)
+✓ Compiled in 78ms
+ GET /app/subscription 200 in 99ms (next.js: 48ms, proxy.ts: 16ms, application-code: 35ms)
+✓ Compiled in 115ms
+ GET /app/subscription 200 in 92ms (next.js: 45ms, proxy.ts: 18ms, application-code: 29ms)
+✓ Compiled in 120ms
+ GET /app/subscription 200 in 125ms (next.js: 68ms, proxy.ts: 20ms, application-code: 37ms)
+✓ Compiled in 85ms
+ GET /app/subscription 200 in 92ms (next.js: 44ms, proxy.ts: 18ms, application-code: 30ms)
+✓ Compiled in 144ms
+ GET / 200 in 64ms (next.js: 16ms, application-code: 47ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+✓ Compiled in 124ms
+ GET / 200 in 94ms (next.js: 50ms, application-code: 43ms)
+✓ Compiled in 130ms
+ GET / 200 in 110ms (next.js: 58ms, application-code: 52ms)
+✓ Compiled in 113ms
+ GET / 200 in 91ms (next.js: 43ms, application-code: 47ms)
+✓ Compiled in 62ms
+ GET / 200 in 87ms (next.js: 50ms, application-code: 37ms)
+✓ Compiled in 111ms
+ GET / 200 in 82ms (next.js: 46ms, application-code: 36ms)
+✓ Compiled in 100ms
+ GET / 200 in 160ms (next.js: 66ms, application-code: 94ms)
+ GET / 200 in 33ms (next.js: 2ms, application-code: 31ms)
+ GET / 200 in 107ms (next.js: 49ms, application-code: 58ms)
+ GET / 200 in 29ms (next.js: 1905µs, application-code: 28ms)
+✓ Compiled in 107ms
+✓ Compiled in 109ms
+ GET / 200 in 84ms (next.js: 43ms, application-code: 40ms)
+ GET / 200 in 129ms (next.js: 48ms, application-code: 81ms)
+ GET / 200 in 37ms (next.js: 3ms, application-code: 34ms)
+✓ Compiled in 109ms
+ GET / 200 in 99ms (next.js: 56ms, application-code: 43ms)
+✓ Compiled in 130ms
+✓ Compiled in 103ms
+ GET /get-started 200 in 1252ms (next.js: 1193ms, application-code: 59ms)
+ GET /app 200 in 602ms (next.js: 547ms, proxy.ts: 36ms, application-code: 19ms)
+ GET /app/recruitment-progress 200 in 446ms (next.js: 422ms, proxy.ts: 3ms, application-code: 21ms)
+ GET /app/interviews 200 in 392ms (next.js: 373ms, proxy.ts: 2ms, application-code: 17ms)
+ GET /app 200 in 21ms (next.js: 4ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /app/interviews 200 in 21ms (next.js: 3ms, proxy.ts: 4ms, application-code: 14ms)
+ GET /app/ai-assistant 200 in 473ms (next.js: 450ms, proxy.ts: 2ms, application-code: 20ms)
+ GET / 200 in 58ms (next.js: 6ms, application-code: 51ms)
+ GET /app 200 in 29ms (next.js: 3ms, proxy.ts: 4ms, application-code: 22ms)
+ GET /app/ai-assistant 200 in 22ms (next.js: 3ms, proxy.ts: 4ms, application-code: 15ms)
+ GET /app/ai-assistant 200 in 18ms (next.js: 3ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/interviews 200 in 26ms (next.js: 6ms, proxy.ts: 4ms, application-code: 16ms)
+ GET /app 200 in 19ms (next.js: 4ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /app/resources?tab=resources 200 in 460ms (next.js: 440ms, proxy.ts: 2ms, application-code: 18ms)
+ GET /app/resources?tab=question-bank 200 in 20ms (next.js: 2ms, proxy.ts: 3ms, application-code: 15ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ GET /api/users/starred-questions 200 in 736ms (next.js: 275ms, proxy.ts: 4ms, application-code: 456ms)
+ GET /api/users/starred-questions 200 in 266ms (next.js: 2ms, proxy.ts: 2ms, application-code: 262ms)
+ POST /api/users/starred-questions 200 in 402ms (next.js: 8ms, proxy.ts: 5ms, application-code: 389ms)
+ POST /api/users/starred-questions 200 in 388ms (next.js: 1968µs, proxy.ts: 2ms, application-code: 384ms)
+ POST /api/users/starred-questions 200 in 350ms (next.js: 2ms, proxy.ts: 3ms, application-code: 345ms)
+ POST /api/users/starred-questions 200 in 342ms (next.js: 2ms, proxy.ts: 3ms, application-code: 337ms)
+ POST /api/users/starred-questions 200 in 329ms (next.js: 1697µs, proxy.ts: 2ms, application-code: 325ms)
+ POST /api/users/starred-questions 200 in 342ms (next.js: 2ms, proxy.ts: 4ms, application-code: 336ms)
+ GET /app/recruitment-progress 200 in 23ms (next.js: 5ms, proxy.ts: 3ms, application-code: 15ms)
+ GET /app/exams 200 in 421ms (next.js: 397ms, proxy.ts: 3ms, application-code: 21ms)
+ GET /app/interviews 200 in 20ms (next.js: 5ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/subscription 200 in 43ms (next.js: 20ms, proxy.ts: 3ms, application-code: 20ms)
+ GET /api/paddle/checkout?action=subscription 200 in 240ms (next.js: 46ms, proxy.ts: 5ms, application-code: 189ms)
+ POST /api/paddle/checkout?action=transactions 200 in 350ms (next.js: 37ms, proxy.ts: 4ms, application-code: 309ms)
+ GET /api/paddle/checkout?action=subscription 200 in 184ms (next.js: 4ms, proxy.ts: 3ms, application-code: 177ms)
+ POST /api/paddle/checkout?action=switch 400 in 469ms (next.js: 3ms, proxy.ts: 3ms, application-code: 463ms)
+ POST /api/paddle/checkout?action=switch 400 in 377ms (next.js: 2ms, proxy.ts: 3ms, application-code: 372ms)
+ POST /api/paddle/checkout?action=switch 400 in 415ms (next.js: 3ms, proxy.ts: 3ms, application-code: 409ms)
+ POST /api/paddle/checkout?action=switch 400 in 404ms (next.js: 1997µs, proxy.ts: 3ms, application-code: 400ms)
+ POST /api/paddle/checkout?action=switch 400 in 441ms (next.js: 2ms, proxy.ts: 6ms, application-code: 433ms)
+ POST /api/paddle/checkout?action=switch 400 in 395ms (next.js: 5ms, proxy.ts: 3ms, application-code: 387ms)
+ POST /api/paddle/checkout?action=switch 400 in 471ms (next.js: 3ms, proxy.ts: 4ms, application-code: 463ms)
+ POST /api/paddle/checkout?action=switch 400 in 407ms (next.js: 2ms, proxy.ts: 4ms, application-code: 401ms)
+ GET /app/exams 200 in 25ms (next.js: 4ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /app/interviews 200 in 23ms (next.js: 5ms, proxy.ts: 5ms, application-code: 13ms)
+ GET /app/interviews 200 in 18ms (next.js: 3ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/ai-assistant 200 in 29ms (next.js: 4ms, proxy.ts: 4ms, application-code: 21ms)
+ GET /app 200 in 41ms (next.js: 12ms, proxy.ts: 3ms, application-code: 27ms)
+ GET /app/interviews 200 in 17ms (next.js: 3ms, proxy.ts: 1936µs, application-code: 13ms)
+ GET /app/interviews 200 in 17ms (next.js: 2ms, proxy.ts: 4ms, application-code: 11ms)
+ GET /app/interviews 200 in 17ms (next.js: 2ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /app/exams 200 in 24ms (next.js: 3ms, proxy.ts: 2ms, application-code: 19ms)
+ GET /app/interviews 200 in 18ms (next.js: 3ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /app/interviews 200 in 17ms (next.js: 3ms, proxy.ts: 3ms, application-code: 11ms)
+ GET /app/interviews 200 in 16ms (next.js: 3ms, proxy.ts: 2ms, application-code: 11ms)
+ GET /app/interviews 200 in 20ms (next.js: 3ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /app/ai-assistant 200 in 19ms (next.js: 2ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /app/interviews 200 in 18ms (next.js: 2ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/interviews 200 in 20ms (next.js: 4ms, proxy.ts: 5ms, application-code: 12ms)
+ GET /app/interviews 200 in 20ms (next.js: 1870µs, proxy.ts: 5ms, application-code: 13ms)
+ GET /app/interviews 200 in 20ms (next.js: 4ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /app/exams 200 in 25ms (next.js: 3ms, proxy.ts: 4ms, application-code: 18ms)
+ GET /app/interviews 200 in 18ms (next.js: 2ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/interviews 200 in 20ms (next.js: 3ms, proxy.ts: 4ms, application-code: 13ms)
+ GET /app/interviews 200 in 137ms (next.js: 60ms, proxy.ts: 41ms, application-code: 36ms)
+✓ Compiled in 83ms
+ GET /app/interviews 200 in 127ms (next.js: 54ms, proxy.ts: 20ms, application-code: 52ms)
+ GET /app/interviews 200 in 25ms (next.js: 3ms, proxy.ts: 3ms, application-code: 19ms)
+✓ Compiled in 110ms
+ GET /app/interviews 200 in 106ms (next.js: 46ms, proxy.ts: 18ms, application-code: 42ms)
+ GET /app/interviews 200 in 85ms (next.js: 41ms, proxy.ts: 13ms, application-code: 30ms)
+✓ Compiled in 85ms
+ GET /app/interviews 200 in 99ms (next.js: 51ms, proxy.ts: 18ms, application-code: 30ms)
+ GET /app 200 in 37ms (next.js: 15ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /app/interviews 200 in 18ms (next.js: 3ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/recruitment-progress 200 in 50ms (next.js: 18ms, proxy.ts: 4ms, application-code: 29ms)
+ GET /app/exams 200 in 31ms (next.js: 14ms, proxy.ts: 2ms, application-code: 15ms)
+ GET /app/interviews 200 in 19ms (next.js: 2ms, proxy.ts: 2ms, application-code: 14ms)
+ GET /app/exams 200 in 18ms (next.js: 3ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /app/interviews 200 in 19ms (next.js: 3ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /app/interviews 200 in 17ms (next.js: 2ms, proxy.ts: 4ms, application-code: 10ms)
+ GET /app/recruitment-progress 200 in 25ms (next.js: 4ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /app/interviews 200 in 21ms (next.js: 4ms, proxy.ts: 1990µs, application-code: 15ms)
+ GET /app/ai-assistant 200 in 32ms (next.js: 13ms, proxy.ts: 2ms, application-code: 16ms)
+ GET /app/interviews 200 in 19ms (next.js: 3ms, proxy.ts: 2ms, application-code: 14ms)
+ GET /app/ai-assistant 200 in 16ms (next.js: 2ms, proxy.ts: 1900µs, application-code: 12ms)
+ GET /app/interviews 200 in 21ms (next.js: 4ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /app 200 in 20ms (next.js: 3ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /app/interviews 200 in 18ms (next.js: 3ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /app/ai-assistant 200 in 21ms (next.js: 3ms, proxy.ts: 2ms, application-code: 16ms)
+ GET /app/interviews 200 in 22ms (next.js: 3ms, proxy.ts: 3ms, application-code: 16ms)
+ GET /app/ai-assistant 200 in 22ms (next.js: 4ms, proxy.ts: 3ms, application-code: 15ms)
+ GET /app 200 in 18ms (next.js: 2ms, proxy.ts: 1982µs, application-code: 14ms)
+ GET /app/ai-assistant 200 in 20ms (next.js: 4ms, proxy.ts: 4ms, application-code: 13ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+[AssistantDB] Listed 50 session(s) for user P82ZHOFhQiX1MHtrjhDJWBfwY3H2
+ GET /api/assistant-sessions?limit=50 200 in 695ms (next.js: 304ms, proxy.ts: 6ms, application-code: 385ms)
+[AssistantDB] Listed 50 session(s) for user P82ZHOFhQiX1MHtrjhDJWBfwY3H2
+ GET /api/assistant-sessions?limit=50 200 in 288ms (next.js: 2ms, proxy.ts: 3ms, application-code: 283ms)
+ GET /app/interviews 200 in 18ms (next.js: 4ms, proxy.ts: 2ms, application-code: 12ms)
+✓ Compiled in 119ms
+ GET /app/interviews 200 in 99ms (next.js: 59ms, proxy.ts: 15ms, application-code: 25ms)
+✓ Compiled in 97ms
+ GET /app/interviews 200 in 82ms (next.js: 42ms, proxy.ts: 13ms, application-code: 27ms)
+✓ Compiled in 79ms
+ GET /app/interviews 200 in 161ms (next.js: 33ms, proxy.ts: 11ms, application-code: 117ms)
+ GET /app/interviews 200 in 108ms (next.js: 2ms, proxy.ts: 2ms, application-code: 103ms)
+ GET /app/interviews 200 in 82ms (next.js: 3ms, proxy.ts: 3ms, application-code: 76ms)
+ GET /app/interviews 200 in 26ms (next.js: 5ms, proxy.ts: 4ms, application-code: 17ms)
+✓ Compiled in 79ms
+ GET /app/interviews 200 in 121ms (next.js: 34ms, proxy.ts: 13ms, application-code: 74ms)
+ GET /app/interviews 200 in 67ms (next.js: 3ms, proxy.ts: 2ms, application-code: 62ms)
+ GET /app/interviews 200 in 47ms (next.js: 3ms, proxy.ts: 2ms, application-code: 42ms)
+ GET /app/interviews 200 in 27ms (next.js: 5ms, proxy.ts: 2ms, application-code: 20ms)
+ GET /app/interviews 404 in 712ms (next.js: 512ms, proxy.ts: 21ms, application-code: 179ms)
+ GET /app/interviews 404 in 152ms (next.js: 19ms, proxy.ts: 4ms, application-code: 129ms)
+ GET /app/interviews 404 in 186ms (next.js: 59ms, proxy.ts: 4ms, application-code: 124ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=Yxf3UPqk7ZSLfTOOHR-4L" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET / 200 in 124ms (next.js: 82ms, application-code: 42ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /get-started 200 in 94ms (next.js: 48ms, application-code: 46ms)
+ GET /app 200 in 87ms (next.js: 46ms, proxy.ts: 3ms, application-code: 37ms)
+ GET /app/exams 200 in 67ms (next.js: 44ms, proxy.ts: 2ms, application-code: 21ms)
+ GET /app/recruitment-progress 200 in 71ms (next.js: 45ms, proxy.ts: 3ms, application-code: 24ms)
+ GET /app/ai-assistant 200 in 73ms (next.js: 44ms, proxy.ts: 1995µs, application-code: 27ms)
+ GET /app 200 in 17ms (next.js: 2ms, proxy.ts: 1839µs, application-code: 13ms)
+ GET /app/resources?tab=cv-templates 200 in 78ms (next.js: 50ms, proxy.ts: 3ms, application-code: 25ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ GET /app/resources?tab=community 200 in 77ms (next.js: 4ms, proxy.ts: 3ms, application-code: 70ms)
+ GET /api/users/starred-questions 200 in 448ms (next.js: 35ms, proxy.ts: 3ms, application-code: 411ms)
+ GET /api/users/starred-questions 200 in 242ms (next.js: 1841µs, proxy.ts: 2ms, application-code: 238ms)
+ GET /app/self-test 200 in 411ms (next.js: 391ms, proxy.ts: 2ms, application-code: 18ms)
+ GET /app/resources?tab=jobs 200 in 19ms (next.js: 2ms, proxy.ts: 1871µs, application-code: 14ms)
+ GET /api/users/starred-questions 200 in 243ms (next.js: 2ms, proxy.ts: 2ms, application-code: 239ms)
+ GET /api/users/starred-questions 200 in 212ms (next.js: 4ms, proxy.ts: 2ms, application-code: 206ms)
+ GET /app/resources?tab=community 200 in 16ms (next.js: 3ms, proxy.ts: 1948µs, application-code: 11ms)
+ GET /app/resources?tab=cv-templates 200 in 26ms (next.js: 4ms, proxy.ts: 4ms, application-code: 18ms)
+ GET /app/resources?tab=resources 200 in 17ms (next.js: 4ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /api/resources/downloads 200 in 302ms (next.js: 174ms, proxy.ts: 3ms, application-code: 126ms)
+ GET /app/resources?tab=question-bank 200 in 24ms (next.js: 3ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /app/resources?tab=resources 200 in 21ms (next.js: 4ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /api/resources/downloads 200 in 105ms (next.js: 1744µs, proxy.ts: 2ms, application-code: 101ms)
+ GET /app/resources?tab=cv-templates 200 in 17ms (next.js: 3ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /app/self-test 200 in 26ms (next.js: 3ms, proxy.ts: 3ms, application-code: 20ms)
+ GET /app/resources?tab=question-bank 200 in 21ms (next.js: 4ms, proxy.ts: 2ms, application-code: 15ms)
+ GET /api/users/starred-questions 200 in 224ms (next.js: 3ms, proxy.ts: 3ms, application-code: 218ms)
+ GET /api/users/starred-questions 200 in 292ms (next.js: 2ms, proxy.ts: 3ms, application-code: 288ms)
+ GET /app/resources?tab=community 200 in 19ms (next.js: 4ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/resources?tab=research 200 in 17ms (next.js: 3ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /app/self-test 200 in 21ms (next.js: 3ms, proxy.ts: 3ms, application-code: 15ms)
+ GET /app/subscription 200 in 111ms (next.js: 82ms, proxy.ts: 3ms, application-code: 26ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ GET /api/paddle/checkout?action=subscription 200 in 271ms (next.js: 38ms, proxy.ts: 3ms, application-code: 230ms)
+ POST /api/paddle/checkout?action=transactions 200 in 392ms (next.js: 48ms, proxy.ts: 4ms, application-code: 340ms)
+ GET /api/paddle/checkout?action=subscription 200 in 200ms (next.js: 4ms, proxy.ts: 3ms, application-code: 194ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgyrn0b3zca4gmzjsag1cr
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_new_items_not_valid","detail":"the new items are not valid for updating this subscription","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_new_items_not_valid","errors":[{"field":"proration_billing_mode","message":"when changing the billing cycle of a trialing subscription only do_not_bill option is allowed"}]},"meta":{"request_id":"b1666b37-58d3-4396-a852-903a7843e63e"}}
+ POST /api/paddle/checkout?action=switch 400 in 404ms (next.js: 3ms, proxy.ts: 7ms, application-code: 394ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgyrvhzdnkpy6ndptyezt1
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_trialing_items_update_invalid_options","detail":"You can't add or remove items for a subscription in trial, and you must use `do_not_bill` as the `proration_billing_mode` when updating quantities of existing items.","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_trialing_items_update_invalid_options"},"meta":{"request_id":"88063b4d-21e1-4af0-b565-22af019300ae"}}
+ POST /api/paddle/checkout?action=switch 400 in 403ms (next.js: 5ms, proxy.ts: 4ms, application-code: 394ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgys1k94vmkt9v8qhr8a8j
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_new_items_not_valid","detail":"the new items are not valid for updating this subscription","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_new_items_not_valid","errors":[{"field":"proration_billing_mode","message":"when changing the billing cycle of a trialing subscription only do_not_bill option is allowed"}]},"meta":{"request_id":"a05576d1-f473-4bdf-a395-6c8fa2c87b65"}}
+ POST /api/paddle/checkout?action=switch 400 in 413ms (next.js: 4ms, proxy.ts: 4ms, application-code: 404ms)
+ POST /api/paddle/checkout?action=portal 200 in 164ms (next.js: 3ms, proxy.ts: 4ms, application-code: 158ms)
+ POST /api/paddle/checkout?action=portal 200 in 153ms (next.js: 2ms, proxy.ts: 4ms, application-code: 147ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgyrvhzdnkpy6ndptyezt1
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_trialing_items_update_invalid_options","detail":"You can't add or remove items for a subscription in trial, and you must use `do_not_bill` as the `proration_billing_mode` when updating quantities of existing items.","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_trialing_items_update_invalid_options"},"meta":{"request_id":"2056f526-cd88-497b-bf80-221b9d34c1ec"}}
+ POST /api/paddle/checkout?action=switch 400 in 461ms (next.js: 2ms, proxy.ts: 6ms, application-code: 453ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgyrvhzdnkpy6ndptyezt1
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_trialing_items_update_invalid_options","detail":"You can't add or remove items for a subscription in trial, and you must use `do_not_bill` as the `proration_billing_mode` when updating quantities of existing items.","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_trialing_items_update_invalid_options"},"meta":{"request_id":"d842e311-469e-4d66-b276-97b4f77dd245"}}
+ POST /api/paddle/checkout?action=switch 400 in 413ms (next.js: 2ms, proxy.ts: 5ms, application-code: 405ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgyrn0b3zca4gmzjsag1cr
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_new_items_not_valid","detail":"the new items are not valid for updating this subscription","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_new_items_not_valid","errors":[{"field":"proration_billing_mode","message":"when changing the billing cycle of a trialing subscription only do_not_bill option is allowed"}]},"meta":{"request_id":"437e9336-ee96-47cb-bb89-861561cd70f9"}}
+ POST /api/paddle/checkout?action=switch 400 in 637ms (next.js: 2ms, proxy.ts: 4ms, application-code: 632ms)
+ GET /app/self-test 200 in 21ms (next.js: 3ms, proxy.ts: 3ms, application-code: 15ms)
+ GET /app/resources?tab=jobs 200 in 17ms (next.js: 3ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /api/users/starred-questions 200 in 230ms (next.js: 5ms, proxy.ts: 3ms, application-code: 222ms)
+ GET /api/users/starred-questions 200 in 218ms (next.js: 3ms, proxy.ts: 3ms, application-code: 212ms)
+ GET /app/self-test 200 in 20ms (next.js: 3ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /app/subscription 200 in 20ms (next.js: 4ms, proxy.ts: 3ms, application-code: 14ms)
+ GET /api/paddle/checkout?action=subscription 200 in 226ms (next.js: 12ms, proxy.ts: 4ms, application-code: 210ms)
+ POST /api/paddle/checkout?action=transactions 200 in 290ms (next.js: 8ms, proxy.ts: 4ms, application-code: 278ms)
+ GET /api/paddle/checkout?action=subscription 200 in 170ms (next.js: 2ms, proxy.ts: 2ms, application-code: 165ms)
+ GET /app/self-test 200 in 25ms (next.js: 3ms, proxy.ts: 3ms, application-code: 19ms)
+ GET /app/resources?tab=jobs 200 in 18ms (next.js: 3ms, proxy.ts: 4ms, application-code: 12ms)
+ GET /api/users/starred-questions 200 in 185ms (next.js: 3ms, proxy.ts: 3ms, application-code: 180ms)
+ GET /api/users/starred-questions 200 in 177ms (next.js: 2ms, proxy.ts: 2ms, application-code: 172ms)
+ GET /app/resources?tab=community 200 in 19ms (next.js: 4ms, proxy.ts: 1975µs, application-code: 13ms)
+ GET /app/resources?tab=research 200 in 19ms (next.js: 4ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/resources?tab=jobs 200 in 18ms (next.js: 2ms, proxy.ts: 3ms, application-code: 12ms)
+ GET /app/resources?tab=question-bank 200 in 32ms (next.js: 5ms, proxy.ts: 4ms, application-code: 22ms)
+ GET /app/exams 200 in 18ms (next.js: 3ms, proxy.ts: 2ms, application-code: 13ms)
+ GET /app/recruitment-progress 200 in 19ms (next.js: 3ms, proxy.ts: 2ms, application-code: 14ms)
+ GET /app 200 in 19ms (next.js: 4ms, proxy.ts: 2ms, application-code: 12ms)
+ GET /app/ai-assistant 200 in 19ms (next.js: 2ms, proxy.ts: 2ms, application-code: 14ms)
+1000 Question Bank loaded: 1088 questions
+ GET /app/ai-assistant 200 in 128ms (next.js: 6ms, proxy.ts: 6ms, application-code: 116ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=olFvd1q5Ob2p_05mmTFrR" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /app/subscription 200 in 23ms (next.js: 2ms, proxy.ts: 2ms, application-code: 18ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/paddle/checkout?action=subscription 200 in 204ms (next.js: 4ms, proxy.ts: 4ms, application-code: 195ms)
+ POST /api/paddle/checkout?action=transactions 200 in 323ms (next.js: 9ms, proxy.ts: 5ms, application-code: 309ms)
+ GET /api/paddle/checkout?action=subscription 200 in 213ms (next.js: 4ms, proxy.ts: 2ms, application-code: 207ms)
+ GET /app/subscription 200 in 126ms (next.js: 1977µs, proxy.ts: 2ms, application-code: 122ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=D4mSW3OCQlSmiS1q2vemB" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 149ms (next.js: 4ms, proxy.ts: 5ms, application-code: 139ms)
+[switch] Firestore doc for P82ZHOFhQiX1MHtrjhDJWBfwY3H2 : {"exists":true,"subscription":"present","paddleSubId":"found"}
+[switch] PATCH https://sandbox-api.paddle.com/subscriptions/sub_01kxtg4b3xre64j0nfgwaa69nt priceId: pri_01kxcgyrvhzdnkpy6ndptyezt1
+[switch] Paddle PATCH failed: 400 {"error":{"type":"request_error","code":"subscription_trialing_items_update_invalid_options","detail":"You can't add or remove items for a subscription in trial, and you must use `do_not_bill` as the `proration_billing_mode` when updating quantities of existing items.","documentation_url":"https://developer.paddle.com/v1/errors/subscriptions/subscription_trialing_items_update_invalid_options"},"meta":{"request_id":"25ba279e-ad04-4a46-878c-cc46bbf576e8"}}
+ POST /api/paddle/checkout?action=switch 400 in 411ms (next.js: 3ms, proxy.ts: 5ms, application-code: 403ms)
+ GET /app 200 in 17ms (next.js: 2ms, proxy.ts: 1962µs, application-code: 13ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /app/ai-assistant 200 in 18ms (next.js: 2ms, proxy.ts: 1996µs, application-code: 14ms)
+ GET /app/exams 200 in 21ms (next.js: 2ms, proxy.ts: 2ms, application-code: 16ms)
+ GET /app/self-test 200 in 25ms (next.js: 7ms, proxy.ts: 3ms, application-code: 15ms)
+ GET /app/subscription 200 in 16ms (next.js: 2ms, proxy.ts: 1980µs, application-code: 12ms)
+ GET /api/paddle/checkout?action=subscription 200 in 185ms (next.js: 10ms, proxy.ts: 2ms, application-code: 173ms)
+ POST /api/paddle/checkout?action=transactions 200 in 203ms (next.js: 4ms, proxy.ts: 3ms, application-code: 196ms)
+ GET /api/paddle/checkout?action=subscription 200 in 186ms (next.js: 1843µs, proxy.ts: 2ms, application-code: 182ms)
+ POST /api/paddle/checkout?action=transactions 200 in 239ms (next.js: 4ms, proxy.ts: 3ms, application-code: 231ms)
+ GET /app/subscription 200 in 57ms (next.js: 3ms, proxy.ts: 3ms, application-code: 51ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=31DHoZP_qoy80akv_3tBr" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /app 200 in 18ms (next.js: 3ms, proxy.ts: 2ms, application-code: 12ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /app/ai-assistant 200 in 17ms (next.js: 2ms, proxy.ts: 1956µs, application-code: 13ms)
+ GET /app/subscription 200 in 23ms (next.js: 3ms, proxy.ts: 2ms, application-code: 18ms)
+ GET /api/paddle/checkout?action=subscription 200 in 226ms (next.js: 3ms, proxy.ts: 4ms, application-code: 220ms)
+ GET /api/paddle/checkout?action=subscription 200 in 182ms (next.js: 2ms, proxy.ts: 2ms, application-code: 177ms)
+ POST /api/paddle/checkout?action=transactions 200 in 420ms (next.js: 1957µs, proxy.ts: 3ms, application-code: 415ms)
+ GET /app/ai-assistant 200 in 23ms (next.js: 4ms, proxy.ts: 6ms, application-code: 13ms)
+ GET /app/subscription 200 in 22ms (next.js: 4ms, proxy.ts: 3ms, application-code: 16ms)
+ GET /api/paddle/checkout?action=subscription 200 in 177ms (next.js: 1716µs, proxy.ts: 1937µs, application-code: 174ms)
+ POST /api/paddle/checkout?action=transactions 200 in 279ms (next.js: 7ms, proxy.ts: 4ms, application-code: 268ms)
+ GET /api/paddle/checkout?action=subscription 200 in 171ms (next.js: 2ms, proxy.ts: 2ms, application-code: 166ms)
+ GET /app/subscription 200 in 106ms (next.js: 50ms, proxy.ts: 30ms, application-code: 25ms)
+✓ Compiled in 132ms
+ GET /app/subscription 200 in 134ms (next.js: 46ms, proxy.ts: 14ms, application-code: 74ms)
+ GET /app/subscription 200 in 91ms (next.js: 3ms, proxy.ts: 3ms, application-code: 84ms)
+ GET /app/subscription 200 in 74ms (next.js: 3ms, proxy.ts: 1821µs, application-code: 69ms)
+ GET /app/subscription 200 in 77ms (next.js: 4ms, proxy.ts: 2ms, application-code: 71ms)
+ GET /app/subscription 200 in 80ms (next.js: 4ms, proxy.ts: 2ms, application-code: 74ms)
+ GET /app/subscription 200 in 102ms (next.js: 4ms, proxy.ts: 4ms, application-code: 95ms)
+ GET /app/subscription 200 in 80ms (next.js: 5ms, proxy.ts: 2ms, application-code: 73ms)
+ GET /app/subscription 200 in 54ms (next.js: 4ms, proxy.ts: 2ms, application-code: 49ms)
+ GET /app/subscription 200 in 32ms (next.js: 4ms, proxy.ts: 3ms, application-code: 25ms)
+✓ Compiled in 82ms
+ GET /app/subscription 200 in 83ms (next.js: 41ms, proxy.ts: 10ms, application-code: 32ms)
+✓ Compiled in 108ms
+ GET /app/subscription 200 in 101ms (next.js: 67ms, proxy.ts: 11ms, application-code: 24ms)
+✓ Compiled in 119ms
+ GET /app/subscription 200 in 80ms (next.js: 43ms, proxy.ts: 11ms, application-code: 26ms)
+ GET /app/exams 200 in 109ms (next.js: 70ms, proxy.ts: 5ms, application-code: 35ms)
+ GET /app/ai-assistant 200 in 80ms (next.js: 56ms, proxy.ts: 1962µs, application-code: 22ms)
+ GET /app 200 in 95ms (next.js: 47ms, proxy.ts: 2ms, application-code: 46ms)
+ GET / 200 in 100ms (next.js: 55ms, application-code: 46ms)
+ GET /legal/privacy-policy 200 in 615ms (next.js: 582ms, application-code: 33ms)
+ GET /legal/terms 200 in 523ms (next.js: 491ms, application-code: 32ms)
+ GET /app 200 in 28ms (next.js: 6ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /app/subscription 200 in 27ms (next.js: 6ms, proxy.ts: 2ms, application-code: 19ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ POST /api/paddle/checkout?action=transactions 200 in 382ms (next.js: 10ms, proxy.ts: 59ms, application-code: 313ms)
+ GET /api/paddle/checkout?action=subscription 200 in 451ms (next.js: 44ms, proxy.ts: 4ms, application-code: 403ms)
+ GET /api/paddle/checkout?action=subscription 200 in 282ms (next.js: 2ms, proxy.ts: 2ms, application-code: 278ms)
+✓ Compiled in 96ms
+ GET /app/subscription 200 in 175ms (next.js: 118ms, proxy.ts: 25ms, application-code: 31ms)
+✓ Compiled in 177ms
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ GET /app/subscription 200 in 298ms (next.js: 90ms, proxy.ts: 10ms, application-code: 198ms)
+ GET /app/subscription 200 in 166ms (next.js: 69ms, proxy.ts: 16ms, application-code: 81ms)
+ POST /api/paddle/checkout?action=transactions 200 in 458ms (next.js: 57ms, proxy.ts: 16ms, application-code: 385ms)
+ GET /api/paddle/checkout?action=subscription 200 in 501ms (next.js: 45ms, proxy.ts: 14ms, application-code: 442ms)
+✓ Compiled in 114ms
+ GET /app/subscription 200 in 127ms (next.js: 55ms, proxy.ts: 32ms, application-code: 39ms)
+✓ Compiled in 84ms
+ GET /app/subscription 200 in 98ms (next.js: 61ms, proxy.ts: 13ms, application-code: 23ms)
+✓ Compiled in 81ms
+ GET /app/subscription 200 in 88ms (next.js: 46ms, proxy.ts: 15ms, application-code: 27ms)
+✓ Compiled in 102ms
+ GET /app/subscription 200 in 91ms (next.js: 52ms, proxy.ts: 10ms, application-code: 29ms)
+✓ Compiled in 122ms
+ GET /app/subscription 200 in 92ms (next.js: 48ms, proxy.ts: 18ms, application-code: 26ms)
+✓ Compiled in 81ms
+ GET /app/subscription 200 in 88ms (next.js: 46ms, proxy.ts: 16ms, application-code: 26ms)
+✓ Compiled in 163ms
+✓ Compiled in 82ms
+ GET /app/subscription 200 in 122ms (next.js: 56ms, proxy.ts: 14ms, application-code: 52ms)
+ GET /app/subscription 200 in 26ms (next.js: 3ms, proxy.ts: 3ms, application-code: 19ms)
+✓ Compiled in 178ms
+ GET /app/subscription 200 in 212ms (next.js: 6ms, proxy.ts: 4ms, application-code: 203ms)
+ GET /app/subscription 200 in 130ms (next.js: 45ms, proxy.ts: 10ms, application-code: 74ms)
+ GET /app/subscription 200 in 85ms (next.js: 3ms, proxy.ts: 3ms, application-code: 80ms)
+ GET /app/subscription 200 in 65ms (next.js: 3ms, proxy.ts: 3ms, application-code: 60ms)
+ GET /app/subscription 200 in 47ms (next.js: 4ms, proxy.ts: 2ms, application-code: 41ms)
+ GET /app/subscription 200 in 29ms (next.js: 3ms, proxy.ts: 1942µs, application-code: 24ms)
+✓ Compiled in 87ms
+ GET /app/subscription 200 in 131ms (next.js: 55ms, proxy.ts: 13ms, application-code: 63ms)
+ GET /app/subscription 200 in 57ms (next.js: 4ms, proxy.ts: 2ms, application-code: 51ms)
+ GET /app/subscription 200 in 35ms (next.js: 7ms, proxy.ts: 2ms, application-code: 26ms)
+✓ Compiled in 97ms
+ GET /app/subscription 200 in 120ms (next.js: 50ms, proxy.ts: 20ms, application-code: 51ms)
+ GET /app/subscription 200 in 25ms (next.js: 3ms, proxy.ts: 2ms, application-code: 20ms)
+✓ Compiled in 74ms
+ GET /app/subscription 200 in 111ms (next.js: 44ms, proxy.ts: 20ms, application-code: 47ms)
+ GET /app/subscription 200 in 25ms (next.js: 5ms, proxy.ts: 3ms, application-code: 17ms)
+ GET /app/subscription 200 in 228ms (next.js: 8ms, proxy.ts: 5ms, application-code: 214ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=tMN8JCspHvTSED5lx652t" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 551ms (next.js: 41ms, proxy.ts: 7ms, application-code: 502ms)
+ GET /app/subscription 200 in 80ms (next.js: 4ms, proxy.ts: 3ms, application-code: 73ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=BICMHePq9ZA4hbMmfZwBm" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 263ms (next.js: 6ms, proxy.ts: 7ms, application-code: 251ms)
+ GET /app/subscription 200 in 91ms (next.js: 4ms, proxy.ts: 3ms, application-code: 85ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=5H_yL4hO0QGkzLjrTFk5J" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 820ms (next.js: 3ms, proxy.ts: 3ms, application-code: 814ms)
+ GET /app/subscription 200 in 78ms (next.js: 7ms, proxy.ts: 4ms, application-code: 67ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=eeumOpKTH3lPviYGdeKZA" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 277ms (next.js: 7ms, proxy.ts: 5ms, application-code: 265ms)
+ GET /app/subscription 200 in 76ms (next.js: 6ms, proxy.ts: 3ms, application-code: 67ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=ilMwh_10-TLaZF3HDbV4v" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 612ms (next.js: 6ms, proxy.ts: 8ms, application-code: 598ms)
+ GET / 200 in 84ms (next.js: 48ms, application-code: 36ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+○ Compiling /pricing ...
+ GET /pricing 200 in 5.0s (next.js: 4.8s, application-code: 167ms)
+ GET /pricing 200 in 129ms (next.js: 5ms, application-code: 124ms)
+ GET /pricing 200 in 159ms (next.js: 5ms, application-code: 153ms)
+ GET /pricing 200 in 119ms (next.js: 5ms, application-code: 114ms)
+ GET /pricing 200 in 83ms (next.js: 7ms, application-code: 76ms)
+ GET /pricing 200 in 87ms (next.js: 6ms, application-code: 81ms)
+ GET /pricing 200 in 42ms (next.js: 7ms, application-code: 35ms)
+ GET /docs 200 in 1814ms (next.js: 1761ms, application-code: 53ms)
+ GET /pricing 200 in 85ms (next.js: 5ms, application-code: 80ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=r3OcsKwcgamliftf8k-64" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /pricing 200 in 63ms (next.js: 2ms, application-code: 61ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=IeHq9vNuLdfpLKTaw-8IB" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /auth/login 200 in 869ms (next.js: 838ms, proxy.ts: 5ms, application-code: 26ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /app 200 in 115ms (next.js: 32ms, proxy.ts: 7ms, application-code: 76ms)
+ GET /app 200 in 55ms (next.js: 10ms, proxy.ts: 5ms, application-code: 39ms)
+ GET /app/subscription 200 in 43ms (next.js: 8ms, proxy.ts: 5ms, application-code: 29ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ POST /api/paddle/checkout?action=transactions 200 in 693ms (next.js: 22ms, proxy.ts: 8ms, application-code: 663ms)
+ GET /api/paddle/checkout?action=subscription 200 in 2.3s (next.js: 11ms, proxy.ts: 5ms, application-code: 2.3s)
+ GET /api/paddle/checkout?action=subscription 200 in 454ms (next.js: 3ms, proxy.ts: 4ms, application-code: 448ms)
+ GET /app/subscription 200 in 77ms (next.js: 3ms, proxy.ts: 2ms, application-code: 72ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=VqcEyeUuXA2uPsAIYW_40" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 295ms (next.js: 7ms, proxy.ts: 4ms, application-code: 285ms)
+ GET /app/subscription 200 in 63ms (next.js: 5ms, proxy.ts: 4ms, application-code: 53ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=eJ4Xy79nzbZ0mfi5uqIqj" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 407ms (next.js: 4ms, proxy.ts: 4ms, application-code: 398ms)
+ GET /app/subscription 200 in 78ms (next.js: 5ms, proxy.ts: 2ms, application-code: 70ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=6D-nWvIu5KgEYt0wO70H-" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 367ms (next.js: 5ms, proxy.ts: 4ms, application-code: 357ms)
+ GET /app/subscription 200 in 134ms (next.js: 5ms, proxy.ts: 4ms, application-code: 125ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=mFkvTnRiXQ5WlOfCP2a00" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ POST /api/paddle/checkout?action=transactions 200 in 223ms (next.js: 3ms, proxy.ts: 4ms, application-code: 216ms)
+ GET / 200 in 42ms (next.js: 4ms, application-code: 38ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /app 200 in 34ms (next.js: 6ms, proxy.ts: 5ms, application-code: 23ms)
+ GET /app/subscription 200 in 32ms (next.js: 5ms, proxy.ts: 4ms, application-code: 23ms)
+ POST /api/paddle/checkout?action=transactions 200 in 350ms (next.js: 8ms, proxy.ts: 8ms, application-code: 334ms)
+ GET /api/paddle/checkout?action=subscription 200 in 481ms (next.js: 14ms, proxy.ts: 10ms, application-code: 457ms)
+ GET /api/paddle/checkout?action=subscription 200 in 246ms (next.js: 5ms, proxy.ts: 3ms, application-code: 238ms)
+ GET / 200 in 38ms (next.js: 4ms, application-code: 34ms)
+ GET /pricing 200 in 61ms (next.js: 6ms, application-code: 56ms)
+ GET /pricing 200 in 145ms (next.js: 3ms, application-code: 142ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=Y0M8T0j_n4qBtBG6SZRwN" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+[relay] upgrade event: url="/_next/webpack-hmr?id=Y0M8T0j_n4qBtBG6SZRwN" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /pricing 200 in 72ms (next.js: 5ms, application-code: 66ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=4IawsPju4cg6qc7CTlykc" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /pricing 200 in 146ms (next.js: 109ms, application-code: 37ms)
+✓ Compiled in 120ms
+ GET /pricing 200 in 176ms (next.js: 64ms, application-code: 112ms)
+ GET /pricing 200 in 45ms (next.js: 2ms, application-code: 43ms)
+ GET /pricing 200 in 27ms (next.js: 3ms, application-code: 24ms)
+ GET /api/paddle/checkout?action=localized-prices 200 in 517ms (next.js: 125ms, proxy.ts: 22ms, application-code: 370ms)
+ GET /pricing 200 in 112ms (next.js: 3ms, application-code: 109ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=bz7Sd0vWgze2YGpfJhwAX" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /api/paddle/checkout?action=localized-prices 200 in 596ms (next.js: 7ms, proxy.ts: 8ms, application-code: 580ms)
+ GET /pricing 200 in 62ms (next.js: 3ms, application-code: 59ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=BexZd03184WudRoXve57V" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /api/paddle/checkout?action=localized-prices 200 in 306ms (next.js: 5ms, proxy.ts: 3ms, application-code: 299ms)
+ GET /pricing 200 in 53ms (next.js: 4ms, application-code: 49ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=_k-94z70j9_DABHdu6wgm" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /api/paddle/checkout?action=localized-prices 200 in 192ms (next.js: 5ms, proxy.ts: 6ms, application-code: 180ms)
+ GET /pricing 200 in 59ms (next.js: 1818µs, application-code: 57ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=L9q18mASk4iazYyzQy5lr" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /api/paddle/checkout?action=localized-prices 200 in 302ms (next.js: 13ms, proxy.ts: 4ms, application-code: 285ms)
+ GET /app 200 in 36ms (next.js: 17ms, proxy.ts: 1851µs, application-code: 18ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /app/subscription 200 in 115ms (next.js: 86ms, proxy.ts: 2ms, application-code: 26ms)
+[Firebase Admin] ✅ Initialized via GOOGLE_APPLICATION_CREDENTIALS
+[Firebase Admin] Auth: true Firestore: true
+[Firebase Admin] ✅ Fully initialized
+ POST /api/paddle/checkout?action=transactions 200 in 247ms (next.js: 2ms, proxy.ts: 5ms, application-code: 240ms)
+ GET /api/paddle/checkout?action=subscription 200 in 428ms (next.js: 4ms, proxy.ts: 3ms, application-code: 421ms)
+ GET /api/paddle/checkout?action=subscription 200 in 258ms (next.js: 8ms, proxy.ts: 3ms, application-code: 246ms)
+ GET /app/subscription 200 in 105ms (next.js: 2ms, proxy.ts: 1897µs, application-code: 101ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=KKFOy_pSCfjftgqpxX3mU" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /api/paddle/checkout?action=localized-prices 200 in 187ms (next.js: 3ms, proxy.ts: 3ms, application-code: 180ms)
+ POST /api/paddle/checkout?action=transactions 200 in 386ms (next.js: 5ms, proxy.ts: 6ms, application-code: 375ms)
+ GET /app/subscription 200 in 98ms (next.js: 6ms, proxy.ts: 9ms, application-code: 82ms)
+[relay] upgrade event: url="/_next/webpack-hmr?id=rfNY-r0ynTNTlVjFQ5LKK" host="localhost:3000" origin="http://localhost:3000" from=::1
+[relay] upgrade SKIP pathname="/_next/webpack-hmr" — not /ws, leaving for Next.js
+ GET /api/paddle/checkout?action=localized-prices 200 in 340ms (next.js: 6ms, proxy.ts: 5ms, application-code: 329ms)
+ POST /api/paddle/checkout?action=transactions 200 in 349ms (next.js: 2ms, proxy.ts: 4ms, application-code: 343ms)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)

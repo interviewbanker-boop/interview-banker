@@ -1,9 +1,9 @@
 // POST /api/interviews/feedback
 // Accepts { transcript, question, category, difficulty } — returns AI feedback
-// Requires authentication (uses Claude/Deepgram API — real cost incurred).
+// Uses DeepSeek API for hint generation and feedback.
 
 import { NextRequest, NextResponse } from "next/server";
-import { generateFeedback, isClaudeConfigured } from "@/lib/claude-feedback";
+import { generateFeedback, generateHint, generateSummary, isDeepSeekConfigured } from "@/lib/deepseek-feedback";
 import { getAuthFromRequest, getIP } from "@/lib/auth-guard";
 import { checkExpensiveEndpointRateLimit, detectAnomalousPattern, flagAccount } from "@/lib/rateLimit";
 import { getBotScore } from "@/lib/bot-detection";
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
 
   // 3. Rate limiting — strict (expensive endpoint)
   const ip = getIP(request);
-  const rateCheck = checkExpensiveEndpointRateLimit(ip, user.uid);
+  const rateCheck = checkExpensiveEndpointRateLimit(ip, user.uid, "interviews-feedback", 10);
   if (!rateCheck.allowed) {
     return NextResponse.json(
       { error: "Rate limit exceeded — feedback generation is rate-limited to prevent abuse" },
@@ -58,6 +58,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Fast path for live coach hints — simple text response
+    if (question === "live-coach-hint" || question === "live-coach-note") {
+      const hint = await generateHint(transcript);
+      return NextResponse.json({
+        success: true,
+        feedback: { detailedFeedback: hint },
+        modelUsed: isDeepSeekConfigured() ? "deepseek" : "fallback",
+      });
+    }
+
+    // Session summary — comprehensive scored assessment
+    if (question === "live-coach-summary") {
+      const summary = await generateSummary(transcript);
+      return NextResponse.json({
+        success: true,
+        feedback: { detailedFeedback: summary },
+        modelUsed: isDeepSeekConfigured() ? "deepseek" : "fallback",
+      });
+    }
+
+    // Full feedback path for practice interviews
     const feedback = await generateFeedback(
       transcript,
       question,
@@ -68,7 +89,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       feedback,
-      modelUsed: isClaudeConfigured() ? "claude" : "fallback",
+      modelUsed: isDeepSeekConfigured() ? "deepseek" : "fallback",
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Feedback generation failed";

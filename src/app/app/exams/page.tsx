@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/lib/useAuth";
+import { useFirebaseAuth } from "@/lib/firebase-auth";
 import { ArrowRightIcon, CheckCircleIcon, SearchIcon, SparklesIcon } from "@/components/icons";
 
 interface ExamRecord {
@@ -23,8 +23,8 @@ const statusConfig: Record<string,{label:string;className:string}> = {
 const qualityColors: Record<string,string> = { Excellent:"text-green-600", Good:"text-blue-600", Average:"text-amber-600", Poor:"text-red-500" };
 
 export default function ExamsPage() {
-  const { user } = useAuth();
-  const isGuest = user?.isGuest;
+  const { user: fbUser, loading: authLoading } = useFirebaseAuth();
+  const isGuest = fbUser?.isGuest ?? true;
 
   const [exams, setExams] = useState<ExamRecord[]>(() => {
     if (typeof window !== "undefined") {
@@ -70,6 +70,14 @@ export default function ExamsPage() {
   });
 
   const stats = { total: exams.length, completed: exams.filter(e => e.status === "Completed" || e.status === "Reviewed").length, avgScore: exams.filter(e => e.aiScore).reduce((s,e) => s + (e.aiScore||0), 0) / (exams.filter(e => e.aiScore).length || 1), reviewed: exams.filter(e => e.status === "Reviewed").length };
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   if (isGuest) {
     return (

@@ -1,128 +1,214 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense, useCallback } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/lib/useAuth";
-import InterviewRecorder from "@/components/InterviewRecorder";
-import LiveCoach from "@/components/LiveCoach";
+import { useFirebaseAuth } from "@/lib/firebase-auth";
+import { getEffectivePlan } from "@/lib/plans";
+import AssistantLiveCoach from "@/components/AssistantLiveCoach";
 
-interface InterviewSession {
-  id: string; name: string; company: string; role: string; date: string; duration: string;
-  transcript: string; questionCount: number; aiScore: number | null; aiFeedback: string;
-  status: "recorded" | "reviewed"; savedToTracker: boolean; type?: string;
+// ── Types ────────────────────────────────────────────────
+
+interface SessionListItem {
+  sessionId: string;
+  company: string;
+  stage: string;
+  startedAt: number;
+  endedAt: number | null;
+  streamsUsed: string;
+  summaryStatus: string;
+  createdAt: number;
+  summary?: {
+    overallScore: number;
+    strengths: string[];
+    weaknesses: string[];
+    improvementSuggestions: string[];
+    generatedAt: number;
+    retryCount: number;
+  } | null;
+  transcriptCount?: number;
+  qaPairCount?: number;
 }
 
-interface LiveCoachSession {
-  id: string; type: string; date: string; language: string; viewMode: string;
-  audioSource: string; stats: { utterances: number; questionsDetected: number; hintsGenerated: number; notesGenerated: number; startedAt: number; endedAt: number };
-  transcript: Array<{ speaker: string; text: string; timestamp: number; isQuestion: boolean }>;
-  hints: Array<{ question: string; answer: string }>;
-  notes: Array<{ text: string; timestamp: number }>;
+interface SessionDetail extends SessionListItem {
+  transcriptLines: Array<{ speaker: string; text: string; isQuestion: boolean; sequenceIndex: number }>;
+  qaPairs: Array<{
+    questionText: string;
+    modelAnswerText: string;
+    candidateAnswerText: string | null;
+    score: number | null;
+    scoreRationale: string | null;
+  }>;
 }
 
-export default function AIAssistantPage() {
-  const { user } = useAuth();
-  const isGuest = user?.isGuest;
-  const [activeMode, setActiveMode] = useState<"configure" | "recording" | "history" | "live-coach">("configure");
-  const [sessionName, setSessionName] = useState("");
-  const [company, setCompany] = useState("");
-  const [role, setRole] = useState("");
-  const [sessions, setSessions] = useState<InterviewSession[]>(() => {
-    if (typeof window !== "undefined") { try { const s = localStorage.getItem("ib_interview_sessions"); return s ? JSON.parse(s) : []; } catch { return []; } }
-    return [];
-  });
-  const [currentSession, setCurrentSession] = useState<InterviewSession | null>(null);
-  const [showTranscript, setShowTranscript] = useState<string | null>(null);
+// ── Main Page ────────────────────────────────────────────
 
-  // Load live coach sessions for history
-  const [liveSessions, setLiveSessions] = useState<LiveCoachSession[]>(() => {
-    if (typeof window !== "undefined") { try { const s = localStorage.getItem("ib_live_coach_sessions"); return s ? JSON.parse(s) : []; } catch { return []; } }
-    return [];
-  });
+function AIAssistantContent() {
+  const { user: fbUser, getIdToken, loading: authLoading } = useFirebaseAuth();
+  const searchParams = useSearchParams();
+  const isGuest = fbUser?.isGuest ?? true;
 
-  const saveSessions = (s: InterviewSession[]) => { setSessions(s); localStorage.setItem("ib_interview_sessions", JSON.stringify(s)); };
+  const [effectivePlan, setEffectivePlan] = useState<string>("free");
+  const [devOverride, setDevOverride] = useState<string | null>(null);
+  useEffect(() => {
+    setEffectivePlan(getEffectivePlan());
+    // Show dev override badge if active (dev mode only)
+    if (process.env.NODE_ENV === "development") {
+      try { setDevOverride(localStorage.getItem("ib_dev_plan_override")); } catch {}
+    }
+  }, [fbUser]);
+  const isFreePlan = effectivePlan === "free";
+  const IS_DEV = process.env.NODE_ENV === "development";
 
-  const startSession = () => {
-    if (!sessionName.trim()) return;
-    const session: InterviewSession = {
-      id: Date.now().toString(36), name: sessionName, company: company || "General", role: role || "Candidate",
-      date: new Date().toISOString().split("T")[0], duration: "0 min", transcript: "", questionCount: 0,
-      aiScore: null, aiFeedback: "", status: "recorded", savedToTracker: false, type: "recorded",
-    };
-    setCurrentSession(session);
-    setActiveMode("recording");
-  };
+  const prefilledCompany = searchParams.get("company") || "";
+  const prefilledStage = searchParams.get("stage") || "";
 
-  const onTranscription = async (text: string, questionCount: number) => {
-    if (!currentSession) return;
-    const mins = Math.max(5, Math.floor(text.length / 200));
-    const duration = `${mins} min`;
+  const [activeMode, setActiveMode] = useState<"configure" | "live-coach" | "history">(
+    prefilledCompany ? "live-coach" : "configure"
+  );
+  const [company, setCompany] = useState(prefilledCompany);
+  const [stage, setStage] = useState(prefilledStage);
 
-    const wordCount = text.split(" ").length;
-    let aiScore = Math.min(95, Math.max(60, Math.floor(wordCount * 0.3) + 55));
-    let aiFeedback = generateFeedback(text, aiScore);
+  // Session history from Firestore
+  const [sessions, setSessions] = useState<SessionListItem[]>([]);
+  const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [selectedSession, setSelectedSession] = useState<SessionDetail | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [retryingSummary, setRetryingSummary] = useState<string | null>(null);
+  const [retryError, setRetryError] = useState<Record<string, string>>({});
+
+  const fetchSessions = useCallback(async () => {
+    if (!fbUser || fbUser.isGuest) return;
+    setSessionsLoading(true);
     try {
-      const res = await fetch("/api/interviews/feedback", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ transcript: text, question: currentSession.name, category: "technical", difficulty: "Analyst" }),
+      const token = await getIdToken().catch(() => null);
+      const res = await fetch("/api/assistant-sessions?limit=50", {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.feedback) {
-          aiScore = data.feedback.overallScore || aiScore;
-          aiFeedback = data.feedback.detailedFeedback || aiFeedback;
-        }
+        setSessions(data.sessions || []);
       }
-    } catch { /* use fallback */ }
+    } catch (e) {
+      console.warn("[ai-assistant] Failed to load sessions:", e instanceof Error ? e.message : String(e));
+    } finally {
+      setSessionsLoading(false);
+    }
+  }, [fbUser, getIdToken]);
 
-    const updated = {
-      ...currentSession, transcript: text, questionCount,
-      aiScore, aiFeedback, duration,
-    };
-    setCurrentSession(updated);
-    const newSessions = [updated, ...sessions.filter(s => s.id !== updated.id)];
-    saveSessions(newSessions);
-    saveToTracker(updated);
-  };
-
-  const saveToTracker = (session: InterviewSession) => {
-    if (session.savedToTracker) return;
+  const fetchSessionDetail = useCallback(async (sessionId: string) => {
+    setDetailLoading(true);
     try {
-      const existing = localStorage.getItem("ib_applications");
-      const apps = existing ? JSON.parse(existing) : [];
-      apps.unshift({
-        id: "int_" + session.id, company: session.company, role: session.role, location: "",
-        industry: "Investment Banking", status: "Interviewing", appliedDate: session.date,
-        link: "", notes: `AI Score: ${session.aiScore}%. ${session.questionCount} questions.`, feedback: session.aiFeedback,
-        completedDate: "", offerDetails: "", interviewRounds: 1, interviewStage: "Recorded Session", exams: [],
+      const token = await getIdToken().catch(() => null);
+      const res = await fetch(`/api/assistant-sessions/${sessionId}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
-      localStorage.setItem("ib_applications", JSON.stringify(apps));
-      const updated = { ...session, savedToTracker: true };
-      setCurrentSession(updated);
-      saveSessions(sessions.map(s => s.id === session.id ? updated : s));
-    } catch { /* ok */ }
-  };
+      if (res.ok) {
+        const data = await res.json();
+        setSelectedSession({
+          sessionId: data.session.sessionId,
+          company: data.session.company,
+          stage: data.session.stage,
+          startedAt: data.session.startedAt,
+          endedAt: data.session.endedAt,
+          streamsUsed: data.session.streamsUsed,
+          summaryStatus: data.session.summaryStatus,
+          createdAt: data.session.createdAt,
+          summary: data.summary,
+          transcriptLines: (data.transcriptLines || []).map((l: { speaker: string; text: string; sequenceIndex: number }) => ({
+            speaker: l.speaker,
+            text: l.text,
+            isQuestion: detectQuestionSimple(l.text),
+            sequenceIndex: l.sequenceIndex,
+          })),
+          qaPairs: data.qaPairs || [],
+        });
+      }
+    } catch (e) {
+      console.warn("[ai-assistant] Failed to load session detail:", e instanceof Error ? e.message : String(e));
+    } finally {
+      setDetailLoading(false);
+    }
+  }, [getIdToken]);
 
-  const finishSession = () => {
-    setActiveMode("history");
-    setSessionName(""); setCompany(""); setRole("");
-  };
-
-  // Refresh live sessions when viewing history
-  const refreshLiveSessions = () => {
+  const retrySummary = useCallback(async (sessionId: string) => {
+    setRetryingSummary(sessionId);
+    setRetryError(prev => { const n = { ...prev }; delete n[sessionId]; return n; });
     try {
-      const s = localStorage.getItem("ib_live_coach_sessions");
-      if (s) setLiveSessions(JSON.parse(s));
-    } catch {}
+      const token = await getIdToken().catch(() => null);
+      const res = await fetch(`/api/assistant-sessions/${sessionId}/summary`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      if (res.ok) {
+        // Refresh session list and detail
+        await fetchSessions();
+        if (selectedSession?.sessionId === sessionId) {
+          await fetchSessionDetail(sessionId);
+        }
+      } else {
+        // Surface WHY it failed instead of silently doing nothing.
+        const body = await res.json().catch(() => ({}));
+        const msg = res.status === 429
+          ? (body?.error || "Too many requests — wait a moment and try again.")
+          : (body?.error || `Summary failed (HTTP ${res.status}).`);
+        console.warn("[ai-assistant] Retry summary non-ok:", res.status, body);
+        setRetryError(prev => ({ ...prev, [sessionId]: msg }));
+      }
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      console.warn("[ai-assistant] Retry summary failed:", msg);
+      setRetryError(prev => ({ ...prev, [sessionId]: "Network error — please try again." }));
+    } finally {
+      setRetryingSummary(null);
+    }
+  }, [getIdToken, fetchSessions, fetchSessionDetail, selectedSession]);
+
+  // Load sessions when switching to history tab
+  useEffect(() => {
+    if (activeMode === "history" && !isGuest) {
+      fetchSessions();
+    }
+  }, [activeMode, isGuest, fetchSessions]);
+
+  const launchLiveCoach = () => {
+    setActiveMode("live-coach");
   };
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   if (isGuest) {
     return (
       <div className="text-center py-20">
         <h2 className="text-xl font-bold mb-2">AI Interview Assistant</h2>
-        <p className="text-muted-foreground mb-6 max-w-md mx-auto">Sign in to record interviews, get AI feedback, and track your progress.</p>
+        <p className="text-muted-foreground mb-6 max-w-md mx-auto">Sign in to access AI-powered interview practice with real-time coaching.</p>
         <Link href="/auth/login" className="bg-gradient-brand text-white px-6 py-3 rounded-xl text-sm font-semibold hover:opacity-90">Sign In to Get Started</Link>
+      </div>
+    );
+  }
+
+  if (isFreePlan && activeMode === "live-coach") {
+    return (
+      <div className="text-center py-12 space-y-6">
+        <div className="text-5xl mb-4">🔒</div>
+        <h2 className="text-2xl font-bold text-foreground">Live Coach — Pro Feature</h2>
+        <p className="text-muted-foreground max-w-md mx-auto">
+          Real-time AI coaching with live transcription, instant hints, and automated notes is available on Pro and Premium plans.
+        </p>
+        <div className="flex gap-3 justify-center">
+          <button onClick={() => setActiveMode("configure")} className="border border-border px-6 py-3 rounded-xl text-sm font-medium hover:bg-accent">← Back to Config</button>
+          <Link href="/app/subscription" className="bg-gradient-brand text-white px-6 py-3 rounded-xl text-sm font-semibold hover:opacity-90">Upgrade to Pro →</Link>
+        </div>
       </div>
     );
   }
@@ -133,7 +219,17 @@ export default function AIAssistantPage() {
         <>
           <div>
             <h1 className="text-2xl font-bold text-foreground">AI Interview Assistant</h1>
-            <p className="text-sm text-muted-foreground mt-1">Record practice interviews, use Live Coach for real-time help, and track your progress</p>
+            <p className="text-sm text-muted-foreground mt-1">Launch Live Coach for real-time help during interviews and review your past sessions</p>
+            {!isFreePlan && (
+              <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2">
+                ⚡ AI usage is limited by your plan hours. Pro: 5 hrs/month · Premium: 20 hrs/month. Each session consumes real AI processing costs — use thoughtfully.
+              </p>
+            )}
+            {IS_DEV && devOverride && (
+              <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-1">
+                🔧 Dev Override Active: <strong>{devOverride}</strong> plan. <button onClick={() => { localStorage.removeItem("ib_dev_plan_override"); localStorage.removeItem("ib_subscription"); window.location.reload(); }} className="underline hover:no-underline">Clear override</button>
+              </p>
+            )}
           </div>
 
           {/* Mode tabs */}
@@ -145,9 +241,9 @@ export default function AIAssistantPage() {
             ].map(t => (
               <button
                 key={t.key}
-                onClick={() => { setActiveMode(t.key as typeof activeMode); if (t.key === "history") refreshLiveSessions(); }}
+                onClick={() => { setActiveMode(t.key as typeof activeMode); if (t.key === "history") fetchSessions(); }}
                 className={cn(
-                  "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                  "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
                   activeMode === t.key ? "bg-white text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -158,10 +254,9 @@ export default function AIAssistantPage() {
         </>
       )}
 
-      {/* Live Coach mode — takes full width/height */}
+      {/* Live Coach mode */}
       {activeMode === "live-coach" && (
         <div className="flex flex-col h-full">
-          {/* Embedded nav to switch back */}
           <div className="flex items-center gap-3 mb-2 flex-shrink-0">
             <button
               onClick={() => setActiveMode("history")}
@@ -173,156 +268,256 @@ export default function AIAssistantPage() {
             <span className="text-xs font-medium text-foreground">🎙 Live Coach — Real-Time Interview Assistance</span>
           </div>
           <div className="flex-1 border border-border rounded-2xl overflow-hidden bg-white">
-            <LiveCoach />
+            <AssistantLiveCoach company={company} stage={stage} onBack={() => setActiveMode("configure")} />
           </div>
         </div>
       )}
 
+      {/* Configure mode */}
       {activeMode === "configure" && (
-        <div className="bg-white border border-border rounded-2xl p-6 space-y-4">
-          <h2 className="font-semibold text-lg">Configure Interview Session</h2>
-          <p className="text-sm text-muted-foreground">Set up your practice session. Recordings auto-save to your Application Tracker.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div><label className="text-xs text-muted-foreground block mb-1">Session Name *</label><input placeholder="e.g., Goldman Superday Prep" value={sessionName} onChange={e => setSessionName(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 text-sm" /></div>
-            <div><label className="text-xs text-muted-foreground block mb-1">Company</label><select value={company} onChange={e => setCompany(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 text-sm"><option value="">General</option>{["Goldman Sachs","JPMorgan","Morgan Stanley","Evercore","Lazard","Blackstone","KKR","Citadel"].map(c => <option key={c}>{c}</option>)}</select></div>
-            <div><label className="text-xs text-muted-foreground block mb-1">Role</label><input placeholder="e.g., IBD Analyst" value={role} onChange={e => setRole(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 text-sm" /></div>
-          </div>
-          <button onClick={startSession} disabled={!sessionName.trim()} className="w-full bg-gradient-brand text-white py-3 rounded-xl font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity">Start Recording Session</button>
-          <p className="text-xs text-muted-foreground text-center">Recordings will auto-save to your <Link href="/app/recruitment-progress" className="text-primary hover:underline">Application Tracker</Link></p>
-        </div>
-      )}
-
-      {activeMode === "recording" && currentSession && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between bg-white border border-border rounded-xl p-4">
-            <div><div className="font-semibold">{currentSession.name}</div><div className="text-xs text-muted-foreground">{currentSession.company} · {currentSession.role}</div></div>
-            <button onClick={finishSession} className="text-sm text-primary font-medium hover:underline">Finish & View History</button>
-          </div>
-          <InterviewRecorder onTranscription={onTranscription} maxDuration={300} />
-
-          {currentSession.aiScore !== null && (
-            <div className="bg-green-50 border border-green-200 rounded-2xl p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-green-900">AI Feedback</h3>
-                <div className="text-3xl font-bold text-green-700">{currentSession.aiScore}%</div>
-              </div>
-              <div className="grid grid-cols-3 gap-4 mb-4">
-                <div className="text-center bg-white rounded-xl p-3"><div className="text-xs text-muted-foreground">Questions</div><div className="text-xl font-bold">{currentSession.questionCount}</div></div>
-                <div className="text-center bg-white rounded-xl p-3"><div className="text-xs text-muted-foreground">Duration</div><div className="text-xl font-bold">{currentSession.duration}</div></div>
-                <div className="text-center bg-white rounded-xl p-3"><div className="text-xs text-muted-foreground">Saved to Tracker</div><div className="text-xl font-bold">{currentSession.savedToTracker ? "✓" : "—"}</div></div>
-              </div>
-              <p className="text-sm text-green-800 leading-relaxed">{currentSession.aiFeedback}</p>
-              <div className="flex gap-2 mt-4">
-                <Link href="/app/recruitment-progress" className="text-xs bg-green-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700">View in Tracker</Link>
-                <Link href="/app/exams" className="text-xs border border-green-300 px-4 py-2 rounded-lg font-medium hover:bg-green-100">View Exams</Link>
-              </div>
+        <div className="bg-white border border-border rounded-2xl p-6 space-y-4 animate-fade-in">
+          <h2 className="font-semibold text-lg">Configure Session</h2>
+          <p className="text-sm text-muted-foreground">
+            Pick your interview stage and target company, then launch directly into the Live Coach for real-time AI-powered practice.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">Interview Stage</label>
+              <select value={stage} onChange={e => setStage(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="">General practice</option>
+                <option value="Phone Screen">Phone Screen</option>
+                <option value="First Round">First Round</option>
+                <option value="Second Round">Second Round</option>
+                <option value="Superday">Superday / Final Round</option>
+                <option value="Technical Round">Technical Round</option>
+                <option value="Case Study">Case Study / Modeling Test</option>
+                <option value="HR Round">HR / Behavioral Round</option>
+              </select>
             </div>
-          )}
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">Target Company</label>
+              <select value={company} onChange={e => setCompany(e.target.value)} className="w-full border border-border rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="">General</option>
+                {["Goldman Sachs","JPMorgan","Morgan Stanley","Evercore","Lazard","Blackstone","KKR","Citadel","Bank of America","Barclays","Credit Suisse","Deutsche Bank","UBS","Moelis & Company","Centerview Partners","PJT Partners","Rothschild & Co","Perella Weinberg","Jefferies","Houlihan Lokey","Lincoln International","William Blair","Raymond James","Stifel","BMO Capital Markets","RBC Capital Markets","Cowen","Piper Sandler","Greenhill","Guggenheim"].map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+          </div>
+          <button
+            onClick={launchLiveCoach}
+            className="w-full bg-gradient-brand text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+          >
+            🎙 Launch Live Coach
+          </button>
+          <p className="text-xs text-muted-foreground text-center">
+            Live Coach opens with real-time transcription, AI hints, and answer scoring. Select tab audio and/or microphone inside.
+          </p>
         </div>
       )}
 
+      {/* History mode */}
       {activeMode === "history" && (
         <div className="space-y-3">
-          <h2 className="font-semibold text-lg">Session History ({sessions.length + liveSessions.length})</h2>
+          <h2 className="font-semibold text-lg">Session History ({sessions.length})</h2>
 
-          {/* Live Coach sessions */}
-          {liveSessions.map(s => (
-            <div key={s.id} className="bg-white border border-primary/20 border-l-[3px] border-l-primary rounded-xl p-5">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="font-semibold">🎙 Live Coach Session</h4>
-                    <span className="text-[9px] bg-primary/10 text-primary font-medium px-2 py-0.5 rounded-full">Live</span>
+          {sessionsLoading && (
+            <div className="flex items-center justify-center py-12">
+              <div className="w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              <span className="ml-3 text-sm text-muted-foreground">Loading sessions…</span>
+            </div>
+          )}
+
+          {!sessionsLoading && sessions.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground text-sm bg-white border border-border rounded-2xl">
+              No sessions yet. Start a new session with the Live Coach above.
+            </div>
+          )}
+
+          {!sessionsLoading && sessions.map(s => {
+            const durationSec = s.endedAt ? Math.round((s.endedAt - s.startedAt) / 1000) : 0;
+            const score = s.summary?.overallScore;
+            const isSelected = selectedSession?.sessionId === s.sessionId;
+
+            return (
+              <div key={s.sessionId} className="bg-white border border-border rounded-xl p-5 animate-fade-up">
+                <div className="flex items-center justify-between mb-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h4 className="font-semibold">🎙 Assistant Session</h4>
+                      <span className={cn("text-[9px] font-medium px-2 py-0.5 rounded-full",
+                        s.summaryStatus === "completed" ? "bg-emerald-100 text-emerald-700" :
+                        s.summaryStatus === "failed" ? "bg-red-100 text-red-700" :
+                        s.summaryStatus === "insufficient" ? "bg-muted text-muted-foreground" :
+                        "bg-amber-100 text-amber-700"
+                      )}>
+                        {s.summaryStatus === "completed" ? "✓ Complete" :
+                         s.summaryStatus === "failed" ? "✗ Failed" :
+                         s.summaryStatus === "insufficient" ? "— Not enough content" :
+                         "○ Pending"}
+                      </span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      {new Date(s.createdAt).toLocaleString()} · {s.streamsUsed === "both" ? "Tab + Mic" : s.streamsUsed === "tab" ? "Tab audio" : "Microphone"} · {Math.floor(durationSec / 60)}m {durationSec % 60}s
+                      {s.company && ` · ${s.company}`}
+                    </div>
                   </div>
-                  <div className="text-xs text-muted-foreground">
-                    {new Date(s.date).toLocaleDateString()} · {s.language} · {s.viewMode} mode · {s.audioSource} audio
-                  </div>
+                  {score !== undefined && score !== null && (
+                    <div className="text-right">
+                      <div className={cn("text-lg font-bold", score >= 80 ? "text-emerald-600" : score >= 60 ? "text-amber-600" : "text-red-600")}>{score}%</div>
+                      <div className="text-[10px] text-muted-foreground">score</div>
+                    </div>
+                  )}
                 </div>
-                <div className="text-right">
-                  <div className="text-lg font-bold text-foreground">{s.stats.utterances} utts</div>
-                  <div className="text-[10px] text-muted-foreground">{s.stats.questionsDetected} questions</div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 text-[10px] text-muted-foreground mt-2">
-                <span>💡 {s.stats.hintsGenerated} hints</span>
-                <span>📝 {s.stats.notesGenerated} notes</span>
-                <span>
-                  ⏱ {Math.round((s.stats.endedAt - s.stats.startedAt) / 60000)} min
-                </span>
-              </div>
-              <div className="flex gap-2 mt-3">
-                <button
-                  onClick={() => setShowTranscript(showTranscript === s.id ? null : s.id)}
-                  className="text-xs text-primary font-medium hover:underline"
-                >
-                  View Transcript ({s.transcript.length} lines)
-                </button>
-              </div>
-              {showTranscript === s.id && (
-                <div className="mt-3 space-y-3">
-                  <div className="p-3 bg-muted/30 rounded-lg max-h-48 overflow-y-auto">
-                    {s.transcript.map((l, i) => (
-                      <div key={i} className={cn("text-xs py-0.5", l.isQuestion ? "text-amber-700 font-medium" : "text-muted-foreground")}>
-                        <span className="font-semibold text-primary">{l.speaker}:</span> {l.text}
-                      </div>
-                    ))}
+
+                {/* Generate/retry summary — show whenever there is no completed
+                    summary yet (failed OR stuck at "pending", e.g. a session that
+                    ended before its summary was generated), not only "failed". */}
+                {!s.summary && s.summaryStatus !== "completed" && s.summaryStatus !== "insufficient" && (
+                  <div className="mt-2">
+                    <button
+                      onClick={() => retrySummary(s.sessionId)}
+                      disabled={retryingSummary === s.sessionId}
+                      className="text-xs text-primary font-medium hover:underline disabled:opacity-50"
+                    >
+                      {retryingSummary === s.sessionId
+                        ? "Generating…"
+                        : s.summaryStatus === "failed" ? "🔄 Retry Summary" : "🔄 Generate Summary"}
+                    </button>
+                    {retryError[s.sessionId] && (
+                      <p className="text-xs text-red-600 mt-1">{retryError[s.sessionId]}</p>
+                    )}
                   </div>
-                  {s.hints.length > 0 && (
-                    <details className="text-xs">
-                      <summary className="cursor-pointer text-primary font-medium">View {s.hints.length} Hints</summary>
-                      <div className="mt-2 space-y-2">
-                        {s.hints.map((h, i) => (
-                          <div key={i} className="bg-amber-50 border border-amber-200 rounded-lg p-2">
-                            <div className="font-medium text-amber-800">{h.question}</div>
-                            <div className="text-muted-foreground mt-1">{h.answer}</div>
+                )}
+                {s.summaryStatus === "insufficient" && (
+                  <p className="mt-2 text-xs text-muted-foreground">Not enough content in this session to generate a summary.</p>
+                )}
+
+                {/* Quick summary preview */}
+                {s.summary && s.summaryStatus === "completed" && (
+                  <div className="mt-3 p-3 bg-primary/5 border border-primary/10 rounded-lg">
+                    <div className="text-[10px] font-semibold text-primary uppercase tracking-wide mb-1">🤖 AI Summary</div>
+                    <div className="text-xs text-muted-foreground space-y-1">
+                      {s.summary.strengths.slice(0, 2).map((str, i) => (
+                        <div key={i}>✅ {str}</div>
+                      ))}
+                      {s.summary.weaknesses.slice(0, 2).map((w, i) => (
+                        <div key={i}>⚠️ {w}</div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* View detail toggle */}
+                <div className="flex gap-2 mt-3">
+                  <button
+                    onClick={() => isSelected ? setSelectedSession(null) : fetchSessionDetail(s.sessionId)}
+                    className="text-xs text-primary font-medium hover:underline"
+                  >
+                    {isSelected ? "Hide Details" : "View Details"}
+                  </button>
+                </div>
+
+                {/* Session detail */}
+                {isSelected && selectedSession && detailLoading && (
+                  <div className="mt-3 flex items-center justify-center py-6">
+                    <div className="w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+                  </div>
+                )}
+                {isSelected && selectedSession && !detailLoading && (
+                  <div className="mt-3 space-y-3">
+                    {/* Full transcript */}
+                    {selectedSession.transcriptLines.length > 0 && (
+                      <div className="p-3 bg-muted/30 rounded-lg max-h-48 overflow-y-auto">
+                        {selectedSession.transcriptLines.map((l, j) => (
+                          <div key={j} className={cn("text-xs py-0.5", l.isQuestion ? "text-amber-700 font-medium" : "text-muted-foreground")}>
+                            <span className={cn("font-semibold", l.speaker === "Interviewer" ? "text-blue-600" : "text-emerald-600")}>{l.speaker}:</span> {l.text}
                           </div>
                         ))}
                       </div>
-                    </details>
-                  )}
-                </div>
-              )}
-            </div>
-          ))}
+                    )}
 
-          {/* Recorded sessions */}
-          {sessions.map(s => (
-            <div key={s.id} className="bg-white border border-border rounded-xl p-5">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="font-semibold">{s.name}</h4>
-                    <span className="text-[9px] bg-muted text-muted-foreground font-medium px-2 py-0.5 rounded-full">Recorded</span>
+                    {/* QA Pairs with scores */}
+                    {selectedSession.qaPairs.length > 0 && (
+                      <details className="text-xs" open>
+                        <summary className="cursor-pointer text-primary font-medium">
+                          Question-Answer Pairs ({selectedSession.qaPairs.length})
+                        </summary>
+                        <div className="mt-2 space-y-2">
+                          {selectedSession.qaPairs.map((qa, k) => (
+                            <div key={k} className="bg-muted/20 rounded-lg px-3 py-2">
+                              <div className="font-medium text-foreground">Q: {qa.questionText}</div>
+                              <div className="text-muted-foreground mt-1">💡 {qa.modelAnswerText.slice(0, 150)}{qa.modelAnswerText.length > 150 ? "…" : ""}</div>
+                              {qa.candidateAnswerText && (
+                                <div className="text-emerald-700 mt-1">🗣 {qa.candidateAnswerText.slice(0, 150)}{qa.candidateAnswerText.length > 150 ? "…" : ""}</div>
+                              )}
+                              {qa.score !== null && (
+                                <div className={cn("font-bold mt-1", qa.score >= 80 ? "text-emerald-600" : qa.score >= 60 ? "text-amber-600" : "text-red-600")}>
+                                  Score: {qa.score}/100
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+
+                    {/* Full summary */}
+                    {selectedSession.summary && (
+                      <details className="text-xs" open>
+                        <summary className="cursor-pointer text-primary font-medium">Full AI Assessment</summary>
+                        <div className="mt-2 space-y-2">
+                          {selectedSession.summary.strengths.length > 0 && (
+                            <div className="bg-emerald-50/50 rounded-lg px-3 py-2">
+                              <div className="font-semibold text-emerald-600 mb-1">Strengths</div>
+                              {selectedSession.summary.strengths.map((s, i) => <div key={i}>✅ {s}</div>)}
+                            </div>
+                          )}
+                          {selectedSession.summary.weaknesses.length > 0 && (
+                            <div className="bg-amber-50/50 rounded-lg px-3 py-2">
+                              <div className="font-semibold text-amber-600 mb-1">Areas to Improve</div>
+                              {selectedSession.summary.weaknesses.map((w, i) => <div key={i}>⚠️ {w}</div>)}
+                            </div>
+                          )}
+                          {selectedSession.summary.improvementSuggestions.length > 0 && (
+                            <div className="bg-blue-50/50 rounded-lg px-3 py-2">
+                              <div className="font-semibold text-blue-600 mb-1">Suggestions</div>
+                              {selectedSession.summary.improvementSuggestions.map((s, i) => <div key={i}>💡 {s}</div>)}
+                            </div>
+                          )}
+                        </div>
+                      </details>
+                    )}
                   </div>
-                  <div className="text-xs text-muted-foreground">{s.company} · {s.role} · {s.date}</div>
-                </div>
-                <div className="text-right"><div className={cn("text-lg font-bold", (s.aiScore||0) >= 80 ? "text-green-600" : "text-amber-600")}>{s.aiScore}%</div><div className="text-[10px] text-muted-foreground">{s.questionCount} questions</div></div>
+                )}
               </div>
-              <div className="flex gap-2 mt-3">
-                <button onClick={() => setShowTranscript(showTranscript === s.id ? null : s.id)} className="text-xs text-primary font-medium hover:underline">View Transcript</button>
-                <Link href="/app/recruitment-progress" className="text-xs text-muted-foreground hover:text-foreground">Tracker ↗</Link>
-              </div>
-              {showTranscript === s.id && (
-                <div className="mt-3 p-3 bg-muted/30 rounded-lg max-h-48 overflow-y-auto">
-                  <pre className="text-xs whitespace-pre-wrap">{s.transcript || "No transcript"}</pre>
-                </div>
-              )}
-            </div>
-          ))}
-
-          {sessions.length === 0 && liveSessions.length === 0 && (
-            <div className="text-center py-12 text-muted-foreground text-sm bg-white border border-border rounded-2xl">
-              No sessions yet. Start a new recording or try the Live Coach above.
-            </div>
-          )}
+            );
+          })}
         </div>
       )}
     </div>
   );
 }
 
-function generateFeedback(text: string, score: number): string {
-  if (score >= 85) return "Excellent performance. Strong technical foundation demonstrated. Clear communication and structured responses. Consider practicing more advanced scenarios.";
-  if (score >= 70) return "Good overall performance. Solid on fundamentals. Work on providing more specific examples and quantifying your impact in behavioral answers.";
-  return "Adequate performance. Focus on strengthening technical explanations, particularly DCF and LBO walkthroughs. Practice speaking more slowly and structuring answers clearly.";
+// ── Helpers ──────────────────────────────────────────────
+
+function detectQuestionSimple(text: string): boolean {
+  const t = text.trim().toLowerCase();
+  if (!t || t.length < 8) return false;
+  if (t.endsWith("?")) return true;
+  const starters = ["what", "how", "why", "when", "where", "who", "tell me", "walk me", "describe", "explain"];
+  if (starters.some(s => t.startsWith(s))) return true;
+  return false;
+}
+
+// ── Page Export ──────────────────────────────────────────
+
+export default function AIAssistantPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-muted-foreground text-sm">Loading...</div>
+      </div>
+    }>
+      <AIAssistantContent />
+    </Suspense>
+  );
 }

@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-xl font-semibold mb-3">4. How We Share Your Information</h2>
               <p>We do not sell your personal data. We share information only in these circumstances:</p>
               <ul className="list-disc pl-5 space-y-2 mt-2">
-                <li><strong>Service Providers:</strong> Firebase (infrastructure), Deepgram (transcription), Anthropic/Claude (AI feedback), Paddle (payments), SendGrid (email). These providers are contractually bound to protect your data.</li>
+                <li><strong>Service Providers:</strong> Firebase (infrastructure), Deepgram (transcription), AI provider (interview feedback), Paddle (payments), SendGrid (email). These providers are contractually bound to protect your data.</li>
                 <li><strong>User-Directed Sharing:</strong> If you choose to share notes or progress with other users.</li>
                 <li><strong>Legal Requirements:</strong> If required by law, court order, or governmental regulation.</li>
                 <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets.</li>

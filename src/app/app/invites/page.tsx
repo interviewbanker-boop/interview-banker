@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/lib/useAuth";
+import { useFirebaseAuth } from "@/lib/firebase-auth";
 import { CopyIcon, MailIcon, MessageCircleIcon, CheckCircleIcon, UsersIcon, StarIcon } from "@/components/icons";
 
 interface InviteRecord { id:string; email:string; name:string; status:"accepted"|"pending"|"expired"; dateInvited:string; dateAccepted?:string; rewardDays:number; }
@@ -17,7 +17,7 @@ const mockInvites: InviteRecord[] = [
 ];
 
 export default function InvitesPage() {
-  const { user } = useAuth();
+  const { user: fbUser } = useFirebaseAuth();
   const [copied, setCopied] = useState(false);
   const [invites] = useState<InviteRecord[]>(mockInvites);
   const stats = { total:invites.length, accepted:invites.filter(i=>i.status==="accepted").length, pending:invites.filter(i=>i.status==="pending").length, totalRewardDays:invites.filter(i=>i.status==="accepted").reduce((s,i)=>s+i.rewardDays,0) };
@@ -28,7 +28,7 @@ export default function InvitesPage() {
 
   return <div className="max-w-4xl space-y-6">
     <div><h1 className="text-2xl font-bold text-foreground">Invite Friends</h1><p className="text-sm text-muted-foreground mt-1">Invite friends to InterviewBanker and earn rewards for both of you</p></div>
-    {user?.isGuest && <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">Guest users can use invites too. Sign in to permanently link rewards to your account.</div>}
+    {fbUser?.isGuest && <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">Guest users can use invites too. Sign in to permanently link rewards to your account.</div>}
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {[{label:"Total Invites",value:stats.total,icon:UsersIcon,color:"text-blue-600"},{label:"Accepted",value:stats.accepted,icon:CheckCircleIcon,color:"text-green-600"},{label:"Pending",value:stats.pending,icon:UsersIcon,color:"text-amber-600"},{label:"Days Earned",value:`${stats.totalRewardDays} days`,icon:StarIcon,color:"text-primary"}].map(s=>{const I=s.icon;return<div key={s.label} className="bg-white border border-border rounded-xl p-5"><div className="flex items-center gap-2 mb-2"><I size={16} className={s.color}/><span className="text-xs text-muted-foreground">{s.label}</span></div><div className={`text-2xl font-bold ${s.color}`}>{s.value}</div></div>})}
     </div>

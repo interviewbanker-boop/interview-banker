@@ -22,8 +22,9 @@ interface FirebaseAuthContextType {
   signUpWithEmail: (email: string, password: string, name: string, profile?: SignUpProfile) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>; resetPassword: (email: string) => Promise<void>;
-  sendVerificationEmail: () => Promise<{ sent: boolean; code?: string }>;
+  sendVerificationEmail: () => Promise<{ sent: boolean }>;
   verifyEmail: (oobCode: string) => Promise<void>;
+  reloadUser: () => Promise<boolean>;
   getIdToken: () => Promise<string | null>;
 }
 
@@ -65,81 +66,44 @@ async function getIdTokenInternal(): Promise<string | null> {
   }
 }
 
-async function trySendGridCode(): Promise<{ code?: string } | null> {
-  try {
-    const idToken = await getIdTokenInternal();
-    if (!idToken) { console.log("[Verify] SendGrid: no ID token available"); return null; }
-    const res = await fetch("/api/auth/send-verification", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ idToken }),
-    });
-    const data = await res.json();
-    // Log the FULL response — detail has the actual SendGrid error body
-    console.log("[Verify] SendGrid full response:", JSON.stringify(data));
-    if (data.sent) {
-      console.log("[Verify] ✅ SendGrid code email sent");
-      return {}; // success, code was emailed
-    }
-    if (data.code) {
-      console.log("[Verify] SendGrid unavailable — dev code:", data.code);
-      return { code: data.code };
-    }
-    // Log error AND detail — detail has the actual SendGrid/Firebase error body
-    if (data.error) {
-      console.error("[Verify] Error:", data.error);
-      if (data.step) console.error("[Verify] Failed at step:", data.step);
-      if (data.detail) console.error("[Verify] Detail:", data.detail);
-      if (data.status) console.error("[Verify] HTTP status:", data.status);
-      if (data.firebaseError) console.error("[Verify] Firebase error object:", JSON.stringify(data.firebaseError));
-      if (data.likelyRateLimit) console.error("[Verify] ⚠️  LIKELY RATE LIMIT — Google Identity Toolkit quota may be exhausted");
-      if (data.hint) console.warn("[Verify] Hint:", data.hint);
-    }
-    if (data.reason) console.warn("[Verify] Reason:", data.reason);
-  } catch (e) {
-    console.error("[Verify] SendGrid exception:", e instanceof Error ? e.message : e);
-  }
-  return null;
-}
-
 /**
- * Shared verification flow — used both on auto-send (signup) and manual Resend.
- * Tries Firebase native email first, then Admin SDK + SendGrid 6-digit code.
+ * Verification = Firebase's native email-verification LINK, and only that.
+ * Shared by signup auto-send and the manual "Resend" button. The user clicks the
+ * link in the email → Firebase sets emailVerified=true → the app (verify-code page
+ * polling / gating) lets them in. No 6-digit code / SendGrid / Admin SDK — that
+ * parallel system was the source of the Firestore/rate-limit/TLS fragility.
  */
-export async function sendVerificationEmailInternal(): Promise<{ sent: boolean; code?: string }> {
-  console.log("[Verify] Starting verification...");
-  let sent = false;
-  let devCode: string | undefined;
-
-  // PATH 1: Firebase native sendEmailVerification(currentUser) — no SendGrid needed
+export async function sendVerificationEmailInternal(): Promise<{ sent: boolean }> {
   try {
     const m = firebase.modules;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const currentUser = (firebase.auth as any)?.currentUser as any;
-    if (currentUser && typeof currentUser.getIdToken === "function") {
-      // Firebase v12+: sendEmailVerification(user) takes User as first arg
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const sendFn = m?.sendEmailVerification || (currentUser as any)?.sendEmailVerification;
-      if (typeof sendFn === "function") {
-        await sendFn(currentUser);
-        console.log("[Verify] ✅ Firebase native email sent");
-        sent = true;
-      }
-    } else {
-      console.log("[Verify] No currentUser or getUserToken not available");
+    if (!currentUser || typeof currentUser.getIdToken !== "function") {
+      console.log("[Verify] No current user — cannot send verification link");
+      return { sent: false };
     }
+    // Firebase v12+ modular: sendEmailVerification(user, actionCodeSettings?)
+    const sendFn = m?.sendEmailVerification || currentUser?.sendEmailVerification;
+    if (typeof sendFn !== "function") {
+      console.error("[Verify] sendEmailVerification unavailable");
+      return { sent: false };
+    }
+    // Best-effort continue URL so the link returns the user to the app after Firebase
+    // verifies it. Falls back to the default handler if the domain isn't an authorized
+    // continue URI (avoids auth/unauthorized-continue-uri breaking the send).
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    try {
+      const actionCodeSettings = origin ? { url: `${origin}/auth/verify`, handleCodeInApp: false } : undefined;
+      await sendFn(currentUser, actionCodeSettings);
+    } catch {
+      await sendFn(currentUser); // retry without continue URL
+    }
+    console.log("[Verify] ✅ Verification link email sent");
+    return { sent: true };
   } catch (e) {
-    console.error("[Verify] Firebase native failed:", e instanceof Error ? e.message : e);
+    console.error("[Verify] Failed to send verification link:", e instanceof Error ? e.message : e);
+    return { sent: false };
   }
-
-  // PATH 2: Admin SDK + SendGrid with 6-digit code (always try, even if Path 1 succeeded)
-  const sgResult = await trySendGridCode();
-  if (sgResult) {
-    if (sgResult.code) devCode = sgResult.code;
-    sent = true;
-  }
-
-  if (!sent) console.error("[Verify] ❌ All paths failed — no email sent");
-  return { sent, code: devCode };
 }
 
 export function FirebaseAuthProvider({ children }: { children: React.ReactNode }) {
@@ -148,20 +112,68 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
   const hasConfig = typeof window !== "undefined" && !!process.env.NEXT_PUBLIC_FIREBASE_API_KEY && process.env.NEXT_PUBLIC_FIREBASE_API_KEY !== "AIzaSyD-EXAMPLE-PLACEHOLDER";
   const isReady = firebase.isAvailable && hasConfig;
 
+  // Safety net: if loading stays true for more than 5s, force guest.
+  // This guarantees the UI is never stuck on "Loading..." — the original
+  // bug was "block forever on onAuthStateChanged with no timeout", and
+  // while the guest-user fix above makes that impossible (loading is set
+  // false synchronously), a safety net costs nothing.
+  useEffect(() => {
+    if (!loading) return;
+    const safety = setTimeout(() => {
+      console.warn("[AUTHFIX v3] SAFETY TIMEOUT — loading was still true after 5s, forcing guest");
+      setUser(createGuestUser());
+      setLoading(false);
+    }, 5000);
+    return () => clearTimeout(safety);
+  }, [loading]);
+
   useEffect(() => { let cancelled = false;
-    (async () => {
-      if (!hasConfig) { if (!cancelled) { setUser(createGuestUser()); setLoading(false); } return; }
-      const ok = await ensureFirebase();
-      if (!ok || cancelled) { if (!cancelled) { setUser(createGuestUser()); setLoading(false); } return; }
-      const m = firebase.modules; const a = firebase.auth;
-      if (!m || !a || !m.onAuthStateChanged) { if (!cancelled) { setUser(createGuestUser()); setLoading(false); } return; }
-      m.onAuthStateChanged(a, (fbUser: { uid: string; email: string | null; displayName: string | null; photoURL: string | null; emailVerified?: boolean } | null) => {
-        if (cancelled) return;
-        if (fbUser) { setUser(mapFirebaseUser(fbUser)); }
-        else { setUser(createGuestUser()); }
-        setLoading(false);
-      });
-    })();
+    try {
+      // Start with a guest user immediately so pages never show a blank loading
+      // screen. When Firebase initializes, we swap to the real user if signed in.
+      // This eliminates the "infinite loading" problem entirely.
+      console.log("[AUTHFIX v3]", Date.now(), "hasConfig:", hasConfig, "loading->false, guest created");
+      const guest = createGuestUser();
+      console.log("[AUTHFIX v3] guest uid:", guest.uid);
+      setUser(guest);
+      setLoading(false);
+      console.log("[AUTHFIX v3] setLoading(false) called");
+
+      if (!hasConfig) {
+        console.log("[AUTHFIX v3] no Firebase config — staying guest-only");
+        return;
+      }
+
+      (async () => {
+        try {
+          console.log("[AUTHFIX v3] ensureFirebase starting...");
+          const ok = await ensureFirebase();
+          console.log("[AUTHFIX v3] ensureFirebase result:", ok, "cancelled:", cancelled);
+          if (!ok || cancelled) return;
+          const m = firebase.modules; const a = firebase.auth;
+          if (!m || !a || !m.onAuthStateChanged) {
+            console.log("[AUTHFIX v3] Firebase modules/auth/onAuthStateChanged missing — staying guest");
+            return;
+          }
+          console.log("[AUTHFIX v3] registering onAuthStateChanged...");
+          m.onAuthStateChanged(a, (fbUser: { uid: string; email: string | null; displayName: string | null; photoURL: string | null; emailVerified?: boolean } | null) => {
+            if (cancelled) return;
+            console.log("[AUTHFIX v3] onAuthStateChanged fired, user:", fbUser?.uid || "null");
+            if (fbUser) {
+              setUser(mapFirebaseUser(fbUser));
+            }
+            // If no Firebase user, keep the guest user we already set
+          });
+        } catch (e) {
+          console.error("[AUTHFIX v3] Async init error:", e);
+        }
+      })();
+    } catch (e) {
+      console.error("[AUTHFIX v3] Effect sync error:", e);
+      // Force guest on any error to NEVER leave the UI stuck
+      setUser(createGuestUser());
+      setLoading(false);
+    }
     return () => { cancelled = true; };
   }, [hasConfig]);
 
@@ -217,11 +229,16 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     // Fire-and-forget welcome email — don't block signup
     try { const mod = await import("./emailService"); mod.sendWelcomeEmail(email, name || email.split("@")[0]); } catch {}
 
-    // Automatically send verification code after signup (same as "Resend" flow)
+    // 🔑 Auto-send the verification email via the EXACT SAME function the Resend
+    // button uses (sendVerificationEmailInternal). This is done HERE — inside
+    // signUpWithEmail, awaited, immediately after account creation — rather than in
+    // the page handler, because the page handler's call was being skipped by the
+    // post-signup navigation/unmount race (onAuthStateChanged -> redirect to /app
+    // fired before the handler reached the send). currentUser is guaranteed set here.
     try {
-      console.log("[Auth] Signup complete — auto-sending verification code...");
+      console.log("[Auth] 🔑 signUpWithEmail: auto-sending verification via sendVerificationEmailInternal()");
       const result = await sendVerificationEmailInternal();
-      console.log("[Auth] Auto-verification result:", JSON.stringify(result));
+      console.log("[Auth] 🔑 Auto-verification result:", JSON.stringify(result));
     } catch (e) {
       console.warn("[Auth] Auto-send verification failed (non-critical):", e instanceof Error ? e.message : e);
     }
@@ -249,7 +266,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     await m.sendPasswordResetEmail(a, email);
   }, []);
 
-  const sendVerificationEmail = useCallback(async (): Promise<{ sent: boolean; code?: string }> => {
+  const sendVerificationEmail = useCallback(async (): Promise<{ sent: boolean }> => {
     return sendVerificationEmailInternal();
   }, []);
 
@@ -268,11 +285,27 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     }
   }, []);
 
+  // Force-reload the Firebase user and push the fresh state into context. Needed because
+  // currentUser.reload() alone does NOT trigger onAuthStateChanged for an emailVerified-only
+  // change — without this, the app's user.emailVerified stays stale after the user clicks
+  // the verification link (breaking both the verify-code redirect and /app gating).
+  const reloadUser = useCallback(async (): Promise<boolean> => {
+    const a = firebase.auth;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const currentUser = (a as any)?.currentUser;
+    if (!currentUser?.reload) return false;
+    try {
+      await currentUser.reload();
+      setUser(mapFirebaseUser(currentUser));
+      return !!currentUser.emailVerified;
+    } catch { return false; }
+  }, []);
+
   const getIdToken = useCallback(async (): Promise<string | null> => {
     return getIdTokenInternal();
   }, []);
 
-  return <FirebaseAuthContext.Provider value={{ user, loading, isFirebaseReady: isReady, signInWithEmail, signUpWithEmail, signInWithGoogle, logout, resetPassword, sendVerificationEmail, verifyEmail, getIdToken }}>{children}</FirebaseAuthContext.Provider>;
+  return <FirebaseAuthContext.Provider value={{ user, loading, isFirebaseReady: isReady, signInWithEmail, signUpWithEmail, signInWithGoogle, logout, resetPassword, sendVerificationEmail, verifyEmail, reloadUser, getIdToken }}>{children}</FirebaseAuthContext.Provider>;
 }
 
 export function useFirebaseAuth() {

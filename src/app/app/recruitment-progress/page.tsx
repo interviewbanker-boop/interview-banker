@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/lib/useAuth";
+import { useFirebaseAuth } from "@/lib/firebase-auth";
 import { MapPinIcon, CalendarIcon, ArrowRightIcon, CheckCircleIcon, XIcon } from "@/components/icons";
 
 interface InterviewExam {
@@ -31,8 +31,8 @@ const statusConfig: Record<string,{label:string;color:string;bg:string}> = {
 const stages = ["Saved","Applied","Interviewing","Offer Received","Accepted","Rejected","Withdrawn","Completed"];
 
 export default function RecruitmentProgressPage() {
-  const { user } = useAuth();
-  const isGuest = user?.isGuest;
+  const { user: fbUser, loading: authLoading } = useFirebaseAuth();
+  const isGuest = fbUser?.isGuest ?? true;
 
   const [apps, setApps] = useState<Application[]>(() => {
     if (typeof window !== "undefined") {
@@ -74,7 +74,8 @@ export default function RecruitmentProgressPage() {
 
   const updateStatus = (id: string, status: Application["status"]) => {
     const updated = apps.map(a => a.id === id ? { ...a, status, ...(status === "Completed" ? { completedDate: new Date().toISOString().split("T")[0] } : {}) } : a);
-    if (status === "Completed") setShowFeedback(id);
+    if (status === "Completed") { setShowFeedback(id); }
+    else { setShowFeedback(null); }
     saveApps(updated);
   };
 
@@ -83,6 +84,29 @@ export default function RecruitmentProgressPage() {
   };
 
   const submitFeedback = (id: string) => {
+    const app = apps.find(a => a.id === id);
+    if (!app || !app.feedback.trim()) { setShowFeedback(null); return; }
+
+    // Save as a Community post in "Interview Experience" category
+    try {
+      const POSTS_KEY = "ib_community_posts";
+      const existing = localStorage.getItem(POSTS_KEY);
+      const posts = existing ? JSON.parse(existing) : [];
+      const communityPost = {
+        id: "post_fb_" + new Date().getTime().toString(36),
+        title: `${app.company} — ${app.role} Interview Experience`,
+        body: `**Company:** ${app.company}\n**Role:** ${app.role}\n**Location:** ${app.location}\n**Industry:** ${app.industry}\n**Interview Rounds:** ${app.interviewRounds || "N/A"}\n**Date Completed:** ${app.completedDate || new Date().toISOString().split("T")[0]}\n\n---\n\n${app.feedback}`,
+        authorId: fbUser?.uid || "user_unknown",
+        authorName: fbUser?.displayName || "Candidate",
+        category: "Interview Experience",
+        tags: [app.company.toLowerCase().replace(/\s+/g, "_"), app.industry.toLowerCase().replace(/\s+/g, "_"), "interview_feedback"],
+        likeCount: 0, dislikeCount: 0, replyCount: 0, viewCount: 0,
+        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), editedAt: null,
+      };
+      posts.unshift(communityPost);
+      localStorage.setItem(POSTS_KEY, JSON.stringify(posts.slice(0, 2000)));
+    } catch { /* Best effort — don't block the user */ }
+
     setShowFeedback(null);
   };
 
@@ -97,6 +121,14 @@ export default function RecruitmentProgressPage() {
   });
 
   const stats = { total: apps.length, active: apps.filter(a => !["Rejected","Withdrawn","Completed"].includes(a.status)).length, offers: apps.filter(a => a.status === "Offer Received" || a.status === "Accepted").length, completed: apps.filter(a => a.status === "Completed").length };
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   if (isGuest) {
     return (
@@ -196,7 +228,7 @@ export default function RecruitmentProgressPage() {
                             <option value="Group Interview">Group Interview</option>
                           </select>
                         </div>
-                        <Link href="/app/ai-assistant" className="text-[10px] bg-gradient-brand text-white px-3 py-1.5 rounded-full font-medium hover:opacity-90 flex items-center gap-1">🤖 AI Assistant</Link>
+                        <Link href={`/app/ai-assistant?company=${encodeURIComponent(app.company)}&stage=${encodeURIComponent(app.interviewStage || "")}`} className="text-[10px] bg-gradient-brand text-white px-3 py-1.5 rounded-full font-medium hover:opacity-90 flex items-center gap-1">🤖 AI Assistant</Link>
                         <Link href="/app/self-test" className="text-[10px] border border-purple-200 px-3 py-1.5 rounded-full font-medium hover:bg-purple-100 transition-colors text-purple-700">📝 Practice Questions</Link>
                       </div>
 
@@ -212,6 +244,12 @@ export default function RecruitmentProgressPage() {
                               <span>·</span>
                               <span>{ex.duration}</span>
                               <span className={ex.status==="Completed"?"text-green-600":ex.status==="In Progress"?"text-amber-600":"text-blue-600"}>({ex.status})</span>
+                              <Link
+                                href={`/app/ai-assistant?company=${encodeURIComponent(app.company)}`}
+                                className="ml-auto text-[10px] bg-gradient-brand text-white px-2.5 py-1 rounded-full font-medium hover:opacity-90 shrink-0"
+                              >
+                                Practice with AI Assistant
+                              </Link>
                             </div>
                           ))}
                         </div>

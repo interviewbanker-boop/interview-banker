@@ -1,0 +1,2902 @@
+{
+  "count": 362,
+  "generatedBy": "dump-quiz-bank.mjs",
+  "items": [
+    {
+      "id": "beh-01",
+      "text": "Walk me through your resume and why investment banking?",
+      "answer": "I'm graduating from Wharton with a finance degree where I built a strong foundation in accounting, valuation, and financial modeling. Last summer, I interned at an investment bank where I worked on a $2.3 billion healthcare M&A deal — I built the DCF model, updated the comps universe weekly, and helped prepare management presentations. That experience confirmed my passion for the analytical rigor and deal-driven pace of banking. What specifically draws me to investment banking is the learning curve — the opportunity to understand how different businesses create value, work alongside experienced dealmakers, and develop a skill set in financial analysis and strategic thinking that serves as a foundation for any career in finance.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-02",
+      "text": "Tell me about a time you worked on a team project that failed. What did you learn?",
+      "answer": "During a group valuation project, our team initially divided work poorly — I took on too much modeling while others had lighter loads. When we missed an internal deadline, I realized my mistake: I hadn't communicated my workload or asked for help. We restructured with daily check-ins. Lesson: transparency about capacity and early escalation are essential in team settings.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-03",
+      "text": "Describe a situation where you had to meet a tight deadline. How did you handle it?",
+      "answer": "During finals week, I had three exams and a stock pitch competition due simultaneously. I created a detailed schedule blocking 2-hour focused sessions for each deliverable. I communicated proactively with my competition team about my exam constraints and front-loaded my research. I delivered the pitch deck 24 hours early and scored top marks on all exams. The key was ruthless prioritization and early communication.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-04",
+      "text": "Tell me about a time you had to influence someone without authority.",
+      "answer": "As an associate, I needed a managing director from another group to provide a fairness opinion for our client. I couldn't mandate his involvement. I researched his recent deals, framed the request around how this fairness opinion would strengthen his group's relationship with the client's board, and offered to do all the heavy lifting on the analysis. He agreed, and the board commended his team's contribution.",
+      "category": "behavioral",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-05",
+      "text": "Why do you want to work at our firm specifically?",
+      "answer": "Your firm consistently ranks #1 in FIG M&A, which aligns with my interest in financial services. I followed your advisory work on Capital One's $35.3 billion acquisition of Discover — the strategic rationale of combining two major credit card networks while navigating complex antitrust and regulatory concerns was impressive. Beyond deal flow, I've spoken with three of your analysts who all highlighted the collaborative culture and early responsibility given to junior bankers. In banking, culture and deal exposure matter most, and your firm excels at both — strong deal flow with a team-oriented environment is exactly what I'm looking for.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-06",
+      "text": "Describe a situation where you had to manage a difficult team member.",
+      "answer": "A colleague consistently delivered work with errors requiring rework. Rather than escalating, I had a private conversation asking how I could help. He revealed he was struggling with a personal issue and was overwhelmed. I offered to redistribute some of his workload temporarily and paired him with a junior for double-checking outputs. His performance improved within two weeks. The experience taught me that performance issues often have underlying causes.",
+      "category": "behavioral",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-07",
+      "text": "What is your greatest weakness?",
+      "answer": "I sometimes dive too deep into details on initial analysis before confirming the high-level direction is correct. On a recent project, I spent hours perfecting a detailed model only to discover the client wanted a simpler, high-level analysis. Now I start every project by confirming scope and expectations with the senior team before going into the weeds.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-08",
+      "text": "Tell me about the most complex deal you worked on. What was your role?",
+      "answer": "I led the sell-side for a $2B carve-out of a division with operations in 12 countries, intercompany agreements with 40+ entities, and a unionized workforce. My role involved coordinating 9 workstreams, presenting to the board monthly, and negotiating directly with 3 strategic buyers. The key challenge was extracting standalone financials from the parent company's systems. We built a bespoke carve-out methodology that became the firm's template for future deals. Closed at 11.5x EBITDA — 2x above initial expectations.",
+      "category": "behavioral",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-09",
+      "text": "How do you handle receiving critical feedback?",
+      "answer": "I view critical feedback as the fastest path to improvement. During my internship, a VP told me my Excel formatting was inconsistent and hard to follow. Rather than getting defensive, I asked him to show me what 'gold standard' formatting looked like. I spent that weekend creating a formatting template that became the team standard. Good feedback is a gift — especially in banking where precision matters.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-10",
+      "text": "Describe a time you went above and beyond what was expected.",
+      "answer": "While staffing on a live deal, I noticed our comps analysis used outdated peer data. On my own initiative over the weekend, I refreshed the entire comps universe with Q3 data, identified two new peers post-M&A, and flagged a valuation discrepancy our analysis had missed. The MD used my updated work in the client presentation and the client commented on our thoroughness. No one asked me to do it — I saw the gap and filled it.",
+      "category": "behavioral",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-11",
+      "text": "Where do you see yourself in 5 years?",
+      "answer": "In 5 years, I aim to be a post-MBA associate or early VP with deep expertise in a specific sector — likely TMT or healthcare. I want to have closed multiple transactions where I led significant workstreams, developed client relationships, and begun mentoring analysts. Longer term, I'm interested in either private equity or corporate development, but my immediate focus is mastering the banking craft.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-12",
+      "text": "How do you handle a situation where a client is unhappy with your team's work?",
+      "answer": "First, I listen completely without being defensive. I acknowledge their frustration and get specific about what fell short. I then take ownership internally, even if the failure wasn't mine directly. I create a concrete remediation plan with clear owners and timelines, present it within 24 hours, and over-communicate progress. Most importantly, I ensure the root cause is addressed — whether it's a staffing issue, process gap, or scope misunderstanding.",
+      "category": "behavioral",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-13",
+      "text": "What makes you different from other candidates?",
+      "answer": "Two things: First, I built a Python tool that automated financial ratio extraction from 10-K filings during my internship, saving my team 15 hours per week on comps work. Second, I co-founded my university's Investment Banking Bootcamp — a 6-week program that has helped 40+ students land banking internships. I combine technical ability with a builder's mindset — I don't just do the work, I improve how it gets done.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-14",
+      "text": "How do you prioritize when multiple VPs give you work simultaneously?",
+      "answer": "I maintain a live task tracker visible to all VPs I support. When conflicts arise, I go to the VPs directly: 'I have X from VP-A due Tuesday and Y from VP-B due Monday. I can do both, but one will need to shift. Which should I prioritize?' This forces them to negotiate relative to each other rather than through me. I never silently accept overload — that's how mistakes happen.",
+      "category": "behavioral",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-15",
+      "text": "Tell me about a time you demonstrated leadership without a formal title.",
+      "answer": "In my finance club, I noticed juniors struggled with Excel modeling. I created a 4-week evening workshop series covering three-statement models, DCF, and LBO basics. I recruited seniors as guest lecturers and built practice exercises from real public filings. Over 60 students completed the program, and 12 landed banking internships. It showed me that leadership is about identifying needs and organizing people to solve them.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-16",
+      "text": "Describe a situation where you had to deliver bad news to a senior leader.",
+      "answer": "Two weeks before a board presentation, I discovered our revenue synergy estimates for a merger had double-counted certain customer overlaps. I immediately informed my MD with a clear summary: the error, its impact (synergies reduced by $50M), and three options for addressing it before the board meeting. He appreciated the directness and the solution-framing. We updated the deck with a revised, defensible number and disclosed the change transparently. The deal still closed.",
+      "category": "behavioral",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-17",
+      "text": "What do you do when you don't know the answer to a question?",
+      "answer": "I never pretend to know what I don't. I say: 'I don't have that answer right now, but I'll find out and get back to you within [timeframe].' Then I follow through. In banking, guessing is dangerous — wrong numbers get presented to clients. I'd rather briefly acknowledge a gap and close it quickly than bluff and erode trust.",
+      "category": "behavioral",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "beh-18",
+      "text": "How do you think about building and retaining talent on your teams?",
+      "answer": "Retention in banking is fundamentally about three things: growth, recognition, and sustainability. I make sure analysts see their impact on live deals, not just formatting. I give public credit for good work to the senior team. And I actively manage workload — I'd rather have a team member at 80% capacity producing quality work than 110% burning out and making mistakes. I've had zero voluntary departures from teams I've led.",
+      "category": "behavioral",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-01",
+      "text": "Walk me through a DCF valuation.",
+      "answer": "A DCF values a company based on the present value of its future free cash flows. Step 1: Project unlevered free cash flows for 5-10 years. UFCF = EBIT × (1 - tax rate) + D&A - CapEx - Change in NWC. Step 2: Calculate WACC as the discount rate. Step 3: Calculate terminal value using either the Gordon Growth Model (UFCF_final × (1+g) / (WACC - g)) or exit multiple method. Step 4: Discount all cash flows and terminal value back to present. Step 5: Subtract net debt to get equity value. Step 6: Divide by diluted shares for price per share.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-02",
+      "text": "How do you calculate WACC? Walk me through the components.",
+      "answer": "WACC = (E/V × Re) + (D/V × Rd × (1 - Tc)). Cost of equity (Re) is calculated using CAPM: Re = Rf + β × (Rm - Rf). Rf is the risk-free rate (10-year Treasury). β measures systematic risk — unlever and re-lever based on target capital structure. Equity risk premium (Rm - Rf) is typically 5-6%. Cost of debt (Rd) is the yield on the company's long-term debt or comparable issuances. Tax rate (Tc) is the marginal rate. E/V and D/V reflect the target capital structure, typically based on comparable companies or management guidance.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-03",
+      "text": "What is the difference between enterprise value and equity value?",
+      "answer": "Enterprise value represents the total value of a company's operations, available to all stakeholders (debt and equity holders). Equity value is what's left for shareholders after debt is repaid. The bridge: Enterprise Value = Equity Value + Total Debt + Preferred Stock + Minority Interest - Cash. Think of it as buying a house: Enterprise value is the house price. Equity value is your down payment — the bank (debt holders) owns the rest.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-04",
+      "text": "Explain how an LBO model works. Walk me through the key steps.",
+      "answer": "An LBO model evaluates whether a PE firm can buy a company using significant debt and generate adequate returns. Step 1: Transaction assumptions — purchase price, debt/equity mix, financing structure. Step 2: Sources & Uses — shows where money comes from (debt tranches, equity) and where it goes (purchase price, fees). Step 3: Pro forma balance sheet post-acquisition. Step 4: Project income statement, balance sheet, and cash flow for 5 years. Step 5: Debt schedule — mandatory repayments, cash sweeps, interest calculations. Step 6: Exit — sell the company at Year 5 using an EV/EBITDA multiple, repay remaining debt, calculate equity proceeds. Step 7: Returns — IRR and MOIC. Typical PE targets: 20%+ IRR, 2.5x+ MOIC.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-05",
+      "text": "What are the key drivers of IRR in an LBO?",
+      "answer": "Five key levers: (1) Purchase multiple — buying cheaper improves returns; (2) Exit multiple — selling higher improves returns (but PE firms underwrite to flat or slightly lower exit multiples); (3) EBITDA growth — operational improvements increase enterprise value at exit; (4) Debt paydown — each dollar of debt repaid goes directly to equity value; (5) Leverage — more debt amplifies equity returns (but increases risk). In typical LBOs, EBITDA growth and debt paydown contribute roughly equally to returns.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-06",
+      "text": "What happens to the three financial statements when a company issues $100M in debt to fund an acquisition?",
+      "answer": "Income Statement: Interest expense increases by (Debt × Interest Rate). Assuming 5% rate, that's $5M/year. After tax (25%), net income decreases by $3.75M. Balance Sheet: Assets increase by the acquired company's assets + goodwill. Liabilities increase by $100M debt. Cash Flow Statement: Operating CF decreases by $3.75M (lower net income). Investing CF decreases by the purchase price. Financing CF increases by $100M from debt issuance. Key: The three statements remain linked — net income flows to retained earnings on the balance sheet and is the starting point for the cash flow statement.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-07",
+      "text": "What is accretion/dilution analysis? Walk me through the steps.",
+      "answer": "Accretion/dilution analysis determines whether an M&A transaction increases (accretive) or decreases (dilutive) the acquirer's EPS. Steps: (1) Calculate acquirer's standalone EPS. (2) Calculate target's standalone net income. (3) Estimate synergies (revenue and cost). (4) Add: Foregone interest income on cash used, or add interest expense on new debt issued. (5) Adjust for D&A from asset step-up in purchase price allocation. (6) Calculate pro forma net income. (7) Divide by pro forma shares (acquirer shares + new shares issued). (8) Compare pro forma EPS to standalone. A deal is accretive if PF EPS > standalone EPS. In practice, accretion/dilution is NOT the primary driver of M&A — strategic fit matters more.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-08",
+      "text": "Explain the concept of net working capital and why it matters in M&A.",
+      "answer": "Net Working Capital = Current Assets (ex-cash) - Current Liabilities (ex-debt). It represents the operating liquidity tied up in the business. In M&A, NWC matters because: (1) The purchase agreement sets a 'NWC peg' — the expected level of NWC at closing. (2) If actual NWC at close is below the peg, the seller owes the buyer the difference (and vice versa). (3) This prevents the seller from manipulating working capital pre-close (e.g., collecting all receivables but not paying suppliers). Typical adjustment period is 60-90 days post-close.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-09",
+      "text": "What is the difference between a merger and an acquisition? What about a stock purchase vs. asset purchase?",
+      "answer": "Technically a 'merger' is the combination of two entities where one survives; an 'acquisition' is one entity buying another. In practice, terms are used interchangeably. Stock purchase: Buyer acquires the target's stock, inheriting all assets AND liabilities (known and unknown). Simpler to execute. Asset purchase: Buyer picks specific assets and liabilities to acquire. More protective for buyer (can leave unwanted liabilities behind), but more complex and may trigger transfer taxes. The 338(h)(10) election allows a stock purchase to be treated as an asset purchase for tax purposes — buyer gets step-up in basis for depreciation.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-10",
+      "text": "Walk me through how goodwill is calculated in an acquisition.",
+      "answer": "Goodwill = Purchase Price - Fair Value of Identifiable Net Assets. Step 1: Determine purchase price (cash + fair value of stock issued + liabilities assumed). Step 2: Identify all tangible and intangible assets acquired, and liabilities assumed. Step 3: Determine fair value of each (PP&E at replacement cost, intangibles via relief-from-royalty or MPEEM, inventory at NRV). Step 4: Fair Value of Net Assets = FV of Assets - FV of Liabilities. Step 5: Goodwill = Purchase Price - FV of Net Assets. Goodwill represents value of synergies, assembled workforce, brand — things not separable as identifiable intangibles. Under US GAAP, goodwill is tested for impairment annually, not amortized (for public companies).",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-11",
+      "text": "Why might a DCF valuation differ significantly from a comparable companies analysis?",
+      "answer": "DCF is an intrinsic valuation based on company-specific cash flow projections. Comps is a relative valuation based on how the market currently prices similar companies. Differences arise because: (1) Market sentiment — comps reflect current market optimism or pessimism; (2) Growth expectations — your DCF projections may differ from market-implied growth; (3) Control premium — comps price minority stakes, DCF typically values the whole enterprise; (4) Liquidity — public comps reflect liquid securities, private DCFs should include an illiquidity discount. There's no 'right' number — both methodologies provide valid data points for triangulation.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-12",
+      "text": "A company has $10M EBITDA and trades at 8x. Its closest peer trades at 10x with identical financials. What might explain the gap?",
+      "answer": "Seven possible explanations: (1) Growth — the peer may have higher organic revenue growth; (2) Margin quality — the peer may have higher EBITDA margins or more recurring revenue; (3) Market position — the peer may be the market leader; (4) Capital structure — the peer may have lower leverage making its equity less risky; (5) Liquidity — the peer may be more liquid; (6) Corporate governance — management quality, board independence; (7) M&A premium — the peer may be 'in play.' A 2x turn difference on $10M EBITDA is $20M of enterprise value — something fundamental must differ.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-13",
+      "text": "What is EBITDA and why is it used instead of net income in valuation?",
+      "answer": "EBITDA = Earnings Before Interest, Taxes, Depreciation, and Amortization. It's used as a proxy for operating cash flow because: (1) It's capital structure neutral — removes the effect of different debt levels (interest) across companies; (2) It removes non-cash charges (D&A) which can vary based on accounting policies; (3) It's tax neutral — removes the effect of different tax jurisdictions. EV/EBITDA is the most common valuation multiple because it compares enterprise value to operating earnings before capital structure effects. Limitations: EBITDA ignores CapEx needs (which can be massive), working capital changes, and stock-based compensation.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-14",
+      "text": "You're valuing a high-growth SaaS company with negative EBITDA. Which methodologies do you use?",
+      "answer": "Traditional EBITDA-based valuation doesn't work for negative EBITDA. Preferred approach: (1) EV/Revenue multiples using forward revenue — the most common SaaS metric; (2) Growth-adjusted multiples (EV/Revenue / Growth rate) — a 20x revenue company growing 50% trades at 0.4x Rule; (3) DCF — project to profitability, be explicit about when EBITDA turns positive; (4) LTV/CAC analysis — unit economics must show each customer generates 3x+ their acquisition cost; (5) Rule of 40 — Revenue Growth % + EBITDA Margin % should exceed 40. A company growing 50% with -15% margins scores 35 — close to the threshold. Revenue quality matters: churn rates, gross retention, and expansion revenue should all be analyzed.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-15",
+      "text": "How do you get from revenue to free cash flow?",
+      "answer": "Revenue → (-) COGS → Gross Profit → (-) SG&A → (-) R&D → EBITDA → (-) D&A → EBIT → (-) Taxes → NOPAT → (+) D&A → (-) CapEx → (-) Change in NWC → Unlevered Free Cash Flow. Key points: D&A is added back because it's non-cash. CapEx is subtracted because it's a real cash outflow. NWC increase is subtracted because growth ties up cash in receivables and inventory. The resulting UFCF is available to both debt and equity holders.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-16",
+      "text": "Explain the difference between a spin-off, split-off, and equity carve-out.",
+      "answer": "Spin-off: Parent distributes 100% of subsidiary shares to existing shareholders pro-rata. No cash changes hands. Tax-free if structured properly (Section 355). Shareholders now own two separate companies. Split-off: Shareholders choose between keeping parent shares OR exchanging them for subsidiary shares. Useful when shareholders have different preferences. Equity carve-out (IPO): Parent sells a minority stake (<50%) of subsidiary to the public via IPO, raising cash. The subsidiary becomes a separate public company, but the parent retains control. Carve-outs are taxable. Key distinction: spin-offs and split-offs are typically tax-free; carve-outs generate cash for the parent.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-17",
+      "text": "What is a leveraged recapitalization? Why would a company do one?",
+      "answer": "A leveraged recap is when a company takes on significant additional debt and uses the proceeds to pay a large dividend to shareholders (often the PE sponsor). Reasons: (1) Return cash to shareholders without selling the company; (2) Take advantage of low interest rates — borrow cheap, pay out equity; (3) Increase ROE through higher leverage; (4) PE firms use it as a partial exit — they get cash back while retaining ownership. Risk: Higher leverage increases default risk. Lenders require strong, stable cash flows to underwrite the new debt. In banking, recaps are evaluated like mini-LBOs — can the company service the new debt load?",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-18",
+      "text": "Walk me through the mechanics of a share repurchase. How does it affect EPS and the balance sheet?",
+      "answer": "A company uses cash (or debt) to buy back its own shares, reducing shares outstanding. Balance sheet: Cash decreases by the repurchase amount. If debt-funded, liabilities increase. Equity decreases (treasury stock is a contra-equity account). Income statement: If cash-funded, interest income decreases slightly. If debt-funded, interest expense increases. EPS: Net income stays roughly the same while shares outstanding decrease → EPS mechanically increases. This is why companies often repurchase shares — it boosts EPS even without operational improvement. However, value only increases if shares are purchased below intrinsic value.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-19",
+      "text": "Company A (P/E 25x) acquires Company B (P/E 15x) in an all-stock deal. Is this accretive or dilutive?",
+      "answer": "In all-stock deals: if the acquirer's P/E > target's P/E, the deal is accretive. Here, 25x > 15x, so accretive. Why: The acquirer is 'buying earnings' at 15x and 'paying' with stock valued at 25x. Put differently: For every $1 of target earnings acquired, the acquirer issues $15 worth of stock (target's value). The acquirer's stock cost is: $15 / 25x = $0.60 of acquirer earnings. So $1 of earnings acquired costs $0.60 of acquirer earnings → accretive. Caveat: This simplified P/E rule ignores synergies, financing costs, and purchase accounting adjustments. A full accretion/dilution model is always needed.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-20",
+      "text": "What is beta in CAPM? How do you unlever and relever beta?",
+      "answer": "Beta measures a stock's systematic risk relative to the market. Equity beta (levered) reflects both business risk and financial risk (leverage). Unlevered beta strips out leverage effects to isolate business risk. Hamada formula: β_L = β_U × [1 + (1 - T) × (D/E)]. To unlever: β_U = β_L / [1 + (1 - T) × (D/E)]. To relever at target capital structure: take β_U and multiply by [1 + (1 - T) × (D/E_target)]. In practice: get equity betas for comparable companies from Bloomberg/FactSet, unlever each using their actual D/E, take the median unlevered beta, then relever using the target company's capital structure.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-21",
+      "text": "Compare and contrast DCF, LBO, precedent transactions, and public comps as valuation methodologies.",
+      "answer": "DCF: Pro — theoretically correct (intrinsic value), captures company-specific projections. Con — highly sensitive to terminal value assumptions (often 70%+ of total value). LBO: Pro — reflects what a financial buyer could pay, PE-relevant. Con — not applicable to strategic buyers with synergies. Precedent Transactions: Pro — reflects actual prices paid including control premiums and synergies. Con — stale data, deal-specific circumstances (distressed sellers, strategic premiums) not generalizable. Public Comps: Pro — current, observable market data. Con — no control premium, assumes market is efficiently pricing peers. Best practice: Use ALL four and triangulate. If they diverge, understand why — don't just average.",
+      "category": "technical",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-22",
+      "text": "What is minority interest and how does it affect enterprise value?",
+      "answer": "Minority interest (non-controlling interest) arises when a parent company owns >50% but <100% of a subsidiary — the parent consolidates 100% of the sub's financials but doesn't own 100%. In EV calculation: Enterprise Value = Equity Value + Debt + Preferred + Minority Interest - Cash. We add minority interest because: (1) The parent consolidates 100% of the sub's EBITDA, but (2) the parent doesn't own 100% of the equity. Adding minority interest corrects for this mismatch — EV reflects the total value of consolidated operations.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-23",
+      "text": "A target company has significant NOLs. How do you value them in an M&A context?",
+      "answer": "NOLs (Net Operating Losses) allow a company to offset future taxable income, reducing future tax payments. Valuation: (1) Project when NOLs will be utilized based on projected taxable income; (2) Apply statutory tax rate to calculate tax savings per year; (3) Discount the tax savings to present value. Critical limitation: Section 382 of the IRC limits NOL usage after an ownership change to: (Equity Value pre-change × Long-Term Tax-Exempt Rate). If the limitation is binding, NOLs may expire unused. Buyers typically model the Section 382 limitation and only value NOLs they can realistically use within the carryforward period (indefinite under TCJA for post-2017 NOLs, but with 80% limitation).",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-24",
+      "text": "What is the difference between a DCF using free cash flow to firm vs. free cash flow to equity?",
+      "answer": "FCFF (unlevered FCF): Cash available to all capital providers (debt + equity). Discounted at WACC. Output is Enterprise Value. FCFE (levered FCF): Cash available to equity holders only, after debt service. FCFE = FCFF - Interest×(1-T) + Net Borrowing. Discounted at Cost of Equity (Re). Output is Equity Value. Key rule: Match the cash flow with the discount rate. FCFF → WACC (blended). FCFE → Cost of Equity (equity-only). Both should theoretically yield the same equity value if assumptions are consistent. In practice, FCFF/WACC is more common because it avoids explicitly modeling debt changes.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-25",
+      "text": "How would you think about a company's optimal capital structure?",
+      "answer": "Optimal capital structure balances the tax benefits of debt against the costs of financial distress. The trade-off theory says: add debt until the marginal benefit of the interest tax shield equals the marginal cost of increased bankruptcy risk. Factors: (1) Stable cash flows → can support more debt (utilities, infrastructure); (2) Asset tangibility → more collateral → cheaper debt; (3) Growth opportunities → high-growth firms should use less debt (need flexibility); (4) Industry norms; (5) Tax rates — higher rates make debt more valuable. The pecking order theory offers a behavioral alternative: firms prefer internal financing → debt → equity as a last resort due to information asymmetry. In practice, most investment-grade companies target a specific credit rating (often BBB/Baa) and manage leverage to maintain it.",
+      "category": "technical",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-26",
+      "text": "Walk me through how depreciation flowing through the financial statements affects valuation.",
+      "answer": "Depreciation reduces pre-tax income → reduces taxes → but is added back in the cash flow statement because it's non-cash. Net effect on UFCF: EBIT × (1-T) + D&A - CapEx. The +D&A offsets the reduction in EBIT from depreciation, but you still get the tax benefit. Example: $100 of depreciation → pre-tax income -$100 → taxes saved $25 (at 25%) → net income -$75 → add back $100 → net cash impact +$25. So depreciation creates value through the tax shield, even though it reduces accounting earnings. This is why EBITDA (which adds D&A back) is used as a proxy for operating cash generation capacity.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-27",
+      "text": "What is purchase price allocation? Why does it matter post-acquisition?",
+      "answer": "PPA allocates the purchase price to acquired assets and liabilities at fair value under ASC 805. Tangible assets (PP&E, inventory) are written UP to fair value. Identifiable intangibles (customer relationships, technology, trademarks, non-compete) are recognized and amortized over their useful lives. Goodwill is the residual. PPA matters post-acquisition because: (1) Higher D&A from asset step-ups reduces reported net income; (2) Intangible amortization reduces EPS — this is a key driver in accretion/dilution analysis; (3) Some intangibles are indefinite-lived (goodwill, certain trademarks) and not amortized; (4) The PPA directly impacts the acquirer's post-deal financial statements for years.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-28",
+      "text": "What is the difference between trading comps and transaction comps? When would you use each?",
+      "answer": "Trading comps: Based on current public market prices for minority stakes. Includes no control premium, no synergies. Best for: valuing minority stakes, understanding current market sentiment, IPO pricing. Transaction comps: Based on actual M&A deal prices which include control premium + synergies. Best for: M&A valuation, fairness opinions, understanding what strategic/financial buyers actually pay. Transaction comps typically show 20-30% higher multiples than trading comps due to the control premium. In a sell-side process, transaction comps set the upper bound of buyer expectations.",
+      "category": "technical",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-29",
+      "text": "How do you value a company with negative earnings?",
+      "answer": "Options: (1) Normalize earnings — strip out one-time charges, add back excessive SBC, normalize R&D if it's creating long-term assets; (2) Revenue multiples (EV/Revenue) — if the company has revenue but is investing for growth; (3) DCF with explicit profitability inflection — project when the business achieves positive EBITDA; (4) Replacement cost — what would it cost to build the business from scratch? (5) Strategic premium — what would a strategic buyer pay for the technology/team/customers? (6) Liquidation value — floor valuation. For early-stage companies, the key is understanding the unit economics and pathway to profitability.",
+      "category": "technical",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "tech-30",
+      "text": "Explain the pros and cons of using a sum-of-the-parts valuation vs. conglomerate comps.",
+      "answer": "SOTP: Value each business segment separately using segment-appropriate comps, then sum. Best when a company has distinct businesses with different growth profiles, margins, and comparable sets. Pros: More precise, reflects that different businesses deserve different multiples. Cons: Requires segment-level financials (not always disclosed), ignores shared costs/synergies between segments. Conglomerate comps: Apply a blended multiple to the entire company. Simpler but often undervalues the company due to the 'conglomerate discount' — the market penalizes diversified companies because investors can diversify themselves. SOTP often reveals hidden value and can support activist investor break-up theses. The conglomerate discount has narrowed in recent years as companies have become more focused.",
+      "category": "technical",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-01",
+      "text": "A PE firm is considering acquiring a regional chain of 50 auto repair shops for $200M (8x EBITDA). The shops have 30% market share in their region, 20% EBITDA margins, and 5% annual revenue growth. Would you recommend this investment? What additional information do you need?",
+      "answer": "Initial Assessment: 8x EBITDA seems reasonable for a fragmented services business. 20% margins are healthy. Key questions before recommending: (1) Customer concentration — any single customer >5% of revenue? (2) Competitive landscape — is there a national chain (Midas, Jiffy Lube) entering the region? (3) Revenue quality — recurring maintenance vs. one-off repairs? Recurring is better. (4) Growth levers — can we add locations (roll-up strategy) or increase same-store sales? (5) Labor — skilled mechanics are scarce, what's turnover? (6) Technology risk — how does EV adoption affect the business? EVs require less maintenance. (7) Exit — who buys this in 5 years? A larger chain, another PE? If the growth story is credible and risks are manageable, this could be attractive with leverage.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-02",
+      "text": "A $500M revenue software company is growing 15% annually with 25% EBITDA margins. A strategic buyer offers 6x revenue ($3B). A PE firm offers 12x EBITDA. Which offer is better for shareholders?",
+      "answer": "Math: Strategic: $3B (6x × $500M). PE: EBITDA = 25% × $500M = $125M. PE offer = 12x × $125M = $1.5B. Strategic offer is 2x higher on pure valuation. However, consider: (1) Certainty of closing — strategic buyers face antitrust risk, PE typically doesn't; (2) Financing — is the strategic buyer using cash or stock? Stock is riskier; (3) Timing — strategic approval may take 12-18 months, PE can close in 3-6; (4) Cultural/stakeholder implications. On valuation alone, the strategic bid at $3B is clearly superior. But if there's 50% antitrust risk, risk-adjusted value is $1.5B — equal to the PE bid. Board should assess closing certainty before recommending.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-03",
+      "text": "You are advising a company considering an IPO vs. a sale to a strategic buyer. Walk through the key considerations.",
+      "answer": "Key factors: (1) Valuation — strategic buyers typically pay a premium (control + synergies) vs. IPO market price; (2) Timing — IPO takes 6-9 months, strategic sale can close in 3-6; (3) Risk — IPO market windows can close, strategic buyers have binary risk (deal closes or doesn't); (4) Liquidity — IPO provides ongoing access to public markets; (5) Control — founders lose control in a sale, retain some in IPO; (6) Dual-track process — run both simultaneously, which creates competitive tension. Many successful companies pursue a dual-track, using the IPO as leverage in sale negotiations.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-04",
+      "text": "A client wants to acquire a competitor that's 40% of their size. The combined company would have 60% market share. Walk through the antitrust analysis.",
+      "answer": "Step 1: Define the relevant market (product + geographic). Narrow definition = higher concentration = more scrutiny. Step 2: Calculate HHI (Herfindahl-Hirschman Index) pre- and post-merger. HHI > 2500 = highly concentrated, Δ > 200 = presumed anticompetitive. Combined 60% share → HHI likely triggers scrutiny. Step 3: Assess competitive effects — unilateral effects (can merged firm raise prices?), coordinated effects (easier collusion?). Step 4: Evaluate entry barriers — can new competitors enter easily? Step 5: Efficiencies defense — does the merger create cost savings that benefit consumers? Step 6: Remedies — divestitures in overlapping markets, behavioral commitments. Likely outcome: deal clears with divestitures in specific geographic or product overlaps.",
+      "category": "case",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-05",
+      "text": "A manufacturing company's EBITDA margin has declined from 22% to 15% over 3 years while revenue grew 10% annually. What questions do you ask management?",
+      "answer": "Key questions: (1) Is this mix shift? — Are you selling more lower-margin products? (2) Raw material costs — have input costs risen? Can you pass through to customers? (3) Labor costs — wage inflation? Productivity changes? (4) Pricing — have you discounted to win volume? (5) Operational issues — plant downtime, quality problems, supply chain disruptions? (6) One-time items — any unusual charges distorting the trend? (7) Competitive dynamics — are competitors forcing pricing pressure? The combination of growth + margin decline suggests either a deliberate trade-off (investing for growth) or pricing pressure — very different implications.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-06",
+      "text": "Evaluate this add-on acquisition for a PE portfolio company: The platform company has $50M revenue at 18% EBITDA margins. The target is a $10M revenue competitor with 12% margins. Purchase price is 7x EBITDA. Is it accretive?",
+      "answer": "Platform EBITDA: $50M × 18% = $9M. Target EBITDA: $10M × 12% = $1.2M. Target purchase price: 7 × $1.2M = $8.4M. Post-acquisition: Combined revenue $60M. Apply 18% platform margins = $10.8M EBITDA (assumes full margin convergence through operational improvements). Combined enterprise value at same 7x = $75.6M vs. pre-deal $63M platform ($9M × 7x). Accretion = $12.6M value creation on $8.4M purchase = 1.5x MOIC on the add-on alone. Key assumption: can margins be raised to platform levels? What specific actions drive the 600bps improvement? This is the essence of PE add-on strategies.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-07",
+      "text": "If you had $1 million to invest today and had to hold only one stock for 10 years, how would you decide which company to invest in?",
+      "answer": "I'd look for: (1) Durable competitive advantage (moat) — network effects, switching costs, brand, scale economies; (2) Large addressable market — room to grow for decades; (3) High returns on invested capital — ROIC > 15% consistently, meaning the business creates value as it grows; (4) Capital-light growth — doesn't need massive reinvestment; (5) Founder-led or strong management with aligned incentives; (6) Predictable, recurring revenue. I'd likely pick a compounder like a dominant software platform or payments company. The key is finding a business where the competitive position strengthens over time.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-08",
+      "text": "You are the CFO of a public company that missed earnings by 15%. The stock drops 25% overnight. An activist investor files a 13D. Walk me through your next 90 days.",
+      "answer": "Day 1-7: Stabilize. Issue carefully crafted press release acknowledging the miss, identifying specific causes, and announcing concrete corrective actions. Schedule earnings call. Meet with top 10 shareholders individually — not just IR, the CEO and I personally call. Day 8-30: Deep dive into activist thesis. Is it valid? If they want board seats, assess if they'd be constructive or destructive. Hire defense advisors (bankers, lawyers). Day 30-60: Develop and announce plan — could include cost restructuring, divestitures, share buyback, or strategic review. Engagement with activist: listen, find common ground, but don't capitulate on bad ideas. Day 60-90: Execute visible early wins. Update guidance. The goal: make the activist's case moot by fixing the underlying issues before a proxy fight.",
+      "category": "case",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-09",
+      "text": "A European company wants to acquire a US competitor. Walk through the key considerations and risks.",
+      "answer": "Key considerations: (1) CFIUS review — does the target operate in sensitive sectors (defense, tech, critical infrastructure)?; (2) Financing — in which currency? FX hedging strategy?; (3) Valuation — different accounting standards (IFRS vs. GAAP) may complicate comps; (4) Tax structure — where will the acquisition vehicle be domiciled? Repatriation strategy?; (5) Integration — cultural differences (European consensus-driven vs. US directive management), time zones; (6) Regulatory — antitrust in both jurisdictions, plus sector-specific; (7) Labor — European works councils may have consultation rights even on US acquisitions. The deal can work but requires more structuring work than domestic M&A.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-10",
+      "text": "A company is deciding between issuing debt or equity to fund an acquisition. How would you advise them?",
+      "answer": "Framework: (1) Current leverage — if already highly levered (>4x Debt/EBITDA), equity is safer; (2) Interest rates — low rates favor debt; (3) Stock valuation — if management believes stock is undervalued, avoid issuing equity (dilutive at low price); (4) Tax — debt interest is tax-deductible, dividends aren't; (5) Credit rating impact — debt issuance may trigger downgrade, increasing future borrowing costs; (6) Flexibility — debt comes with covenants that restrict future actions; (7) Market signaling — equity issuance can signal management thinks stock is overvalued, potentially depressing price. For most acquisition financing, a mix of debt and equity is optimal.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-11",
+      "text": "Analyze whether a company should return capital to shareholders through dividends or share buybacks.",
+      "answer": "Buybacks generally preferred when: (1) Stock is undervalued — buying back below intrinsic value is accretive; (2) Tax efficiency — capital gains taxed lower than dividends in most jurisdictions; (3) Flexibility — buybacks are discretionary, dividends create expectations; (4) Management compensation tied to EPS — buybacks mechanically boost EPS. Dividends preferred when: (1) Shareholders want steady income (retirees, income funds); (2) Company wants to signal consistent profitability; (3) Stock is fully valued — no advantage to repurchasing. In practice, most companies use both — dividends for baseline return, buybacks for surplus cash.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-12",
+      "text": "You're on the board of a company that receives an unsolicited takeover offer at a 30% premium. Walk through the board's fiduciary duties and decision process.",
+      "answer": "Under Revlon, once a company is 'in play,' the board's duty shifts from protecting the corporation to maximizing shareholder value. Board must: (1) Form an independent committee of disinterested directors; (2) Hire independent financial and legal advisors; (3) Evaluate the offer — is it fair from a financial point of view? (3) Consider alternatives — go-shop, white knight, staying independent; (4) Don't just accept the first offer — run a process; (5) Evaluate deal protections — no-shop provisions, breakup fees, matching rights — are they reasonable or preclusive? The board must be able to demonstrate a thorough, well-documented process. Courts give significant deference to well-run board processes (business judgment rule extended).",
+      "category": "case",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-13",
+      "text": "A retail company's same-store sales are flat but total revenue is growing 8%. What's happening and what questions do you ask?",
+      "answer": "Revenue growth without same-store growth means the growth is coming from new stores, not existing ones. Key questions: (1) Are new stores cannibalizing existing stores? Check sales at existing stores near new locations; (2) What's the payback period on new store investment? (3) Are new stores in different geographies/demographics? (4) What's happening with e-commerce — is online growth masking physical store decline? (5) What's the store maturation curve — do stores ramp up over 2-3 years? (6) Eventually, new store growth plateaus — what's the plan then? This pattern (unit growth masking weak comps) is a classic retail warning sign.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-14",
+      "text": "Build a simple revenue model for a subscription business. Given: 100,000 subscribers, $50/month ARPU, 5% monthly churn, 10,000 new adds/month. What's revenue in month 12?",
+      "answer": "Month 0: 100,000 subs × $50 = $5M MRR. Monthly retention = 95%. Each month: End Subscribers = Prior Month × 0.95 + 10,000. Month 1: 105,000. Month 2: 109,750. ... Month 12: Using the formula: S_t = S_0 × r^t + New × (1 - r^t)/(1 - r), where r = 0.95. S_12 = 100,000 × 0.95^12 + 10,000 × (1-0.95^12)/0.05 = 54,036 + 91,988 ≈ 146,024 subscribers. Monthly revenue = $7.3M. Annual run-rate = $87.7M. Key insight: churn is the silent killer — even 5% monthly churn means you lose 46% of your starting base annually. Reducing churn from 5% to 4% would significantly change the outcome.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-15",
+      "text": "A company has 30% gross margins while competitors average 45%. What could explain the difference and how would you investigate?",
+      "answer": "Possible explanations: (1) Different business model — maybe they're a low-cost provider strategy; (2) Product mix — selling more low-margin products; (3) Purchasing scale — smaller, can't negotiate volume discounts; (4) Manufacturing efficiency — older plants, more labor, less automation; (5) Pricing power — weaker brand, can't charge premium; (6) Revenue recognition — different accounting policies. Investigation approach: (1) Decompose COGS — materials, labor, overhead; (2) Compare product-level margins; (3) Benchmark input costs against industry data; (4) Assess pricing — mystery shop competitors. If the gap is structural (scale disadvantage), it's a strategic issue. If operational (plant inefficiency), it's fixable.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-16",
+      "text": "Design a strategic review process for a company with an underperforming division. What are the options and how do you evaluate them?",
+      "answer": "Options: (1) Fix it — operational turnaround, new management, restructuring; (2) Sell it — full divestiture to strategic or financial buyer; (3) Spin it — tax-free separation to shareholders; (4) Joint venture — partner with someone who can add value; (5) Wind down — if no value can be realized. Evaluation framework: For each option, assess: (a) Value — what proceeds/value is created? (b) Timing — how long to execute? (c) Certainty — what's the probability of success? (d) Complexity — tax, regulatory, employee issues. NPV of each option = Probability × Value - Costs. Typically, a sale to a strategic buyer maximizes value (synergies + control premium) but a spin-off may be better if the division needs independence to thrive. Present to board with clear recommendation and supporting analysis.",
+      "category": "case",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-17",
+      "text": "A SaaS company's customer acquisition cost (CAC) has doubled in the past year. Revenue growth remains strong. Is this a problem?",
+      "answer": "Rising CAC can indicate: (1) Market saturation — harder to find new customers; (2) Competitive pressure — more players bidding for the same keywords/audiences; (3) Channel mix shift — moving to more expensive channels; (4) Targeting — going after harder-to-reach segments. Whether it's a problem depends on LTV/CAC: if LTV/CAC is still >3x, the business model works, just with lower margins. Key questions: (1) Has churn changed? If LTV also declined, it's a double-whammy; (2) Are payback periods still acceptable (<18 months)?; (3) Can efficiency be improved?; (4) What's driving the increase? The combination of strong revenue growth + rising CAC suggests the company is buying growth — investors will want to see the CAC trend stabilize or reverse.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-18",
+      "text": "You find a company trading at 5x EBITDA while peers trade at 10x. What explains the discount, and would you invest?",
+      "answer": "A 50% discount demands investigation. Possible explanations: (1) Growth — peer growing 15%, this company flat/declining; (2) Leverage — significantly higher debt, making equity riskier; (3) Corporate governance — family-controlled, minority shareholder rights limited; (4) Liquidity — micro-cap with thin trading; (5) Structural issue — pending litigation, regulatory risk, customer concentration; (6) Industry headwinds — legacy tech in a disrupted industry; (7) Value trap — looks cheap because it deserves to be cheap. Before investing: Verify there's a catalyst to close the gap within a reasonable timeframe. Cheap alone isn't enough — cheap + catalyst is the formula.",
+      "category": "case",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-19",
+      "text": "You're advising a family-owned business ($50M revenue) considering selling for the first time. The founder is emotionally attached and the three children disagree about selling. How do you manage the process?",
+      "answer": "This is as much a family counseling exercise as a financial advisory. Approach: (1) Individual meetings — understand each family member's goals, concerns, and vision; (2) Education — walk through what a sale process actually looks like, timeline, confidentiality, staff communication; (3) Financial clarity — build a detailed financial model showing what each stakeholder receives after tax under different scenarios; (4) Explore alternatives — partial sale (majority or minority), ESOP, management buyout — full exit isn't the only path; (5) Build consensus — find common ground (e.g., legacy preservation, employee protection) that can shape deal terms; (6) Bring in family business psychologist if needed. The process will take longer than a typical sell-side — budget 12 months minimum.",
+      "category": "case",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "case-20",
+      "text": "A company has an ROIC of 8% and a WACC of 10%. It's considering a major expansion that would increase revenue 50% at the same ROIC. Is this a good idea?",
+      "answer": "No — this destroys value. When ROIC < WACC, growth destroys shareholder value because each dollar invested earns less than what the capital costs. The company is essentially borrowing at 10% to invest at 8% — losing 2% on every dollar. The expansion would accelerate value destruction. The company should first focus on improving returns: raise prices, cut costs, improve asset turnover — whatever brings ROIC above WACC. Only then should it pursue growth. This is a fundamental principle of corporate finance: Growth only creates value when ROIC exceeds the cost of capital. Many companies have destroyed shareholder value by pursuing growth for growth's sake.",
+      "category": "case",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-01",
+      "text": "How many golf balls can fit in a school bus?",
+      "answer": "School bus: ~8 ft wide × 6 ft tall × 30 ft long = 1,440 cubic feet ≈ 2.5M cubic inches. Golf ball: ~1.7 inch diameter → volume ≈ 2.5 cubic inches. Simple division: 2.5M / 2.5 = 1M balls. But spheres don't pack perfectly — random packing efficiency ~64%, so ~640,000 balls. Adjust for seats, driver area, engine compartment — maybe 500,000-600,000. The interviewer cares about your approach (structured estimation, checking assumptions, adjusting for real-world factors) more than the exact number.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-02",
+      "text": "How many barbers are there in New York City?",
+      "answer": "NYC population ~8.5M. Assume 50% male = 4.25M. Average haircut frequency: every 4 weeks = 13 per year. Total male haircuts/year = ~55M. Add women (less frequent, maybe 6 per year): 4.25M × 6 = 25M. Total = 80M haircuts/year. Barber capacity: 8 hours/day × 5 days/week × 50 weeks = 2,000 hours/year. 30 min per haircut = 4,000 haircuts/year/barber. 80M / 4,000 ≈ 20,000 barbers. Add barbers serving women, suburban commuters, etc. — probably 25,000-30,000 total.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-03",
+      "text": "You have a 3-gallon jug and a 5-gallon jug. How do you measure exactly 4 gallons?",
+      "answer": "Step 1: Fill the 5-gallon jug. Step 2: Pour from 5-gal into 3-gal until 3-gal is full. 5-gal now has 2 gallons. Step 3: Empty the 3-gal jug. Step 4: Pour the remaining 2 gallons from 5-gal into 3-gal. 3-gal now has 2 gallons (1 gallon of empty space). Step 5: Fill the 5-gal jug completely. Step 6: Pour from 5-gal into 3-gal until 3-gal is full (takes 1 gallon). 5-gal now has exactly 4 gallons. Alternative: Fill 3-gal, pour into 5-gal, fill 3-gal again, pour into 5-gal (leaves 1 gallon in 3-gal), empty 5-gal, pour the 1 gallon in, fill 3-gal, pour in — 4 gallons in 5-gal.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-04",
+      "text": "Estimate the market size for cardboard boxes in the United States.",
+      "answer": "Demand-side approach: US population 330M, ~130M households. Each household receives ~2 packages/month from e-commerce = ~3B boxes/year for B2C. Add B2B: Businesses ship ~4x more = ~12B boxes. Total ~15B boxes/year. At average $1.50 per box = $22.5B market. Supply-side check: US corrugated production ~35M tons/year. Average box weight ~0.5 lbs → 70B boxes capacity suggesting some overcapacity. The market is roughly $20-30B, dominated by International Paper, WestRock, and Packaging Corp. Key trend: e-commerce driving growth, sustainability pushing toward lighter packaging.",
+      "category": "brainteaser",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-05",
+      "text": "If you look at a clock at a random time, what's the probability that the minute hand and hour hand are within 5 minutes of each other?",
+      "answer": "The minute and hour hands overlap 22 times in 12 hours (11 times per 12 hours actually — they overlap at ~12:00, 1:05, 2:10, 3:16, 4:21, 5:27, 6:32, 7:38, 8:43, 9:49, 10:54). Within 5 minutes of each overlapping position, they're 'close together.' Each overlap lasts about 10 minutes (5 min on each side). 22 overlaps × 10 min = 220 min. In 12 hours (720 min), probability = 220/720 ≈ 30.6%.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-06",
+      "text": "How many windows are there in Manhattan?",
+      "answer": "Manhattan: ~50,000 buildings (residential + commercial). Residential: ~40,000 buildings, avg 20 units, avg 8 windows/unit = 6.4M windows. Office/commercial: ~10,000 buildings, avg 20 floors, avg 50 windows/floor = 10M windows. Total ~16.4M windows. Add retail storefronts, schools, hospitals, etc. — round to ~18-20M windows. Cross-check: Manhattan ~1.6M residents, avg residence has 8 windows = ~13M residential windows, consistent. Key insight: the interviewer wants to see structured thinking, not perfect accuracy.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-07",
+      "text": "You have 12 identical-looking coins. One is counterfeit and weighs slightly different (heavier or lighter — you don't know which). Using a balance scale only 3 times, how do you find the counterfeit?",
+      "answer": "This is a classic. First weighing: 4 vs 4 coins. If equal, the counterfeit is in the remaining 4 — proceed with those 4 using 2 weighings (standard 4-coin puzzle with a known-good coin). If unequal, the counterfeit is among the 8 weighed. Note which side was heavier. Second weighing: Take 3 from heavy side, 3 from light side — swap 2 of them — and replace 2 with known-good coins. Based on the result (balance tips same way, flips, or balances), you can identify the counterfeit among 3 coins and know whether it's heavy or light. Third weighing: Compare any 2 of the remaining 3. If equal, the third is counterfeit. If unequal, the direction tells you which one (accounting for heavy/light knowledge).",
+      "category": "brainteaser",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-08",
+      "text": "Why are manhole covers round?",
+      "answer": "Multiple reasons: (1) A round cover can't fall through its own opening — a square cover can if rotated diagonally; (2) Round covers are easier to manufacture — no corners to align; (3) Round covers are easier to move — they can be rolled; (4) The manhole itself is round because it's the most efficient shape to resist earth pressure; (5) A round cover doesn't need to be rotated to a specific position to fit. The safety reason (can't fall through) is the most important. Interviewers want to see multiple angles of thinking.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-09",
+      "text": "How would you estimate the number of gas stations in the United States?",
+      "answer": "US population 330M, ~270M registered vehicles. Average fill-up: once per week. Gas stations need a minimum volume to be viable — maybe 1,000 customers/week. 270M fill-ups/week / 1,000 customers/station = 270,000 stations. Reality check: US actually has ~145,000 gas stations (implies 1,860 customers/station/week). Interesting insight: the number has declined from ~200,000 in the 1990s due to consolidation and larger stations. My overestimate missed that many stations serve 2,000+ customers weekly. This demonstrates the value of reality-checking assumptions.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-10",
+      "text": "You're in a room with 3 light switches, each controlling one of 3 light bulbs in another room. You can only go to the other room once. How do you determine which switch controls which bulb?",
+      "answer": "Turn on Switch 1 and leave it on for 5 minutes. Then turn off Switch 1 and turn on Switch 2. Leave Switch 3 off. Go to the other room. The bulb that is ON is controlled by Switch 2. Touch the two OFF bulbs — the one that is WARM was controlled by Switch 1 (it was on long enough to heat up). The cold OFF bulb is Switch 3. Key insight: using temperature as a second dimension of information. This is the kind of creative thinking banking interviews test.",
+      "category": "brainteaser",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-11",
+      "text": "What is the angle between the hour and minute hands at 3:15?",
+      "answer": "Common wrong answer: 0 degrees (they look aligned at 3:15). Actually: At 3:15, the minute hand is exactly at 90 degrees (15 minutes = 90°). The hour hand has moved from 3 toward 4 — in 15 minutes, it moves 1/4 of the way between 3 and 4. The hour hand moves 0.5° per minute, so in 15 minutes it moves 7.5° past the 3. The 3 is at 90°, so the hour hand is at 97.5°. The minute hand is at 90°. Difference = 7.5°. This question tests whether candidates think precisely or make assumptions. In banking, precision matters.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-12",
+      "text": "Estimate the annual revenue of all pizza restaurants in Chicago.",
+      "answer": "Chicago population: ~2.7M (city), ~9.5M metro. Pizza consumption: Americans eat ~46 slices/person/year on average, Chicagoans probably higher — call it 60 slices. City: 2.7M × 60 slices = 162M slices. At avg $3/slice = $486M just from slices. Add whole pizzas, delivery, appetizers, drinks — roughly 2x = ~$1B city revenue. Metro total: ~$3B. Reality check: Chicago has ~2,000 pizzerias. Average restaurant revenue ~$500K-$1M = $1-2B. Close enough. The key point isn't the exact number — it's demonstrating a logical estimation approach with reasonable assumptions and cross-checks.",
+      "category": "brainteaser",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-13",
+      "text": "If you could invest $1,000 in any stock right now, which one and why?",
+      "answer": "I'd invest in [pick a real stock and know its key metrics]. For example: 'Microsoft. Three reasons: (1) Azure is growing 28% YoY with expanding margins — cloud migration is still in early innings; (2) Copilot AI integration across Office, GitHub, and Azure creates a monetization flywheel that competitors can't easily replicate; (3) 69% gross margins and $70B+ in annual free cash flow provide enormous optionality for capital allocation. At ~30x forward earnings, it's not cheap, but the durability of the moat and AI tailwind justify the premium.' The interviewer cares that you can articulate a clear, data-backed thesis in 60 seconds.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-14",
+      "text": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+      "answer": "The intuitive (wrong) answer is 10 cents — that would make the bat $1.10 and the total $1.20. Correct answer: Let ball = x. Bat = x + $1.00. Total: x + (x + $1.00) = $1.10. 2x + $1.00 = $1.10. 2x = $0.10. x = $0.05. The ball costs 5 cents, the bat costs $1.05. This is the Cognitive Reflection Test — it measures whether you override your intuitive (System 1) response with analytical (System 2) thinking. Banking interviews value this precisely.",
+      "category": "brainteaser",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "brain-15",
+      "text": "How would you calculate the number of aircraft currently in the air over the United States?",
+      "answer": "US commercial flights: ~45,000/day (FAA data). Average flight duration: 2.5 hours. Flights in air at any moment = 45,000 × (2.5/24) ≈ 4,700. Add cargo: ~5,000 flights/day → ~520 in air. Add general aviation (private planes): ~25,000 flights/day, avg 1 hour → ~1,000 in air. Total: ~6,200 aircraft. Varies significantly by time of day — peak is typically 2-5 PM ET. At 3 AM, it's far fewer. For precision, pull FAA Operations Network data. For an interview, demonstrating the structured logic is sufficient.",
+      "category": "brainteaser",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-01",
+      "text": "The Fed just raised interest rates by 50bps. How does this affect M&A activity?",
+      "answer": "Rate hikes impact M&A through multiple channels: (1) Higher financing costs — debt-funded deals become more expensive, reducing PE buyers' ability to pay; (2) Lower valuations — higher discount rates (WACC) reduce DCF values, creating a bid-ask spread between buyer and seller expectations; (3) Sector rotation — financials benefit from higher rates, growth/tech suffers; (4) Strategic buyers less affected since they often use stock or cash. Historically, M&A volumes correlate inversely with rate hiking cycles, with a 6-12 month lag. PE dry powder (~$2.5T currently) partially offsets the rate headwind — committed capital must be deployed.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-02",
+      "text": "Explain the difference between the primary and secondary markets. How does an investment bank participate in each?",
+      "answer": "Primary market: Companies issue NEW securities to raise capital. Investment banks underwrite these offerings — IPO, follow-on equity, bond issuance. Bank buys securities from issuer and resells to investors, earning the underwriting spread (typically 5-7% for IPOs, 0.5-1% for investment grade bonds). Secondary market: Investors trade EXISTING securities among themselves. Banks facilitate through sales & trading — market making, agency execution, proprietary trading (limited post-Volcker). Banks earn bid-ask spreads, commissions, and trading gains. Primary market creates securities; secondary market provides liquidity — both are essential.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-03",
+      "text": "What is a credit default swap and how did it feature in the 2008 financial crisis?",
+      "answer": "A CDS is insurance on a bond or loan. The buyer pays a periodic premium to the seller in exchange for protection against default. If the reference entity defaults, the seller pays the buyer the face value (physical settlement) or the loss amount (cash settlement). In 2008: AIG sold massive amounts of CDS protection on mortgage-backed securities without adequate reserves. When MBS values collapsed, AIG faced ~$100B in collateral calls it couldn't meet. The government bailed out AIG because its failure would have triggered cascading losses at every major financial institution holding CDS contracts with AIG — the classic systemic risk scenario. Key lesson: CDS concentrated rather than dispersed risk because one major seller (AIG) dominated the market.",
+      "category": "industry",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-04",
+      "text": "Walk me through a recent M&A deal that interested you and why.",
+      "answer": "Pick a real, recent deal and know: buyer, target, price, premium, strategic rationale, financing, and at least one interesting complexity. For example: 'Microsoft's acquisition of Activision Blizzard for $69B — the largest tech acquisition ever. Three things interested me: (1) The strategic rationale — combining Activision's content with Microsoft's gaming platform and cloud infrastructure to dominate the metaverse; (2) The 18-month regulatory battle — CMA blocking then approving, FTC losing in court, demonstrating how antitrust has evolved for Big Tech; (3) The financing — all-cash deal using Microsoft's $100B+ cash reserves, showing the power of balance sheet strength. The deal closed at a ~45% premium, implying Microsoft saw significant value others didn't.' Preparation: always have 2-3 recent deals you can discuss in depth.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-05",
+      "text": "What is quantitative easing and how does it affect asset prices?",
+      "answer": "QE is when a central bank creates money to purchase government bonds and other securities from the market. This: (1) Increases money supply, lowering interest rates across the yield curve; (2) Forces investors out the risk curve — when bonds yield near zero, investors seek returns in equities, real estate, credit; (3) Signals the central bank will maintain accommodative policy for an extended period. Asset price effects: Lower discount rates increase the present value of future cash flows (stocks go up); lower borrowing costs support higher leverage (real estate goes up); spread compression benefits risk assets. The unwinding of QE (quantitative tightening) has the opposite effect.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-06",
+      "text": "Explain how a private equity fund is structured. What are management fees, carried interest, and hurdle rates?",
+      "answer": "PE fund is typically a 10-year limited partnership. LPs (pension funds, endowments) commit capital; GP (PE firm) manages investments. Economics: Management fee: typically 1.5-2% of committed capital (investment period) or net invested capital (post-investment). Carried interest (carry): typically 20% of profits above the hurdle rate. Hurdle rate: typically 8% preferred return — LPs get their money back plus 8% IRR before GP receives carry. Waterfall: European-style (all capital returned + preferred return before carry) is more LP-friendly; American-style (deal-by-deal) favors GP. Example: $1B fund, 2% fee = $20M/year. If fund returns $2B on $1B invested: gain = $1B. LP gets $1B back + 8% preferred = ~$2.16B. Remaining $840M: 80% LP ($672M), 20% GP ($168M carry).",
+      "category": "industry",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-07",
+      "text": "What is an inverted yield curve and why does it predict recessions?",
+      "answer": "An inverted yield curve occurs when short-term rates exceed long-term rates (e.g., 2-year Treasury yields > 10-year). Normally, long-term rates are higher (term premium). Inversion signals market expectation of future rate cuts (economic slowdown). Why it predicts recessions: (1) Banks borrow short, lend long — inversion compresses net interest margins, reducing lending; (2) It reflects market pessimism about growth; (3) It tightens financial conditions broadly. Track record: every US recession since 1950 has been preceded by yield curve inversion (12-18 month lead). However, it's a predictor, not a cause. The current inversion (since mid-2022) has persisted unusually long without recession, leading to debate about whether 'this time is different.'",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-08",
+      "text": "What is the difference between investment grade and high yield bonds?",
+      "answer": "Investment grade (IG): rated BBB-/Baa3 or higher. Lower default risk (<1% historically). Issued by financially strong companies. Typical spread: 100-200bps over Treasuries. Buyer base: insurance companies, pension funds, banks. High yield (HY): rated BB+/Ba1 or lower. Higher default risk (3-5% historical average). Issued by leveraged companies, often to fund acquisitions or LBOs. Typical spread: 300-600bps+. Buyer base: dedicated HY funds, hedge funds, some insurance companies. Key distinction: IG bonds are bought primarily for income and capital preservation; HY bonds are total return instruments where credit analysis determines performance. Many institutional investors are restricted to IG-only.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-09",
+      "text": "Walk me through the IPO process from issuer mandate to first day of trading.",
+      "answer": "Timeline (~6-9 months): (1) Bank selection (beauty contest) — issuer picks lead underwriters based on sector expertise, distribution, analyst quality. (2) Organizational meeting — kickoff, timeline, due diligence plan. (3) Due diligence + drafting — S-1 registration statement prepared, financials audited, business section written. (4) SEC review — confidential filing (JOBS Act allows this), SEC comments, amendments. (5) Roadshow prep — management presentation, investor targeting. (6) Roadshow — 1-2 weeks of meetings with institutional investors. (7) Bookbuilding — indications of interest at various price ranges, demand curve. (8) Pricing — night before, set final price based on demand (oversubscribed → price above range). (9) Allocation — shares distributed to investors. (10) First day of trading — stabilization agent (lead bank) supports price if needed.",
+      "category": "industry",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-10",
+      "text": "What is LIBOR/SOFR and why did the industry transition away from LIBOR?",
+      "answer": "LIBOR (London Interbank Offered Rate) was the primary global benchmark for short-term interest rates, underpinning ~$350T in contracts. But it was based on bank estimates of borrowing rates, not actual transactions. The 2012 LIBOR scandal revealed systematic manipulation by banks for profit. Regulators mandated transition to SOFR (Secured Overnight Financing Rate) in the US. SOFR is based on actual overnight repo transactions — $1T+ daily volume, virtually impossible to manipulate. Key difference: LIBOR was forward-looking (1M, 3M, 6M) and included bank credit risk; SOFR is backward-looking (overnight) and risk-free (secured by Treasuries). The transition was completed in mid-2023. CREDIT SPREAD ADJUSTMENTS were added to SOFR to account for the credit component LIBOR included.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-11",
+      "text": "What do investment bankers actually do? Describe the day-to-day of an analyst.",
+      "answer": "Analyst day: 70% pitch/marketing materials (CIMs, management presentations, pitch books), 20% financial modeling (DCF, LBO, accretion/dilution, comps), 10% administrative. Typical day: arrive 8:30am, work on VP's comments on a pitch deck until noon, revise model assumptions after client call, update comps after earnings releases, build new slides for MD's meeting tomorrow, order dinner at 7pm, continue working until 11pm-2am depending on deal flow. Live deals are more intense — constant fire drills, buyer/seller calls, data room management. The job is about: (1) attention to detail (no errors in client-facing work); (2) stamina; (3) learning to think like an investor. After 2 years, analysts typically exit to PE, hedge funds, or corporate development.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-12",
+      "text": "Explain the role of a market maker and how they earn the bid-ask spread.",
+      "answer": "A market maker provides continuous two-sided quotes — they stand ready to buy at the bid and sell at the ask. The spread compensates them for: (1) Inventory risk — holding securities that may decline in value; (2) Adverse selection — the risk that the counterparty knows more about the security's true value; (3) Operating costs — technology, compliance, capital requirements. Example: Market maker quotes a stock $100.00 bid / $100.05 ask. If they buy at bid and sell at ask, they earn $0.05/share. But if news breaks while they hold inventory, they could lose far more than the spread. Successful market making requires managing inventory risk and being smarter/faster than informed traders while providing liquidity to uninformed flow.",
+      "category": "industry",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-13",
+      "text": "What sectors does our bank's M&A group specialize in? Name a recent deal we advised on.",
+      "answer": "For Goldman Sachs, their M&A group dominates in FIG (Financial Institutions) and TMT sectors. A standout recent deal was advising Microsoft on its $68.7 billion acquisition of Activision Blizzard — one of the largest tech acquisitions ever. The complexity of navigating global regulatory approval across 16 jurisdictions demonstrated their cross-border execution capability. Goldman also led Capital One's $35.3 billion acquisition of Discover Financial Services in 2024, further cementing their FIG leadership. For JPMorgan, their strength is in healthcare and industrials — they advised AbbVie on its $8.7 billion acquisition of Cerevel Therapeutics, showcasing life sciences M&A depth. Morgan Stanley excels in technology and consumer retail, having led Amazon's $8.45 billion acquisition of MGM Studios. The key to this question is demonstrating that you've done firm-specific research and can speak intelligently about actual transactions rather than generic praise.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-14",
+      "text": "How do you think AI will change investment banking over the next 5-10 years?",
+      "answer": "AI will reshape banking in phases: (1) Short-term (1-3 years): Automate the grunt work — pitch book formatting, comps updating, data extraction from filings. Analysts spend less time formatting, more time thinking. (2) Medium-term (3-7 years): AI-assisted analysis — models built from natural language descriptions, precedent transaction databases auto-populated, valuation ranges suggested with confidence intervals. Junior banker productivity increases 3-5x. (3) Long-term (7-10 years): The advisory role evolves — AI handles analysis, bankers spend more time on relationship management, strategic thinking, and judgment. The headcount model changes — fewer analysts, more senior thinkers. But the core of banking — trusted human advice on complex, high-stakes decisions — is unlikely to be fully automated. Deals are ultimately about relationships and judgment.",
+      "category": "industry",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-15",
+      "text": "What is the Volcker Rule and how did it change banking?",
+      "answer": "Part of the Dodd-Frank Act (2010), the Volcker Rule prohibits banks from engaging in proprietary trading (trading for their own profit unrelated to customer needs) and limits their investments in hedge funds and private equity funds to 3% of Tier 1 capital. Impact: Banks spun off or closed proprietary trading desks. Market-making activities remain permitted but subject to enhanced compliance requirements. Revenue shifted from trading gains to customer facilitation fees. Critics argue it reduced market liquidity; supporters say it made the banking system safer by separating government-insured deposits from speculative trading. The rule was loosened somewhat in 2019-2020, easing compliance burdens on smaller banks.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-16",
+      "text": "Describe the role of each major group within an investment bank (IBD, S&T, Research, AM, etc.)",
+      "answer": "IBD (Investment Banking): Advises on M&A, IPOs, debt/equity issuance. Revenue: advisory fees, underwriting spreads. S&T (Sales & Trading): Makes markets, executes trades, provides liquidity. Revenue: bid-ask spreads, commissions. Research: Publishes analysis on companies/sectors. Revenue: indirect (drives trading commissions, supports IBD). Asset Management: Manages money for institutions/individuals. Revenue: management fees (AUM-based). Key regulatory wall: Research must be independent from IBD (Chinese Wall) — analysts can't be pressured to issue favorable ratings for banking clients. In practice, coordination happens through 'compliance-approved channels.' Understanding these dynamics is important because conflicts regularly arise between groups.",
+      "category": "industry",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-17",
+      "text": "What is EBITDA and why is it widely used in finance? What are its limitations?",
+      "answer": "EBITDA's popularity stems from its convenience as a capital structure-neutral cash flow proxy. But it has significant limitations: (1) Ignores real cash costs — CapEx is real, working capital needs are real, and for many companies CapEx exceeds D&A (growth requires investment above maintenance); (2) Ignores stock-based compensation — a real expense for shareholders; (3) Can be manipulated — 'adjusted EBITDA' often excludes legitimate operating expenses. Warren Buffett: 'Does management think the tooth fairy pays for capital expenditures?' EBITDA is useful for comparing operating efficiency across companies, but it should never be the sole basis for valuation. Free cash flow (EBITDA - CapEx - ΔNWC - Taxes) provides a more honest picture.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-18",
+      "text": "How does a bulge bracket bank differ from an elite boutique? Which is better for an analyst?",
+      "answer": "Bulge bracket (Goldman, JPM, Morgan Stanley): Global platform, every product (M&A, ECM, DCM, LevFin), massive deal flow. Analysts see volume and diversity but may be small cogs. Elite boutique (Evercore, Centerview, Lazard, Moelis): Pure M&A/restructuring advisory, no conflicts from balance sheet/lending. Analysts get more responsibility earlier and deeper deal experience on fewer, larger transactions. For career: Bulge bracket provides brand recognition and broad network; elite boutiques often place better into top PE funds because analysts have more substantive deal experience. Compensation is similar. The choice depends on: do you want breadth (BB) or depth (EB)?",
+      "category": "industry",
+      "difficulty": "VP",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-19",
+      "text": "What's happening in the markets right now? Give me your view on where we are in the cycle.",
+      "answer": "As of mid-2026, the S&P 500 is up approximately 8% YTD, driven primarily by technology and AI-related sectors. The 10-year Treasury yield sits around 4.2%, down from its 5.0% peak in late 2023. The Fed has begun cutting rates — the federal funds rate is now in the 4.25-4.50% range after the first cuts in late 2024, with markets pricing in 2-3 additional cuts this year. Core PCE inflation has moderated to around 2.6%, approaching the Fed's 2% target but not quite there. We appear to be in mid-to-late cycle: unemployment remains historically low at 3.8%, corporate earnings are growing but decelerating, and credit spreads have widened modestly from their tights. For M&A, the rate cutting cycle is bullish — lower financing costs, improved CEO confidence, and narrowing bid-ask spreads between buyers and sellers should drive increased deal activity in the back half of 2026, particularly in technology, healthcare, and energy transition sectors. The biggest risk to watch is whether inflation re-accelerates, which would force the Fed to pause its cutting cycle and potentially derail the M&A recovery.",
+      "category": "industry",
+      "difficulty": "Analyst",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "ind-20",
+      "text": "A client in the renewable energy sector asks about available tax incentives for a new solar project. What do you tell them?",
+      "answer": "Under the Inflation Reduction Act (2022), solar projects qualify for: (1) Investment Tax Credit (ITC): 30% of qualified project costs if prevailing wage and apprenticeship requirements are met (base 6% otherwise). (2) Production Tax Credit (PTC): $0.0275/kWh (adjusted) for 10 years — typically better for utility-scale projects. (3) Bonus credits: +10% for domestic content, +10% for energy community location, +10% for low-income (ITC) — up to 50-60% total credit. (4) Transferability: developers can sell tax credits to third parties for cash — revolutionary for project finance because it monetizes credits immediately rather than needing tax equity partnerships. The IRA fundamentally changed the economics of renewable project finance. Your client should model both ITC and PTC scenarios and evaluate bonus credit eligibility.",
+      "category": "industry",
+      "difficulty": "Associate",
+      "source": "finance-open-ended"
+    },
+    {
+      "id": "qd-lbo-01",
+      "text": "What does LBO stand for?",
+      "answer": "Leveraged Buyout — LBO = Leveraged Buyout. A PE firm uses significant debt (leverage) to acquire a company.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-02",
+      "text": "What is the primary source of returns in an LBO?",
+      "answer": "EBITDA growth + debt paydown + multiple expansion — LBO returns come from three levers: EBITDA growth, debt paydown (each dollar of debt repaid = equity), and multiple expansion (exit > entry).",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-03",
+      "text": "What is the typical holding period for a PE investment?",
+      "answer": "3-7 years — PE firms typically hold portfolio companies for 3-7 years before exiting via sale, IPO, or dividend recap.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-04",
+      "text": "What debt/EBITDA multiple is typical for an LBO?",
+      "answer": "4-7x — 4-7x Debt/EBITDA is typical for LBOs, though this varies by industry, size, and credit conditions.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-05",
+      "text": "What IRR do PE firms typically target?",
+      "answer": "20-25% — PE firms typically target 20-25%+ gross IRR. After fees and carry, LPs receive 12-15% net.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-06",
+      "text": "What is MOIC?",
+      "answer": "Multiple on Invested Capital — MOIC = Multiple on Invested Capital. A 2.5x MOIC means the investor got back 2.5x their original investment.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-07",
+      "text": "Which debt tranche typically has the highest interest rate?",
+      "answer": "Subordinated / mezzanine — Subordinated/mezzanine debt has the highest rate (10-15%+) because it's the last to be repaid in bankruptcy — highest risk.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-08",
+      "text": "What is a 'dividend recapitalization'?",
+      "answer": "Taking on additional debt to pay a dividend to shareholders — A dividend recap is when a PE-owned company borrows more money to pay a dividend to the PE sponsor — returning capital without selling.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-09",
+      "text": "What happens to the three financial statements in an LBO?",
+      "answer": "Assets increase by goodwill, liabilities increase by debt, interest expense increases — Post-LBO: Balance sheet — assets increase (goodwill from PPA), liabilities increase (debt). Income statement — interest expense increases. Cash flow — debt service becomes a major use of cash.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-lbo-10",
+      "text": "What makes a good LBO candidate?",
+      "answer": "Stable cash flows, low CapEx, strong market position, undermanaged — Ideal LBO candidate: stable/predictable cash flows to service debt, low CapEx needs, strong competitive position, and operational improvement potential.",
+      "category": "Private Equity",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-01",
+      "text": "Which valuation method is considered 'intrinsic' rather than 'relative'?",
+      "answer": "Discounted Cash Flow (DCF) — DCF values a company based on its own projected cash flows — it's intrinsic, not dependent on how the market prices peers.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-02",
+      "text": "What discount rate is used in a DCF for unlevered free cash flows?",
+      "answer": "WACC — WACC (Weighted Average Cost of Capital) is the correct rate for unlevered FCF because those cash flows are available to all capital providers.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-03",
+      "text": "What is the terminal value in a DCF typically based on?",
+      "answer": "Gordon Growth Model or Exit Multiple Method — Terminal value is typically calculated via Gordon Growth Model (perpetuity) or Exit Multiple (apply EV/EBITDA to final year).",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-04",
+      "text": "If Company A trades at 15x P/E and Company B at 8x P/E, what might explain the difference?",
+      "answer": "Company A likely has higher growth, better margins, or lower risk — Higher P/E typically reflects higher expected growth, higher margins, lower leverage, or lower perceived risk.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-05",
+      "text": "What EV/EBITDA multiple range is typical for a mature industrial company?",
+      "answer": "6-10x — Mature industrials typically trade at 6-10x EV/EBITDA. High-growth tech can be 15-30x+.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-06",
+      "text": "When would you use a sum-of-the-parts (SOTP) valuation?",
+      "answer": "For conglomerates with distinct business units — SOTP values each business segment separately with appropriate comps, then sums them. Best for diversified companies.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-07",
+      "text": "What is the formula for Enterprise Value?",
+      "answer": "Market Cap + Debt + Preferred + Minority Interest - Cash — EV = Equity Value + Total Debt + Preferred Stock + Minority Interest - Cash & Equivalents.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-08",
+      "text": "A company has $100M EBITDA, $300M Debt, $50M Cash, and trades at 8x EBITDA. What is its equity value?",
+      "answer": "$550M — EV = 8 × $100M = $800M. Equity = EV - Debt + Cash = $800M - $300M + $50M = $550M.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-09",
+      "text": "Which would typically show the HIGHEST valuation?",
+      "answer": "Precedent transactions — Precedent transactions include control premium + synergies, typically 20-30% above trading comps.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-10",
+      "text": "What is the most common criticism of DCF valuation?",
+      "answer": "Terminal value often represents 60-80% of total value, making it highly sensitive to assumptions — The terminal value dominates DCF results. Small changes in perpetuity growth rate or WACC can swing valuation by 30%+.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-11",
+      "text": "What is a 'football field' chart used for in valuation?",
+      "answer": "Displaying valuation ranges from multiple methodologies side-by-side — A football field shows valuation ranges from DCF, comps, precedent transactions, and LBO in a single visual.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-12",
+      "text": "What does 'trading at a premium' mean?",
+      "answer": "Higher multiple than peers or the market — Trading at a premium means the company's valuation multiple is higher than peers — the market values each dollar of earnings more.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-13",
+      "text": "Which multiple is most commonly used for capital-intensive industries?",
+      "answer": "EV/EBITDA — EV/EBITDA is preferred for capital-intensive industries because it's capital-structure neutral and removes D&A differences.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-14",
+      "text": "What's the difference between levered and unlevered beta?",
+      "answer": "Unlevered beta removes the effect of debt; levered beta includes financial risk from leverage — Unlevered beta (asset beta) isolates business risk. Levered beta reflects both business risk + financial risk from debt.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-val-15",
+      "text": "A strategic buyer offers 12x EBITDA. A PE buyer offers 10x. Why would shareholders choose the PE?",
+      "answer": "PE can close faster, has fewer regulatory risks, and offers deal certainty — Deal certainty matters. Strategic buyers face antitrust risk, longer timelines. PE offers certainty and speed.",
+      "category": "Valuation",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-01",
+      "text": "What are the three main divisions of an investment bank?",
+      "answer": "IBD, Sales & Trading, Research — The three core divisions are Investment Banking (M&A, capital raising), Sales & Trading (market making), and Research (company/sector analysis).",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-02",
+      "text": "What is a 'Chinese Wall' in investment banking?",
+      "answer": "Information barrier between IBD and Research to prevent conflicts of interest — Chinese Walls are information barriers preventing inside information from flowing between banking and trading/research divisions.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-03",
+      "text": "What is the typical fee structure for an M&A advisory engagement?",
+      "answer": "Lehman formula: % of transaction value, typically 1-2% but declining with deal size — M&A fees follow the Lehman formula — percentage of deal value, decreasing as deal size increases. Large deals may only pay 0.5-1%.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-04",
+      "text": "What does 'bookbuilding' mean in an IPO context?",
+      "answer": "The process of gathering investor demand to determine the offering price — Bookbuilding is when underwriters collect indications of interest from institutional investors — at what price and quantity they'd buy.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-05",
+      "text": "What is a 'roadshow' in an IPO?",
+      "answer": "Management presentations to potential investors across financial centers — The roadshow is 1-2 weeks of management meetings with institutional investors in major financial hubs to generate interest in the IPO.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-06",
+      "text": "What is the difference between a 'bought deal' and 'best efforts' underwriting?",
+      "answer": "Bought deal: bank buys entire issue and resells (takes risk). Best efforts: bank tries to sell but doesn't guarantee — In a bought deal, the bank commits to buy the entire offering and bears the risk of resale. Best efforts means the bank tries its best without guarantee.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-07",
+      "text": "What is a fairness opinion?",
+      "answer": "A formal letter from an investment bank stating that a transaction is fair from a financial point of view — A fairness opinion is a formal document from an independent advisor stating a transaction price is fair. Required in many public company deals.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-08",
+      "text": "What hours does a typical investment banking analyst work?",
+      "answer": "60-100+ hours/week, especially during live deals — Banking analysts typically work 80-100 hours/week. Days start at 8-9am and often end after midnight. Weekends are common during live deals.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-09",
+      "text": "What is a pitch book?",
+      "answer": "A presentation deck (~50-200 slides) created by bankers to pitch services to potential clients — Pitch books are marketing presentations showing the bank's credentials, market analysis, and strategic ideas to win advisory mandates.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-10",
+      "text": "Why do companies hire investment banks for M&A instead of doing it themselves?",
+      "answer": "Banks provide: buyer/seller networks, valuation expertise, negotiation skills, process management, and credibility — Banks bring buyer networks, valuation expertise, process execution, negotiation experience, and a 'stamp of approval' that matters to boards.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-11",
+      "text": "What is an engagement letter?",
+      "answer": "The contract between a bank and client defining scope, fees, indemnification, and terms — The engagement letter is the legal contract governing the advisory relationship — defines services, fees (retainer + success fee), expense reimbursement, and indemnities.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-12",
+      "text": "What does 'CIM' stand for and what is it?",
+      "answer": "Confidential Information Memorandum — a detailed document describing a company for sale — CIM = Confidential Information Memorandum. It's the key marketing document in a sell-side process, detailing the company's business, financials, and growth story.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-13",
+      "text": "What's the difference between bulge bracket and boutique banks?",
+      "answer": "Bulge bracket: full-service global banks. Elite boutique: focused on M&A/restructuring advisory only — Bulge brackets (Goldman, JPM, MS) offer every product globally. Elite boutiques (Evercore, Centerview, Lazard) focus on high-end M&A advisory.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-14",
+      "text": "What regulatory filing is required for an IPO?",
+      "answer": "S-1 Registration Statement — The S-1 is the initial registration statement filed with the SEC. It includes business description, risk factors, financials, and use of proceeds.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ib-15",
+      "text": "What is 'green shoe' in an IPO?",
+      "answer": "Overallotment option — allows underwriters to sell 15% more shares if demand is strong — The greenshoe (overallotment option) lets underwriters sell up to 15% additional shares at the IPO price, stabilizing the stock in early trading.",
+      "category": "Investment Banking",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-01",
+      "text": "What are the three main financial statements?",
+      "answer": "Income Statement, Balance Sheet, Cash Flow Statement — The three core financial statements are: Income Statement (profitability), Balance Sheet (financial position), and Cash Flow Statement (cash movements).",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-02",
+      "text": "What is the accounting equation?",
+      "answer": "Assets = Liabilities + Shareholders' Equity — Assets = Liabilities + Equity. This must always balance — it's the foundation of double-entry accounting.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-03",
+      "text": "What does depreciation represent?",
+      "answer": "The allocation of an asset's cost over its useful life — Depreciation allocates the cost of a tangible asset over its useful life. It's non-cash — no actual money leaves the company.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-04",
+      "text": "If a company buys $100 of inventory on credit, what happens to the financial statements?",
+      "answer": "Balance sheet: Inventory +$100, Accounts Payable +$100. No income statement impact — Balance sheet expands — inventory (asset) up $100, AP (liability) up $100. No P&L impact until inventory is sold. No cash impact yet.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-05",
+      "text": "What is working capital?",
+      "answer": "Current Assets - Current Liabilities — Working Capital = Current Assets (ex-cash) - Current Liabilities (ex-debt). It measures the operating liquidity tied up in the business.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-06",
+      "text": "What is EBITDA?",
+      "answer": "Earnings Before Interest, Taxes, Depreciation, and Amortization — EBITDA measures operating profitability before capital structure (interest), tax jurisdiction, and non-cash charges (D&A).",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-07",
+      "text": "What's the difference between COGS and SG&A?",
+      "answer": "COGS = direct costs of producing goods. SG&A = selling, general, and administrative overhead — COGS includes direct materials, labor, manufacturing overhead. SG&A covers sales, marketing, management, rent, and other indirect costs.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-08",
+      "text": "What is goodwill on the balance sheet?",
+      "answer": "The excess of purchase price over fair value of net assets acquired in an acquisition — Goodwill = Purchase Price - Fair Value of Identifiable Net Assets. It represents synergies, brand, workforce — value not separable as individual assets.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-09",
+      "text": "What does 'accrual accounting' mean?",
+      "answer": "Recording revenues when earned and expenses when incurred, regardless of cash timing — Accrual accounting matches revenues and expenses to the period they occur, not when cash changes hands. This is required under GAAP/IFRS.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-10",
+      "text": "How does an increase in accounts receivable affect the cash flow statement?",
+      "answer": "Decreases cash flow (cash hasn't been collected yet) — An increase in AR means you've recorded revenue but haven't collected the cash — it's a use of cash in the operating section of the CFS.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-11",
+      "text": "What is the difference between capitalizing and expensing a cost?",
+      "answer": "Capitalize: record as asset, depreciate over time. Expense: hit P&L immediately — Capitalizing puts the cost on the balance sheet as an asset and depreciates over its useful life. Expensing charges it to the P&L immediately.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-12",
+      "text": "What is retained earnings?",
+      "answer": "Cumulative net income that hasn't been paid out as dividends — Retained Earnings = Cumulative Net Income - Dividends Paid. It's the accumulated profits the company has reinvested in the business.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-13",
+      "text": "If depreciation increases by $100, what happens to the three statements (assume 25% tax rate)?",
+      "answer": "IS: Pre-tax income -$100, Net Income -$75. CFS: Operating CF +$25. BS: Assets -$100 (accum. depr.), Retained Earnings -$75 — Depreciation reduces pre-tax income but is added back in CFS. Net effect: Net Income -$75 (after $25 tax savings), CFS +$25 (tax shield benefit).",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-14",
+      "text": "What is the quick ratio?",
+      "answer": "(Cash + AR + Marketable Securities) / Current Liabilities — Quick Ratio (Acid Test) = (Cash + AR + Short-term Investments) / Current Liabilities. It measures ability to meet short-term obligations without selling inventory.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-acct-15",
+      "text": "What does it mean if a company has negative working capital?",
+      "answer": "Current Liabilities > Current Assets — can indicate efficiency (collect cash before paying suppliers) or liquidity problems — Negative NWC can be good (efficient — Dell, Amazon collect cash before paying suppliers) or bad (liquidity crisis). Context matters.",
+      "category": "Accounting",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-01",
+      "text": "What happens to bond prices when interest rates rise?",
+      "answer": "Bond prices fall — Bond prices and yields are inversely related. When rates rise, existing bonds with lower coupons become less valuable — prices fall.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-02",
+      "text": "What is the yield curve?",
+      "answer": "A graph of bond yields across different maturities — The yield curve plots government bond yields from short-term (3-month) to long-term (30-year). Normal = upward sloping (longer = higher yield).",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-03",
+      "text": "What does an inverted yield curve typically predict?",
+      "answer": "Recession (within 12-18 months) — An inverted curve (short rates > long rates) has preceded every US recession since 1950. It signals market expectation of future rate cuts.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-04",
+      "text": "What is the difference between the Fed Funds rate and the discount rate?",
+      "answer": "Fed Funds: rate banks lend to each other overnight. Discount rate: rate Fed directly lends to banks — Fed Funds rate is the market rate for interbank overnight lending. The discount rate is the 'penalty' rate at which the Fed directly lends to banks.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-05",
+      "text": "What is quantitative easing (QE)?",
+      "answer": "The Fed buying long-term securities to lower long-term rates and stimulate the economy — QE is when the central bank purchases government bonds and MBS to inject liquidity, lower long-term rates, and stimulate lending/investment.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-06",
+      "text": "What is the S&P 500?",
+      "answer": "A stock market index tracking 500 large US companies — The S&P 500 is a market-cap weighted index of ~500 large publicly traded US companies. It's the most widely followed US equity benchmark.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-07",
+      "text": "What does 'bull market' and 'bear market' mean?",
+      "answer": "Bull: rising market (20%+ from low). Bear: falling market (20%+ from high) — Bull market = 20%+ rise from recent lows, characterized by optimism. Bear market = 20%+ decline from highs, characterized by pessimism.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-08",
+      "text": "What is LIBOR and why was it replaced by SOFR?",
+      "answer": "LIBOR was a benchmark rate based on bank estimates — replaced by SOFR after a manipulation scandal. SOFR is based on actual repo transactions — LIBOR relied on banks' estimates (easy to manipulate). SOFR is based on $1T+ daily repo transactions — virtually impossible to rig.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-09",
+      "text": "What is the VIX index?",
+      "answer": "The 'fear index' — measures expected S&P 500 volatility based on options prices — VIX = CBOE Volatility Index. It reflects market expectations of 30-day S&P 500 volatility. High VIX = fear/uncertainty. Low VIX = complacency.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-10",
+      "text": "What typically happens to the stock market when the Fed cuts rates?",
+      "answer": "Usually rises (lower rates = lower discount rates = higher valuations), but context matters — panic cuts are bad — Rate cuts generally boost stocks (cheaper borrowing, higher valuations). But if the cut signals panic about an imminent recession, stocks may fall.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-11",
+      "text": "What is a credit default swap (CDS)?",
+      "answer": "Insurance on a bond — buyer pays premium, seller pays if bond defaults — A CDS is credit insurance. The protection buyer pays periodic premiums to the seller, who agrees to compensate if the reference entity defaults.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-12",
+      "text": "What does 'spread' mean in fixed income?",
+      "answer": "The difference in yield between a bond and a risk-free benchmark (usually Treasuries) — Credit spread = bond yield - risk-free rate (same maturity Treasury). Wider spreads = more perceived risk. Investment grade: 100-200bps. High yield: 300-600bps+.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-13",
+      "text": "What's the difference between CPI and PCE inflation?",
+      "answer": "CPI surveys consumers on spending. PCE uses business data on what's actually sold. Fed prefers PCE — CPI (Consumer Price Index) surveys households on what they buy. PCE (Personal Consumption Expenditures) uses business receipts. The Fed targets 2% PCE inflation.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-14",
+      "text": "What is a 'circuit breaker' in stock markets?",
+      "answer": "Automatic trading halt when markets drop sharply (7%, 13%, 20% in a day) — Circuit breakers temporarily halt trading during extreme volatility. Level 1 (-7%): 15-min halt. Level 2 (-13%): 15-min halt. Level 3 (-20%): trading stops for the day.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-mkt-15",
+      "text": "What was the 2008 financial crisis primarily caused by?",
+      "answer": "Subprime mortgage crisis — banks packaged risky mortgages into MBS and CDOs, amplified by excessive leverage and CDS exposure — The 2008 crisis was triggered by the collapse of the US housing bubble, amplified by securitized subprime mortgages, excessive bank leverage, and concentrated CDS risk at AIG.",
+      "category": "Markets",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-01",
+      "text": "What's the difference between a stock purchase and an asset purchase?",
+      "answer": "Stock purchase: buyer acquires the legal entity + all liabilities. Asset purchase: buyer cherry-picks specific assets and liabilities — Stock purchase buys the entire entity including unknown liabilities. Asset purchase lets the buyer select which assets/liabilities to assume.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-02",
+      "text": "What is a 338(h)(10) election?",
+      "answer": "Allows a stock purchase to be treated as an asset purchase for tax purposes — buyer gets step-up in basis — The 338(h)(10) election gives buyers the liability protection of a stock purchase with the tax benefits of an asset purchase — the best of both worlds.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-03",
+      "text": "What is a material adverse change (MAC) clause?",
+      "answer": "Allows buyer to walk away if a significant negative event occurs before closing — A MAC clause protects the buyer if something fundamentally damages the target's business between signing and closing. Courts rarely enforce them — very high bar.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-04",
+      "text": "What's the difference between a forward triangular merger and a reverse triangular merger?",
+      "answer": "Forward: target merges into buyer's subsidiary. Reverse: buyer's subsidiary merges into target (target survives as sub). Reverse preserves target's contracts — Reverse triangular mergers preserve the target's contracts, licenses, and legal entity — which is often important for regulatory or commercial reasons.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-05",
+      "text": "What is a 'go-shop' provision?",
+      "answer": "A clause allowing the seller to actively solicit higher bids for a period after signing — A go-shop lets the seller seek better offers for 30-60 days post-signing. If they find one, they pay a lower breakup fee. It helps boards satisfy fiduciary duties.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-06",
+      "text": "What is a 'no-shop' provision?",
+      "answer": "Prevents the seller from actively soliciting other bids after signing — but usually includes a 'fiduciary out' — No-shop restricts the seller from seeking other offers. However, boards must still respond to unsolicited superior proposals (the 'fiduciary out').",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-07",
+      "text": "What is a reverse breakup fee?",
+      "answer": "Fee BUYER pays to SELLER if the deal fails due to buyer's issues (e.g., can't get financing or antitrust approval) — A reverse breakup fee compensates the seller if the buyer fails to close. Common when there's antitrust or financing risk. Typically 3-6% of deal value.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-08",
+      "text": "What is the Hart-Scott-Rodino (HSR) Act?",
+      "answer": "Requires parties to large M&A deals to file with FTC/DOJ and observe a waiting period before closing — HSR requires pre-merger notification for deals above certain size thresholds (~$119M in 2024). The waiting period allows regulators to review for antitrust concerns.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-09",
+      "text": "What is a tender offer?",
+      "answer": "A public offer to buy shares directly from shareholders at a premium, bypassing management/board — A tender offer goes directly to shareholders offering to buy their shares at a premium. It can be hostile — the buyer doesn't need board approval to approach shareholders.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-10",
+      "text": "What is accretion/dilution analysis?",
+      "answer": "Analysis of whether an M&A deal increases (accretive) or decreases (dilutive) the acquirer's EPS — Accretion/dilution compares pro forma EPS to standalone EPS. Accretive = EPS ↑. Dilutive = EPS ↓. Driven by P/E differences, financing costs, and synergies.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-11",
+      "text": "A company with 25x P/E acquires a company with 15x P/E in all-stock. Accretive or dilutive?",
+      "answer": "Accretive — In all-stock deals: if acquirer P/E > target P/E, it's accretive. The acquirer 'buys earnings' at 15x and 'pays with stock' valued at 25x.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-12",
+      "text": "What is a 'staple financing'?",
+      "answer": "Pre-arranged financing package offered by the sell-side advisor to potential buyers — Staple financing is a debt package 'stapled' to the deal by the seller's bank — it gives buyers a financing option, often at below-market rates, to facilitate the sale.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-13",
+      "text": "What is a 'hell or high water' clause?",
+      "answer": "Requires the buyer to take ANY actions necessary to get antitrust approval — including divesting businesses — or pay damages — This clause commits the buyer to do whatever it takes for antitrust clearance — even divest core businesses. It's the strongest possible antitrust commitment.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-14",
+      "text": "What is a 'poison pill'?",
+      "answer": "A shareholder rights plan that dilutes any single shareholder who exceeds a threshold (typically 10-15%) — a takeover defense — The poison pill automatically issues discounted shares to all shareholders EXCEPT the hostile acquirer, massively diluting their stake and making a hostile takeover prohibitively expensive.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-ma-15",
+      "text": "What is a 'white knight' in M&A?",
+      "answer": "A friendly acquirer that the target's board prefers over a hostile bidder — A white knight is a friendly third party that the target's board invites to acquire the company as an alternative to a hostile bidder. They often offer better terms.",
+      "category": "M&A",
+      "difficulty": "Associate",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-01",
+      "text": "What is the recommended margin size on a finance resume?",
+      "answer": "0.5\"–0.75\" — Tight margins (0.5\"–0.75\") keep the resume dense but readable within a one-page limit.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-02",
+      "text": "When should you remove your GPA from a resume?",
+      "answer": "If it's below 3.5 — Convention in finance recruiting is to omit GPA once it drops below roughly 3.5.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-03",
+      "text": "What does the 'ACR' bullet-writing framework stand for?",
+      "answer": "Action, Context, Result — Action (what you did), Context (the situation), Result (the measurable outcome).",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-04",
+      "text": "How many bullet points should each experience have on a finance resume?",
+      "answer": "1–3 — Keeping to 1–3 concise bullets per role preserves space and forces prioritization.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-05",
+      "text": "What file format is recommended when submitting a resume?",
+      "answer": ".pdf (first.last.resume.pdf) — PDF preserves formatting; a clear naming convention helps recruiters identify the file.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-06",
+      "text": "Why might someone use an AI resume-scoring tool before submitting?",
+      "answer": "Many companies use ATS/AI scanners to filter resumes — Many firms use automated screening, so optimizing for those systems can help a resume get seen by a human.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-07",
+      "text": "Which is advised against on a finance resume?",
+      "answer": "Using periods at the end of bullets — Finance resume convention typically omits periods at the end of bullet points.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-08",
+      "text": "You made 5–10 calls/week over 10 weeks but don't know the exact client count. What should you do?",
+      "answer": "Derive a defensible estimate (50–75) and be ready to explain — Reasonable, defensible estimation is encouraged; dishonest inflation is not.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-09",
+      "text": "Which is a 'harder to defend' buzzword that interviewers may drill into?",
+      "answer": "'DCF' — Valuation-method terms like DCF, LBO, and accretion/dilution require you to explain mechanics if challenged.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-10",
+      "text": "Should you include a personal/fun fact in the Additional section?",
+      "answer": "When in doubt, leave it out — a risky line isn't worth the job — The core principle: err on the side of safety.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-11",
+      "text": "What is the primary purpose of a cover letter?",
+      "answer": "To explain your resume as a narrative/story — The cover letter should connect your experiences into a coherent narrative, not restate bullet points.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-12",
+      "text": "How long should a cover letter typically be?",
+      "answer": "1 page — One page is the standard length for a cover letter.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-13",
+      "text": "What four components make a strong body paragraph in a cover letter?",
+      "answer": "Context, Takeaway, Application, Transition — Each experience should establish context, what you learned, how it applies to the role, and how it connects to your next step.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-14",
+      "text": "What is a 'hook' sentence meant to do?",
+      "answer": "Draw the reader in by connecting past experience to value you'll add — The hook should connect prior experience to the value proposition for the specific role/company.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-15",
+      "text": "When customizing cover letters for multiple companies, what's the approach?",
+      "answer": "Keep body consistent but update company names/details carefully — Efficiency matters, but company-specific details must be updated accurately — a common mistake is forgetting to do so.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-16",
+      "text": "Which should always be included in a cover letter?",
+      "answer": "Name, contact info, date, company name/address — These are baseline structural elements of a professional cover letter.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-17",
+      "text": "What's the target response time when someone agrees to speak with you?",
+      "answer": "Within a few minutes (under 30) — Quick responses signal professionalism and enthusiasm.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-18",
+      "text": "When proposing meeting times, what's the recommended minimum?",
+      "answer": "At least 3 time slots across 2+ different days — Offering multiple options across different days makes it easy for a busy professional to say yes.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-19",
+      "text": "What's the difference between Generic and Value-Add outreach methods?",
+      "answer": "Generic reaches high volume with standard message; Value-Add ties to something specific with higher response rate — Generic method trades personalization for scale; Value-Add trades scale for a much stronger response rate.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-20",
+      "text": "How many business days should you wait before a polite follow-up?",
+      "answer": "5–8 business days — This gives the contact reasonable time to respond without letting the outreach go cold.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-21",
+      "text": "After 2–3 follow-ups with no response, what's next?",
+      "answer": "Stop reaching out to that person — Persisting beyond a reasonable number of follow-ups is generally seen as more likely to hurt than help.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-22",
+      "text": "When introduced via warm email intro, what's proper etiquette?",
+      "answer": "Thank the connector, move them to Bcc, introduce yourself — Thanking the connector and moving them to Bcc keeps the thread professional.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-23",
+      "text": "What's a reasonable virtual networking call length?",
+      "answer": "15–30 minutes — Networking calls should be respectful of the other person's time — typically brief.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-24",
+      "text": "Which is generally inappropriate to ask a networking contact?",
+      "answer": "'Is the compensation good?' — Direct questions about pay are generally discouraged in professional networking contexts.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-25",
+      "text": "Which is a good starting group for networking?",
+      "answer": "Incoming or recent interns/analysts — Recent interns/analysts are typically more accessible and can offer fresh, relevant insight.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-26",
+      "text": "What's a reasonable timeframe to send a thank-you note after a call?",
+      "answer": "Within 1–3 hours, same day — Prompt thank-yous show attentiveness and respect for the person's time.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-27",
+      "text": "What is the primary purpose of 'tell me about yourself'?",
+      "answer": "Deliver a concise, engaging narrative connecting your background to the role — It's a pitch, not a resume readout.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-28",
+      "text": "How long should 'tell me about yourself' typically run?",
+      "answer": "About 70–110 seconds (~90 sec ± 20) — Long enough to cover the narrative, short enough to hold attention.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-29",
+      "text": "Is everything on your resume fair game for interview questions?",
+      "answer": "Yes — be ready to explain every detail — Interviewers can and do probe any detail, including hobbies and skills listed.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-30",
+      "text": "What strengthens a 'why this company' answer most?",
+      "answer": "Referencing specific reasons from real conversations with people at the firm — Specific, well-supported reasons (ideally backed by networking insights) are far more convincing than generic praise.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-31",
+      "text": "Which topic is inappropriate to emphasize when explaining 'why this company'?",
+      "answer": "Compensation, perks, or benefits — Compensation/perks-focused reasoning tends to come across poorly compared to substantive reasoning.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-32",
+      "text": "What three elements make a complete 'why you' answer?",
+      "answer": "A stated strength, a supporting story, and how it applies to the role — Statement, defense (example), and application to the target role.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-33",
+      "text": "When discussing a weakness, what must you always include?",
+      "answer": "Concrete steps you're taking to improve — A credible weakness answer names a real area for growth and shows active improvement.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-34",
+      "text": "Given an ambiguous task with little detail, what's the best first step?",
+      "answer": "Resolve as much independently, then ask a peer, then manager if needed — Shows initiative while being respectful of others' time — working from peer to senior escalation.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-35",
+      "text": "Three competing requests from three senior stakeholders — what's the approach?",
+      "answer": "Assess priority/deadline, seek peer input, confirm plan with stakeholders — Structured prioritization plus proactive communication is more effective than guessing.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-36",
+      "text": "Why shouldn't you reuse the exact same story for two behavioral questions?",
+      "answer": "It suggests limited experience or unpreparedness — Reusing the same anecdote repeatedly can suggest a narrow range of experience.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-37",
+      "text": "When quantifying impact in a behavioral story, what's the approach?",
+      "answer": "Use quantifiable, defensible impact without overstating — Numbers add credibility when honestly derived and defensible if questioned.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-38",
+      "text": "What is the primary purpose of fun brain teasers in an interview?",
+      "answer": "Get to know you on a personal/comedic level — These are more about personality and rapport than problem-solving ability.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-39",
+      "text": "If stuck on a tricky brain teaser, what's the recommended approach?",
+      "answer": "Walk through your thought process, and if stuck, give best answer and acknowledge uncertainty — Interviewers often care more about your reasoning process than a perfect final answer.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qd-rp-40",
+      "text": "A car travels 60 miles at 30 mph. How fast must it return to average 60 mph over the whole trip?",
+      "answer": "Impossible — no finite speed can achieve this — The first leg takes 2 hours. To average 60 mph over 120 total miles, the whole trip must take exactly 2 hours — but 2 hours have already elapsed. No finite speed can make up the deficit.",
+      "category": "Career Prep",
+      "difficulty": "Analyst",
+      "source": "quiz-data"
+    },
+    {
+      "id": "qb-q2",
+      "text": "What discount rate is used for unlevered FCF in a DCF?",
+      "answer": "WACC — WACC is the correct rate for unlevered FCF because those cash flows are available to all capital providers.",
+      "category": "Valuation",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q3",
+      "text": "How do you calculate WACC?",
+      "answer": "E/V×Re + D/V×Rd×(1-T) — WACC = (E/V × Re) + (D/V × Rd × (1-T)). The after-tax cost of debt reflects the tax shield benefit.",
+      "category": "Valuation",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q4",
+      "text": "What is beta in CAPM?",
+      "answer": "Stock's systematic risk relative to market — Beta measures systematic risk. Market beta = 1.0. Higher beta = more volatile than market.",
+      "category": "Valuation",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q5",
+      "text": "How do you unlever and relever beta?",
+      "answer": "Unlever: β_L/[1+(1-T)×(D/E)]. Relever: β_U×[1+(1-T)×(D/E_target)] — Unlever comparable company betas, take median, relever at target company's capital structure.",
+      "category": "Valuation",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q6",
+      "text": "What risk-free rate is typically used in CAPM?",
+      "answer": "10-year US Treasury yield — The 10-year Treasury is the standard proxy for the risk-free rate in USD valuations.",
+      "category": "Valuation",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q7",
+      "text": "What equity risk premium is standard?",
+      "answer": "5-6% for developed markets — The Duff & Phelps/Ibbotson ERP for US is typically 5-6%.",
+      "category": "Valuation",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q8",
+      "text": "What is terminal value and how is it calculated?",
+      "answer": "Gordon Growth Model or Exit Multiple applied to final year cash flows — TV = FCF_final×(1+g)/(WACC-g) or EBITDA_final×Exit Multiple. Typically 60-80% of DCF value.",
+      "category": "Valuation",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q9",
+      "text": "What perpetuity growth rate is appropriate?",
+      "answer": "2-3% (should not exceed long-term GDP growth) — The perpetuity growth rate should not exceed long-term GDP growth (2-3% in developed markets).",
+      "category": "Valuation",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q10",
+      "text": "How do you get from Enterprise Value to Equity Value?",
+      "answer": "EV - Debt + Cash — Equity Value = Enterprise Value - Total Debt - Preferred - Minority Interest + Cash.",
+      "category": "Valuation",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q11",
+      "text": "What is the most common valuation multiple?",
+      "answer": "EV/EBITDA — EV/EBITDA is most common because it's capital structure neutral and widely comparable across companies.",
+      "category": "Valuation",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q12",
+      "text": "Why might a company trade at a higher P/E than peers?",
+      "answer": "Higher expected growth, better margins, or lower risk — Higher multiples reflect market expectations of superior growth, profitability, or lower risk.",
+      "category": "Valuation",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q13",
+      "text": "What is a sum-of-the-parts valuation?",
+      "answer": "Valuing each business segment separately then summing — SOTP applies segment-appropriate multiples to each business unit and sums them. Best for conglomerates.",
+      "category": "Valuation",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q14",
+      "text": "When would you use a DCF vs. comparable companies?",
+      "answer": "DCF for intrinsic value; comps for market-relative value — DCF gives intrinsic value based on company projections. Comps show how market prices peers. Use both.",
+      "category": "Valuation",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q15",
+      "text": "What is the main criticism of DCF valuation?",
+      "answer": "Terminal value often represents 60-80% of total value, making it highly sensitive to assumptions — Small changes in perpetuity growth or WACC can dramatically swing the result due to TV dominance.",
+      "category": "Valuation",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q17",
+      "text": "What are the three main sources of LBO returns?",
+      "answer": "EBITDA growth, debt paydown, multiple expansion — Three levers: grow EBITDA, pay down debt (each dollar = equity), exit at higher multiple.",
+      "category": "LBO",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q20",
+      "text": "What is a typical LBO holding period?",
+      "answer": "3-7 years — PE firms typically hold portfolio companies for 3-7 years before exit.",
+      "category": "LBO",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q21",
+      "text": "What debt/EBITDA is typical for an LBO?",
+      "answer": "4-7x — 4-7x Debt/EBITDA is typical, varying by industry, company size, and credit conditions.",
+      "category": "LBO",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q22",
+      "text": "Which debt tranche has the highest interest rate?",
+      "answer": "Subordinated/mezzanine — Mezzanine/subordinated debt charges 10-15%+ — highest risk, last to be repaid.",
+      "category": "LBO",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q25",
+      "text": "How does leverage affect equity returns in an LBO?",
+      "answer": "More debt amplifies returns (if company performs) but also increases risk — Debt magnifies equity returns through financial leverage — higher risk, higher potential reward.",
+      "category": "LBO",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q27",
+      "text": "In an all-stock deal, when is it accretive?",
+      "answer": "When acquirer P/E > target P/E — Buyer 'buys earnings' at target's lower multiple using stock valued at its higher multiple.",
+      "category": "M&A",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q28",
+      "text": "Stock purchase vs asset purchase — key difference?",
+      "answer": "Stock: buy entity + all liabilities. Asset: cherry-pick specific assets/liabilities — Stock inherits unknown liabilities; asset lets buyer select what to assume.",
+      "category": "M&A",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q30",
+      "text": "What is goodwill in an acquisition?",
+      "answer": "Purchase Price - Fair Value of Identifiable Net Assets — Goodwill = Purchase Price - FV of Net Assets. Represents synergies, brand, assembled workforce.",
+      "category": "M&A",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q31",
+      "text": "What is a MAC clause?",
+      "answer": "Material Adverse Change — allows buyer to walk away if significant negative event before closing — MAC protects buyer; courts rarely enforce — very high evidentiary bar.",
+      "category": "M&A",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q37",
+      "text": "How does an increase in AR affect the cash flow statement?",
+      "answer": "Decreases cash (recorded revenue but not yet collected) — AR increase = use of cash in operating section. You earned it but haven't received it.",
+      "category": "Accounting",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q38",
+      "text": "What is EBITDA and why do bankers use it?",
+      "answer": "Earnings Before Interest, Taxes, Depreciation, Amortization — capital structure neutral operating proxy — EBITDA removes capital structure (interest), tax jurisdiction, and non-cash charges (D&A).",
+      "category": "Accounting",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q39",
+      "text": "If depreciation increases by $100, what's the net cash impact (25% tax)?",
+      "answer": "+$25 — Depreciation reduces pre-tax income $100 → taxes saved $25 → net income -$75 → add back $100 → net cash +$25.",
+      "category": "Accounting",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q40",
+      "text": "What is deferred revenue?",
+      "answer": "Cash received before service delivered — a liability — Unearned revenue = liability until the product/service is delivered to the customer.",
+      "category": "Accounting",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q41",
+      "text": "What is the difference between capex and opex?",
+      "answer": "Capex: capitalized on BS, depreciated. Opex: expensed immediately on IS — Capital expenditures create long-term assets; operating expenses are consumed in current period.",
+      "category": "Accounting",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q43",
+      "text": "What does an inverted yield curve signal?",
+      "answer": "Recession within 12-18 months — Every US recession since 1950 has been preceded by yield curve inversion (short rates > long rates).",
+      "category": "Markets",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q44",
+      "text": "What is quantitative easing?",
+      "answer": "Central bank buying securities to inject liquidity and lower long-term rates — QE: Fed buys Treasuries/MBS → increases money supply → lowers long rates → stimulates economy.",
+      "category": "Markets",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q45",
+      "text": "Why was LIBOR replaced by SOFR?",
+      "answer": "LIBOR based on bank estimates (manipulable); SOFR based on actual $1T+ daily repo transactions — SOFR is transaction-based, virtually impossible to manipulate unlike estimate-based LIBOR.",
+      "category": "Markets",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q46",
+      "text": "What is a credit default swap?",
+      "answer": "Insurance on a bond — protection buyer pays premium; seller pays if default — CDS = credit insurance. CDS spreads measure perceived default risk of the reference entity.",
+      "category": "Markets",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q47",
+      "text": "How should you answer 'Walk me through your resume'?",
+      "answer": "Tell a compelling 2-3 minute narrative connecting experiences to why IB — Structure: brief background, key experiences with takeaways, why banking is the next logical step.",
+      "category": "Behavioral",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q48",
+      "text": "What's the best way to answer 'Why investment banking?'?",
+      "answer": "Connect your skills/experiences to what bankers actually do, show you understand the job — Demonstrate understanding of the role: analytical rigor, deal exposure, steep learning curve.",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q49",
+      "text": "How should you answer 'What is your greatest weakness?'?",
+      "answer": "Name a real weakness and concrete steps you're taking to improve — A credible weakness + active improvement plan shows self-awareness and growth mindset.",
+      "category": "Behavioral",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q50",
+      "text": "What questions should you ask your interviewer?",
+      "answer": "Thoughtful questions about their experience, deals, culture — showing genuine interest — Prepared questions demonstrate engagement, curiosity, and that you've done your research.",
+      "category": "Behavioral",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q51",
+      "text": "Explain the DCF valuation methodology step by step.",
+      "answer": "Project UFCF 5-10yr → Calculate WACC → Determine TV → Discount all CFs → Bridge to equity — Five steps: project FCF, calculate WACC, determine terminal value, discount all cash flows, bridge to equity value.",
+      "category": "Valuation",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q52",
+      "text": "What are mid-year convention adjustments in a DCF?",
+      "answer": "Discount cash flows as if received mid-year rather than year-end — Mid-year convention assumes cash flows arrive throughout the year, not just at year-end.",
+      "category": "LBO",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q53",
+      "text": "How do you calculate fully diluted shares outstanding?",
+      "answer": "Basic + in-the-money options + RSUs + convertible securities (treasury stock method) — Treasury stock method: assume option proceeds used to repurchase shares at market price.",
+      "category": "M&A",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q54",
+      "text": "What is the difference between levered and unlevered free cash flow?",
+      "answer": "UFCF available to all capital providers; LFCF available to equity only after debt service — UFCF = EBIT×(1-T)+D&A-CapEx-ΔNWC. LFCF = UFCF - Interest×(1-T) + Net Borrowing.",
+      "category": "Accounting",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q55",
+      "text": "What is the 'key person discount' in valuation?",
+      "answer": "Valuation adjustment when a critical person's departure would hurt the business — Applied when a business's success depends heavily on one or few individuals.",
+      "category": "Markets",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q56",
+      "text": "Walk through building an LBO model from scratch.",
+      "answer": "Transaction assumptions → Sources & Uses → Pro forma BS → Project IS/BS/CFS → Debt schedule → Calculate returns — Seven steps culminating in IRR and MOIC calculation with sensitivity analysis.",
+      "category": "Behavioral",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q57",
+      "text": "What are the typical debt tranches in an LBO structure?",
+      "answer": "Revolver, Term Loan A/B, Senior Notes, Subordinated/Mezzanine — from lowest to highest rate — Tranches arranged by seniority: RCF (lowest rate), TLA/B, Senior Unsecured, Mezz (highest).",
+      "category": "Brain Teasers",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q58",
+      "text": "Explain the difference between a merger, acquisition, and consolidation.",
+      "answer": "Merger: two into one surviving. Acquisition: one buys another. Consolidation: both form new entity — Technical distinctions that matter for accounting, tax, and legal structuring.",
+      "category": "Private Equity",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q59",
+      "text": "How does a $100 inventory purchase on credit affect the three statements?",
+      "answer": "BS: Inventory +100, AP +100. No IS impact until sold. No CFS impact until paid. — Balance sheet expands — no P&L impact until inventory is sold (COGS recognized).",
+      "category": "Investment Banking",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q60",
+      "text": "What happens when a company issues $100M in debt?",
+      "answer": "BS: Cash +100, Debt +100. IS: Interest expense increases. CFS: Financing +100 — All three statements change: BS expands, IS has new interest expense, CFS shows financing inflow.",
+      "category": "Hedge Funds",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1001",
+      "text": "What is a unitranche loan structure?",
+      "answer": "A single loan combining senior and subordinated debt into one facility",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1002",
+      "text": "What is the key difference between direct lending and broadly syndicated loans?",
+      "answer": "Direct lending involves fewer lenders with more customized terms and higher pricing",
+      "category": "Private Credit",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1003",
+      "text": "What is a covenant-lite loan?",
+      "answer": "A loan with minimal or no maintenance covenants",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1004",
+      "text": "What is the typical hold size for a direct lending fund in a single credit?",
+      "answer": "$25M–$200M per position",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1005",
+      "text": "What is the difference between a first lien and second lien loan?",
+      "answer": "First lien has priority claim on assets in bankruptcy; second lien is subordinate",
+      "category": "Private Credit",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1006",
+      "text": "What does EBITDA add-back analysis evaluate in private credit?",
+      "answer": "Which non-recurring or pro-forma adjustments the sponsor is claiming to increase reported EBITDA",
+      "category": "Private Credit",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1007",
+      "text": "What is a PIK (Payment-in-Kind) toggle in private credit?",
+      "answer": "An option allowing the borrower to pay interest in additional debt instead of cash",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1008",
+      "text": "What is the key risk in a dividend recapitalization from a lender's perspective?",
+      "answer": "Increased leverage reduces credit quality and increases default risk",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1009",
+      "text": "Why do private credit funds charge higher spreads than BSL lenders?",
+      "answer": "Illiquidity premium, bespoke structuring, and higher due diligence costs per deal",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1010",
+      "text": "What is an 'accordion feature' in a credit agreement?",
+      "answer": "A provision allowing the borrower to increase the loan amount under existing terms",
+      "category": "Private Credit",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1011",
+      "text": "What is the difference between a fixed charge coverage ratio and an interest coverage ratio?",
+      "answer": "FCCR includes mandatory debt repayments + capex; ICR only covers interest expense",
+      "category": "Private Credit",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1012",
+      "text": "Describe the typical capital structure in a middle-market LBO financed by a direct lender.",
+      "answer": "40-50% equity / 50-60% debt, typically unitranche or first lien + second lien",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1013",
+      "text": "What is a 'springing covenant'?",
+      "answer": "A maintenance covenant that only activates under specific triggers (e.g., revolver drawn >40%)",
+      "category": "Private Credit",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1014",
+      "text": "How do private credit funds source deal flow?",
+      "answer": "Relationships with PE sponsors, intermediaries, and proprietary networks — not public markets",
+      "category": "Private Credit",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1015",
+      "text": "What is an 'equity cure' in credit documentation?",
+      "answer": "The sponsor's right to inject additional equity to cure a covenant breach",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1016",
+      "text": "What is the primary risk when lending against recurring revenue (SaaS) businesses?",
+      "answer": "Customer churn can rapidly erode the revenue base used to service debt",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1017",
+      "text": "What does L+450 mean in private credit pricing?",
+      "answer": "The loan pays LIBOR/SOFR + 450 basis points (4.50%) spread",
+      "category": "Private Credit",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1018",
+      "text": "What is the private credit 'originate-to-hold' model?",
+      "answer": "Lenders underwrite and hold loans to maturity rather than distributing/syndicating",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1019",
+      "text": "What is a 'borrowing base' facility?",
+      "answer": "A revolving loan where availability is tied to a formula based on eligible collateral (AR + inventory)",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1020",
+      "text": "Why might a sponsor choose a direct lender over a BSL for an acquisition?",
+      "answer": "Speed/certainty of execution, flexibility on terms, confidentiality, and fewer disclosure requirements",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1021",
+      "text": "What is the impact of rising base rates on private credit funds?",
+      "answer": "Higher returns on floating-rate loans but potentially higher default risk for borrowers",
+      "category": "Private Credit",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1022",
+      "text": "What is a 'delayed draw term loan'?",
+      "answer": "A committed loan facility that the borrower can draw on at a future date",
+      "category": "Private Credit",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1023",
+      "text": "What is the core business model of a neobank?",
+      "answer": "Digital-only banking with no physical branches, monetizing through interchange fees and lending",
+      "category": "Fintech",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1024",
+      "text": "What is embedded finance?",
+      "answer": "Integrating financial services (lending, payments, insurance) into non-financial platforms",
+      "category": "Fintech",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1025",
+      "text": "What is interchange in card payments?",
+      "answer": "The fee paid by the merchant's bank to the cardholder's bank per transaction",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1026",
+      "text": "How do B2B payments differ from B2C payments?",
+      "answer": "B2B involves higher transaction values, longer settlement times, invoice matching, and approval workflows",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1027",
+      "text": "What is the role of a payment gateway vs. a payment processor?",
+      "answer": "Gateway captures and encrypts transaction data; processor routes it through the card network for authorization",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1028",
+      "text": "What is an ACH payment vs. a wire transfer?",
+      "answer": "ACH is batch-processed, lower cost, slower (1-3 days); wires are real-time, irrevocable, $25-50 per transfer",
+      "category": "Fintech",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1029",
+      "text": "What is KYC (Know Your Customer) in fintech?",
+      "answer": "Identity verification and risk assessment processes required by AML regulations",
+      "category": "Fintech",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1030",
+      "text": "What is a regtech company?",
+      "answer": "A technology firm that helps financial institutions manage regulatory compliance through automation",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1031",
+      "text": "What is 'banking-as-a-service' (BaaS)?",
+      "answer": "Licensed banks providing their charter, compliance, and infrastructure to fintechs via APIs",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1032",
+      "text": "What is open banking?",
+      "answer": "Regulatory framework requiring banks to share customer data with third parties via APIs (with consent)",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1033",
+      "text": "How do BNPL (Buy Now Pay Later) companies make money?",
+      "answer": "Charging merchants 4-6% per transaction and consumer late fees",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1034",
+      "text": "What is the difference between PSD2 and PSD3 in European payments regulation?",
+      "answer": "PSD3 strengthens SCA requirements, expands open banking scope, and improves consumer protection vs PSD2",
+      "category": "Fintech",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1035",
+      "text": "What is a real-time payment (RTP) rail?",
+      "answer": "Payment infrastructure that clears and settles transactions instantly, 24/7/365",
+      "category": "Fintech",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1036",
+      "text": "What is the role of an acquiring bank in card payments?",
+      "answer": "The bank that holds the merchant account and receives payment proceeds on behalf of the merchant",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1037",
+      "text": "What is tokenization in payments?",
+      "answer": "Replacing sensitive card numbers with non-sensitive tokens that can't be used outside the specific transaction context",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1038",
+      "text": "How does Stripe's unit economics work?",
+      "answer": "Revenue: 2.9% + $0.30 per transaction. Costs: interchange, scheme fees, fraud, infrastructure, support",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1039",
+      "text": "What is the difference between a neobank and a traditional bank's digital offering?",
+      "answer": "Neobanks operate on modern tech stacks with no legacy infrastructure; traditional banks run digital front-ends on legacy core banking systems",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1040",
+      "text": "What is a super-app in fintech?",
+      "answer": "A single application offering multiple financial and non-financial services (payments, lending, insurance, commerce) within one ecosystem",
+      "category": "Fintech",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1041",
+      "text": "What is an API-first banking approach?",
+      "answer": "Building all banking functionality as programmable APIs first, with the UX as a separate layer",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1042",
+      "text": "How do fintech lenders underwrite differently from traditional banks?",
+      "answer": "Using alternative data (cash flow, social, behavioral), machine learning models, and real-time API connections",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1043",
+      "text": "What is ISO 20022 in payments?",
+      "answer": "A global standard for financial messaging that enables richer, more structured payment data",
+      "category": "Fintech",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1044",
+      "text": "What is the 'platform economy' in fintech?",
+      "answer": "Digital platforms connecting buyers and sellers, with embedded financial services as a core revenue driver",
+      "category": "Fintech",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1045",
+      "text": "What is the fundamental innovation of blockchain technology?",
+      "answer": "A decentralized, immutable ledger that enables trustless peer-to-peer transactions without intermediaries",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1046",
+      "text": "What is the difference between Proof of Work (PoW) and Proof of Stake (PoS)?",
+      "answer": "PoW requires miners to solve computational puzzles; PoS selects validators based on staked tokens and is far more energy-efficient",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1047",
+      "text": "What is a smart contract?",
+      "answer": "Self-executing code on a blockchain that automatically enforces agreement terms when conditions are met",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1048",
+      "text": "What is a stablecoin and how does it maintain its peg?",
+      "answer": "A cryptoasset pegged to a fiat currency, maintained through collateralization (fiat-backed, crypto-overcollateralized, or algorithmic)",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1049",
+      "text": "What is DeFi (Decentralized Finance)?",
+      "answer": "A blockchain-based financial system using smart contracts to replicate lending, trading, and insurance without intermediaries",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1050",
+      "text": "Explain tokenomics — what factors determine a token's value?",
+      "answer": "Total supply (fixed vs inflationary), utility within the protocol, governance rights, staking yields, and network adoption",
+      "category": "Blockchain",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1051",
+      "text": "What is an Automated Market Maker (AMM)?",
+      "answer": "A DeFi protocol that uses liquidity pools and a mathematical formula (e.g., x*y=k) to price assets instead of an order book",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1052",
+      "text": "What is impermanent loss in DeFi liquidity provision?",
+      "answer": "The potential loss LPs face when the price ratio of pooled tokens changes vs. simply holding them",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1053",
+      "text": "What is the difference between a Layer 1 and Layer 2 blockchain?",
+      "answer": "L1 is the base chain (Ethereum, Solana); L2 is a scaling solution built on top (Arbitrum, Optimism) that processes transactions off-chain",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1054",
+      "text": "What problems do rollups (Optimistic and ZK) solve?",
+      "answer": "They batch transactions off-chain and post compressed proofs to L1, dramatically increasing throughput and reducing gas fees",
+      "category": "Blockchain",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1055",
+      "text": "What is an NFT (Non-Fungible Token)?",
+      "answer": "A unique blockchain token representing ownership of a distinct digital or physical asset",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1056",
+      "text": "What is the role of oracles in blockchain?",
+      "answer": "Oracles bring off-chain data (prices, weather, sports scores) onto the blockchain for smart contracts to consume",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1057",
+      "text": "What is MEV (Maximal Extractable Value)?",
+      "answer": "Profit validators/block producers can extract by reordering, including, or excluding transactions within a block",
+      "category": "Blockchain",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1058",
+      "text": "How does a DAO (Decentralized Autonomous Organization) function?",
+      "answer": "A blockchain-based organization governed by smart contracts and token-holder voting, with no centralized leadership",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1059",
+      "text": "What is 'composability' in DeFi?",
+      "answer": "The ability to combine different DeFi protocols like 'money legos' — output of one protocol feeds directly into another",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1060",
+      "text": "What is a CBDC (Central Bank Digital Currency)?",
+      "answer": "A digital form of a country's fiat currency, issued and backed by the central bank",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1061",
+      "text": "What is the 'blockchain trilemma'?",
+      "answer": "The trade-off between decentralization, security, and scalability — improving one often weakens another",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1062",
+      "text": "What is a liquidity pool in DeFi?",
+      "answer": "A smart contract holding pairs of tokens that enables decentralized trading — users deposit tokens and earn fees",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1063",
+      "text": "What is a flash loan?",
+      "answer": "An uncollateralized DeFi loan that must be borrowed and repaid within a single blockchain transaction block",
+      "category": "Blockchain",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1064",
+      "text": "How does cross-chain interoperability work?",
+      "answer": "Bridges and interoperability protocols (like LayerZero, Wormhole) enable assets and data to move between different blockchains",
+      "category": "Blockchain",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1065",
+      "text": "What is the difference between a custodial and non-custodial wallet?",
+      "answer": "Custodial: third party holds private keys (Coinbase). Non-custodial: user holds keys (MetaMask) — 'not your keys, not your coins'",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1066",
+      "text": "What is 'staking' in Proof of Stake?",
+      "answer": "Locking tokens to secure the network and validate transactions, earning rewards proportional to the stake",
+      "category": "Blockchain",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1067",
+      "text": "What is project finance?",
+      "answer": "Financing of long-term infrastructure/industrial projects based on the projected cash flows of the project itself (non-recourse or limited recourse)",
+      "category": "Project Finance",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1068",
+      "text": "What is the difference between non-recourse and limited-recourse project finance?",
+      "answer": "Non-recourse: lenders only have claim on project assets/cash flows. Limited-recourse: sponsors provide partial guarantees during construction phase",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1069",
+      "text": "What is a cash flow waterfall in project finance?",
+      "answer": "The contractual order in which project cash flows are distributed: operating expenses → debt service → reserve accounts → equity distributions",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1070",
+      "text": "What is the Debt Service Coverage Ratio (DSCR) in project finance?",
+      "answer": "CFADS (Cash Flow Available for Debt Service) ÷ Total Debt Service (principal + interest). Minimum ~1.20-1.50x typically required",
+      "category": "Project Finance",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1071",
+      "text": "What is the difference between CFADS and EBITDA in project finance?",
+      "answer": "CFADS = EBITDA - taxes - capex - working capital changes — it's the actual cash available to service debt, not an accounting metric",
+      "category": "Project Finance",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1072",
+      "text": "What is a concession agreement?",
+      "answer": "A government-granted right for a private entity to design, build, finance, and operate a public infrastructure asset for a specified period",
+      "category": "Project Finance",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1073",
+      "text": "What is the typical capital structure in project finance?",
+      "answer": "60-80% senior debt, 10-20% subordinated/mezzanine debt, 10-20% sponsor equity — high leverage is standard due to stable cash flows",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1074",
+      "text": "What is the role of an offtake agreement in project finance?",
+      "answer": "A long-term contract where a buyer commits to purchase the project's output at predetermined prices, providing revenue certainty",
+      "category": "Project Finance",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1075",
+      "text": "What is the difference between a PPA (Power Purchase Agreement) and a tolling agreement?",
+      "answer": "PPA: fixed price per MWh for electricity. Tolling: the offtaker supplies fuel and pays a conversion fee — the project owner takes no commodity risk",
+      "category": "Project Finance",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1076",
+      "text": "What is a construction risk in project finance?",
+      "answer": "The risk that the project is not completed on time, on budget, or to specification — the highest-risk phase of any project",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1077",
+      "text": "What is a Mini-perm loan structure?",
+      "answer": "A medium-term (5-7 year) loan that provides initial financing with a balloon payment, intended to be refinanced once the project is operational",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1078",
+      "text": "What is the Loan Life Coverage Ratio (LLCR)?",
+      "answer": "NPV of CFADS over the remaining loan life ÷ outstanding debt. Measures ability to repay over full loan tenor vs. just one period (DSCR)",
+      "category": "Project Finance",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1079",
+      "text": "What is a 'reserve account' in project finance?",
+      "answer": "Cash set aside in restricted accounts to cover debt service (6-12 months), major maintenance, and other contingencies",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1080",
+      "text": "What does 'ring-fencing' mean in project finance?",
+      "answer": "Legally isolating the project's assets, cash flows, and risks from the sponsor's other businesses so lenders have exclusive claim",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1081",
+      "text": "What is the typical tenor of project finance debt?",
+      "answer": "15-25+ years, matching the economic life of the underlying asset and the concession term",
+      "category": "Project Finance",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1082",
+      "text": "What is a Sponsor Completion Guarantee?",
+      "answer": "A guarantee from the project sponsor to cover cost overruns during construction — the key credit support lenders require before operations begin",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1083",
+      "text": "What is the difference between availability-based and volume-based revenue models in infrastructure?",
+      "answer": "Availability: paid for making the asset available regardless of usage (toll roads). Volume: paid based on actual usage/demand",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1084",
+      "text": "What are the key risks in a renewable energy (solar/wind) project finance deal?",
+      "answer": "Resource variability (wind/sun), technology risk, regulatory/tariff changes, construction delays, and merchant power price exposure",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1085",
+      "text": "What is an EPC contract in project finance?",
+      "answer": "Engineering, Procurement, and Construction — a fixed-price, date-certain contract transferring construction risk to the contractor",
+      "category": "Project Finance",
+      "difficulty": "Easy",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1086",
+      "text": "What is the role of a financial advisor in project finance?",
+      "answer": "Advising sponsors on optimal capital structure, running debt syndication processes, negotiating term sheets with lenders",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1087",
+      "text": "What is 'sculpting' in project finance debt?",
+      "answer": "Tailoring debt repayment schedules to match projected cash flows rather than using equal amortization — repay more when cash flows are stronger",
+      "category": "Project Finance",
+      "difficulty": "Hard",
+      "source": "question-bank-1000"
+    },
+    {
+      "id": "qb-q1088",
+      "text": "What is political risk insurance and when is it used in project finance?",
+      "answer": "Insurance (often from MIGA/World Bank) protecting lenders against expropriation, currency inconvertibility, and political violence in emerging markets",
+      "category": "Project Finance",
+      "difficulty": "Medium",
+      "source": "question-bank-1000"
+    }
+  ]
+}

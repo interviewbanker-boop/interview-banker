@@ -1,0 +1,24 @@
+
+========== RUN 1/1 ==========
+[setup] user: paddle.e2e1.mrp2bope@ib-test.com uid: jdn4QknXtcQYBGj1H5XUflgCqX43
+[flow] transaction: txn_01kxr9br7v33r98g7ddggt4zky
+[shim] POST https://sandbox-checkout-service.paddle.com/transaction-checkout → 403 (184b)
+[shim]   error body: {"error":{"type":"request_error","code":"invalid_client_token","detail":"Invalid, revoked or expired client-side token."},"meta":{"request_id":"09af8ff0-5777-472e-9e95-df38cc822bfe"}}
+
+[frame fields]
+
+[warn] card step: locator.fill: Timeout 30000ms exceeded.
+[flow] final URL: http://localhost:3000/?_ptxn=txn_01kxr9br7v33r98g7ddggt4zky
+[flow] paddle console events:
+    [console.log] [Paddle] Starting checkout: {plan: pro, billing: monthly, priceId: pri_01kxcgyr9z8gwxqxgfdg6a98y2, email: paddle.e2e1.mrp2bope@ib-test.com}
+    [console.log] [Paddle] Checkout URL (raw): https://localhost:3000?_ptxn=txn_01kxr9br7v33r98g7ddggt4zky
+    [console.log] [Paddle] Checkout URL (fixed): http://localhost:3000/?_ptxn=txn_01kxr9br7v33r98g7ddggt4zky
+    [console.log] [Paddle] Initialized successfully in sandbox mode
+    [console.error] AxiosError: Request failed with status code 403
+    [console.log] [Paddle] Event: undefined undefined
+    [console.log] [Paddle] Event: checkout.error undefined
+    [console.error] [Paddle] Checkout error: undefined
+[paddle-api] transaction txn_01kxr9br7v33r98g7ddggt4zky: status=draft total=0 EUR sub=- customer=-
+
+========== SUMMARY ==========
+{"run":1,"txnId":"txn_01kxr9br7v33r98g7ddggt4zky","uiCompleted":false,"paddleStatus":"draft","subscriptionId":null,"uid":"jdn4QknXtcQYBGj1H5XUflgCqX43","email":"paddle.e2e1.mrp2bope@ib-test.com"}

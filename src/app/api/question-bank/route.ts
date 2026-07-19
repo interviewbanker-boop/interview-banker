@@ -117,7 +117,7 @@ export async function GET(request: NextRequest) {
 
   // 3. Rate limiting — this IS the content endpoint
   const ip = getIP(request);
-  const rateCheck = checkContentEndpointRateLimit(ip, user.uid);
+  const rateCheck = checkContentEndpointRateLimit(ip, user.uid, "question-bank");
   if (!rateCheck.allowed) {
     return NextResponse.json(
       { error: "Rate limit exceeded" },

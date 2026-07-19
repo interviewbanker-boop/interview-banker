@@ -2,14 +2,13 @@
 // InterviewBanker — Mock Data (English)
 // ============================================================
 
-import type { NavItem, CompanyLogo, FeatureCard, Platform, ComparisonProduct, ComparisonRow, Testimonial, FAQItem, PricingTier, PricingFeature, BlogPost, CampusJob } from "@/types";
+import type { NavItem, CompanyLogo, FeatureCard, Platform, ComparisonProduct, ComparisonRow, Testimonial, FAQItem, PricingTier, PricingFeature, CampusJob } from "@/types";
+import { formatVoiceMinutes } from "@/lib/plans";
 
 // ---- Navigation ----
 export const navItems: NavItem[] = [
   { label: "Features", children: [
-    { label: "AI Assistant", href: "/get-started", description: "Real-time interview support" },
-    { label: "Mock Interviews", href: "/mock-interview", description: "AI-powered practice sessions" },
-    { label: "Interview Hub", href: "/app/interviews", description: "Practice with AI feedback and tracking" },
+    { label: "AI Assistant", href: "/get-started", description: "Real-time interview coaching" },
     { label: "Question Bank", href: "/question-bank", description: "Extensive interview questions" },
     { label: "Study Resources", href: "/campus?tab=resources", description: "Curated learning materials" },
     { label: "Finance Quiz", href: "/app/self-test", description: "Built-in skills evaluation tool" },
@@ -17,13 +16,12 @@ export const navItems: NavItem[] = [
   { label: "Job Board", href: "/campus" },
   { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
-  { label: "Blog", href: "/blog" },
 ];
 
 // ---- Hero ----
 export const heroContent = {
-  tagline: "The Next Generation AI-Powered Interview Preparation Platform",
-  subtitle: "From research and resume optimization to mock interviews, exam prep, real-time interview assistance, and post-interview analysis — one platform for your complete preparation journey.",
+  tagline: "Land Your Six-Figure Investment Banking Job",
+  subtitle: "1,000+ questions, live AI coaching, 127 downloadable models, 83 CV templates, and 94 research tools — everything you need to break into high-paying finance, in one platform.",
   primaryCta: "Get Started",
   secondaryCta: "Download Client",
 };
@@ -43,7 +41,7 @@ export const companyLogos: CompanyLogo[] = [
 
 // ---- Voice AI Features ----
 export const voiceFeatures: FeatureCard[] = [
-  { icon: "Mic", title: "Smart Audio Capture", description: "Real-time interviewer audio capture with 98% accuracy in English and multi-language support." },
+  { icon: "Mic", title: "Smart Audio Capture", description: "Real-time interviewer audio capture with high-accuracy English transcription." },
   { icon: "Brain", title: "Real-Time AI Analysis", description: "AI generates precise answer suggestions based on your knowledge base and resume." },
   { icon: "EyeOff", title: "Perfect Stealth Mode", description: "Completely invisible to interviewer — passes screen sharing and tab-switch detection." },
   { icon: "Refresh", title: "Auto Post-Interview Review", description: "Detailed post-interview report highlighting performance on every question." },
@@ -80,13 +78,13 @@ export const comparisonRows: ComparisonRow[] = [
   { feature: "Focus/Keystroke Detection Risk", gank: "Very Low", cluely: "High", interviewCoder: "Medium", competitorIn: "High", competitorWa: "High", competitorGou: "High" },
   { feature: "Other Detection Risks", gank: "Very Low", cluely: "High", interviewCoder: "Medium", competitorIn: "—", competitorWa: "—", competitorGou: "—" },
   { feature: "Keyboard & Mouse Undetectable", gank: true, cluely: false, interviewCoder: false, competitorIn: false, competitorWa: false, competitorGou: false },
-  { feature: "Price", gank: "€29.99/mo — Unlimited interviews + 8hrs voice", cluely: "€35/mo", interviewCoder: "€55/mo", competitorIn: "—", competitorWa: "—", competitorGou: "—" },
+  { feature: "Price", gank: `€29.99/mo — ${formatVoiceMinutes("pro")} voice min + full content library`, cluely: "€35/mo", interviewCoder: "€55/mo", competitorIn: "—", competitorWa: "—", competitorGou: "—" },
 ];
 
 // ---- Testimonials ----
 export const testimonials: Testimonial[] = [
   { id: 1, company: "Goldman Sachs & Google", companyLogo: "meta", userName: "Career Switcher", userAvatar: "https://cdn.gankinterview.cn/apps/web/_next/static/media/1.jpg", quote: "Failed all my CS courses but still landed offers at Goldman and Google! This platform completely changed how I prepare for interviews.", tags: ["Career Switch", "Dual Offers"], verified: true },
-  { id: 2, company: "JPMorgan", companyLogo: "xiaomi", userName: "Finance Grad", userAvatar: "https://cdn.gankinterview.cn/apps/web/_next/static/media/2.jpg", quote: "Got my JPMorgan offer! The AI flagged so many issues in my mock interviews that I never would have noticed on my own.", tags: ["AI-Powered Prep", "JPM Offer"], verified: true },
+  { id: 2, company: "JPMorgan", companyLogo: "xiaomi", userName: "Finance Grad", userAvatar: "https://cdn.gankinterview.cn/apps/web/_next/static/media/2.jpg", quote: "Got my JPMorgan offer! The AI feedback flagged so many issues in my practice answers that I never would have noticed on my own.", tags: ["AI-Powered Prep", "JPM Offer"], verified: true },
   { id: 3, company: "Morgan Stanley", companyLogo: "ant", userName: "Zero to Hero", userAvatar: "https://cdn.gankinterview.cn/apps/web/_next/static/media/3.jpg", quote: "3 months from beginner to Morgan Stanley! The AI hints guided me step by step instead of just giving answers.", tags: ["Zero to Hero", "MS Offer"], verified: true },
   { id: 4, company: "Evercore", companyLogo: "tencent", userName: "Scene Master", userAvatar: "https://cdn.gankinterview.cn/apps/web/_next/static/media/4.jpg", quote: "Evercore offer secured! The AI puts technical concepts into real deal scenarios — exactly what boutique banks test for.", tags: ["Evercore Offer", "Real Scenarios"], verified: true },
   { id: 5, company: "Barclays", companyLogo: "bytedance", userName: "Gap Year Success", userAvatar: "https://cdn.gankinterview.cn/apps/web/_next/static/media/5.jpg", quote: "Six-month gap, practiced for three weeks with this platform, and landed Barclays IBD. The AI interviewer rebuilt my confidence.", tags: ["Gap Year Win", "Barclays Offer"], verified: true },
@@ -107,43 +105,26 @@ export const faqs: FAQItem[] = [
 // ---- Pricing ----
 export const pricingTiers: PricingTier[] = [
   { key: "free", name: "Free", price: 0, unit: "month", cta: "Start Free" },
-  { key: "pro", name: "Pro", price: 29.99, unit: "month", originalPrice: 59.99, discount: "Save 50%", badge: "Recommended", cta: "Get Pro", highlighted: true },
-  { key: "flagship", name: "Premium", price: 79.99, unit: "month", originalPrice: 119.99, discount: "Save 33%", badge: "Best Value", cta: "Get Premium" },
+  { key: "pro", name: "Pro", price: 29.99, unit: "month", badge: "Recommended", cta: "Get Pro", highlighted: true },
+  { key: "flagship", name: "Premium", price: 79.99, unit: "month", badge: "Best Value", cta: "Get Premium" },
 ];
 
 export const pricingFeatures: PricingFeature[] = [
-  { name: "Stealth Mode", free: "—", pro: true, flagship: true },
-  { name: "Voice Model", free: "Basic", pro: "Advanced", flagship: "Premium" },
-  { name: "AI Model Tier", free: "Basic", pro: "Advanced", flagship: "Premium" },
-  { name: "Interview Hours", free: "—", pro: "2hrs/week", flagship: "10hrs/week" },
-  { name: "Exam Attempts", free: "3/day", pro: "Unlimited", flagship: "Unlimited" },
-  { name: "Custom AI Models", free: "—", pro: true, flagship: true },
-  { name: "Knowledge Base", free: "—", pro: true, flagship: true },
-  { name: "Doc Uploads to KB", free: "—", pro: "3/week", flagship: "30/week" },
-  { name: "Mock Interviews", free: "3/week", pro: "10/week", flagship: "30/week" },
-  { name: "Voice Input", free: "—", pro: true, flagship: true },
-  { name: "Interviewer Audio Capture", free: "—", pro: true, flagship: true },
-  { name: "Report Export", free: "—", pro: true, flagship: true },
-  { name: "Answer Suggestions", free: "—", pro: true, flagship: true },
-  { name: "Resume Parsing", free: true, pro: true, flagship: true },
-  { name: "Resume Editing", free: true, pro: true, flagship: true },
-  { name: "Template Preview", free: true, pro: true, flagship: true },
-  { name: "JD Customization", free: "—", pro: true, flagship: true },
-  { name: "Translation & Polishing", free: "—", pro: true, flagship: true },
-  { name: "PDF Export", free: "—", pro: true, flagship: true },
-  { name: "Campus Job Listings", free: true, pro: true, flagship: true },
-  { name: "Study Materials", free: true, pro: true, flagship: true },
-  { name: "Question Bank", free: true, pro: true, flagship: true },
-  { name: "Community Support", free: "—", pro: true, flagship: true },
-  { name: "Feature Requests", free: "—", pro: true, flagship: true },
-  { name: "Email Support", free: true, pro: true, flagship: true },
-];
-
-// ---- Blog Posts ----
-export const blogPosts: BlogPost[] = [
-  { slug: "/blog/leetcode-will-eventually-be-flattened-by-ai", title: "AI Will Eventually Flatten LeetCode — But Math Remains the Ultimate Moat", description: "When AI can autocomplete code and recite patterns, mathematical literacy becomes the true differentiator in technical interviews.", author: "Jimmy Lauren", date: "2026-06-06", category: "Interview Prep", image: "https://cms.gankinterview.com/api/media/file/tmp5qsg0ld0.jpg" },
-  { slug: "/blog/stop-worshiping-prompts", title: "Stop Worshipping Prompts: The Real Moat of 2026 AI Agents is Harness Engineering", description: "What separates production-grade AI agents isn't clever prompting — it's the control harness architecture underneath.", author: "Jimmy Lauren", date: "2026-06-06", category: "Technology", image: "https://cms.gankinterview.com/api/media/file/tmpbbegedq0.jpg" },
-  { slug: "/blog/star-method-for-technical-interviews", title: "Great at Coding But Failed the HR Round? Reframe STAR Using a Product Marketing Mindset", description: "Treat yourself as the product — the STAR method is about narrative, not bullet points.", author: "Jimmy Lauren", date: "2026-06-06", category: "Interview Prep", image: "https://cms.gankinterview.com/api/media/file/tmpost6c2ot.jpg" },
+  // Voice allowance strings derive from PLANS (src/lib/plans.ts) — the single
+  // source of truth for plan minute limits.
+  { name: "AI Assistant (voice minutes)", free: "—", pro: `${formatVoiceMinutes("pro")} min/month`, flagship: `${formatVoiceMinutes("premium")} min/month` },
+  { name: "Question Bank (1,000+)", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "Course Library", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "CV Templates (83)", free: "✅ Browse", pro: "✅ Browse", flagship: "✅ Browse" },
+  { name: "Research Toolkit (94)", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "Downloadable Resources (127)", free: "—", pro: "✅", flagship: "✅" },
+  { name: "Quiz Customization", free: "—", pro: "✅", flagship: "✅" },
+  { name: "Finance Quizzes", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "AI Hints & Feedback", free: "—", pro: "✅", flagship: "✅" },
+  { name: "Answer Model Answers", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "Application Tracker", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "Community Forum", free: "✅", pro: "✅", flagship: "✅" },
+  { name: "Job Board & Career Hub", free: "✅", pro: "✅", flagship: "✅" },
 ];
 
 // ---- Campus Recruitment ----

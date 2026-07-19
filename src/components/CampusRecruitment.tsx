@@ -36,7 +36,7 @@ export default function CampusRecruitment({ jobs }: CampusRecruitmentProps) {
             <Link
               key={job.id}
               href={job.link || "/campus"}
-              className="block bg-muted/30 rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-md transition-all group"
+              className="block bg-muted/30 rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-md transition-[box-shadow,border-color] duration-200 group"
             >
               <div className="flex items-start justify-between mb-3">
                 <span

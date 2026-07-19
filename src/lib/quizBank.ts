@@ -6,6 +6,18 @@
 import { FINANCE_QUESTIONS } from "./financeQuestions";
 import { QUESTION_BANK_1000 } from "./questionBank1000";
 
+import type { Region } from "./questionBank1000";
+
+export const ALL_REGIONS: Region[] = ["All", "North America", "Europe", "UK", "Asia", "Oceania"];
+export const REGION_LABELS: Record<Region, string> = {
+  All: "All Regions",
+  "North America": "North America",
+  Europe: "Europe",
+  UK: "UK",
+  Asia: "Asia",
+  Oceania: "Oceania",
+};
+
 export interface QuizMCQ {
   id: string;
   text: string;
@@ -15,6 +27,7 @@ export interface QuizMCQ {
   correctIndex: number;
   explanation: string;
   companies: string[];
+  region: Region;
 }
 
 // ── Topic vocabulary for each category ─────────────────────
@@ -131,10 +144,35 @@ function generateFromFinanceQuestions(): QuizMCQ[] {
         correctIndex: 0,
         explanation: sentences[0] || answer.slice(0, 200),
         companies: ["All Banks"],
+        region: q.region || "All",
       });
     }
   }
   return mcqs;
+}
+
+// ── Region detection from topic keywords ──────────────────────
+function detectRegionFromTopic(topic: string, category: string): Region {
+  const t = topic.toLowerCase();
+  // North America — US-specific frameworks and bodies
+  if (/\b(gaap|sec|finra|irs|us treasury|federal reserve|cfius|hart.scott.rodino|dodd.frank|volcker|sarbanes.oxley|sox|section 382|delaware|nyse|nasdaq)\b/.test(t))
+    return "North America";
+  // UK-specific — UK GAAP, FCA, HMRC
+  if (/\b(uk gaap|fca|hmrc|prudential regulation|companies house|lse|ftse)\b/.test(t))
+    return "UK";
+  // Europe — EU directives, ESMA, ECB, MiFID
+  if (/\b(esma|ecb|ucits|mifid|psd2|psd3|gdpr|european|eu directive|basel.*eu)\b/.test(t))
+    return "Europe";
+  // Asia — MAS, HKMA, SEBI
+  if (/\b(mas\b|hkma|sebi|shenzhen|shanghai|tse|sgx|japan.*fsa|singapore.*exchange)\b/.test(t))
+    return "Asia";
+  // Oceania — ASIC, APRA, ASX
+  if (/\b(asic\b|apra|asx|australian|rbnz)\b/.test(t))
+    return "Oceania";
+  // IFRS is global but certain contexts imply region
+  if (/\bifrs\b/.test(t) && (category === "Fintech" || category === "Markets"))
+    return "Europe";
+  return "All";
 }
 
 // ── Bulk-generate additional MCQs from category topics ─────
@@ -173,6 +211,7 @@ function generateBulkFromCategories(): QuizMCQ[] {
         correctIndex: correctIdx >= 0 ? correctIdx : 0,
         explanation: `${topic} is fundamental to ${context}. Understanding it is critical for accurate analysis.`,
         companies: ["All Banks"],
+        region: detectRegionFromTopic(topic, category),
       });
     }
   }
@@ -189,7 +228,8 @@ function fromQuestionBank1000(): QuizMCQ[] {
     options: q.options,
     correctIndex: q.correctIndex,
     explanation: q.explanation,
-    companies: q.companies || ["All Banks"],
+        companies: q.companies || ["All Banks"],
+        region: q.region || "All",
   }));
 }
 
@@ -219,10 +259,12 @@ export const QUIZ_BANK = buildBank();
 
 export const QUIZ_CATEGORIES = ["All", ...new Set(QUIZ_BANK.map(q => q.category))].sort();
 export const QUIZ_DIFFICULTIES = ["All", ...new Set(QUIZ_BANK.map(q => q.difficulty))].sort();
+export const QUIZ_REGIONS: Region[] = ALL_REGIONS;
 
-export function getFilteredQuestions(category: string, difficulty: string): QuizMCQ[] {
+export function getFilteredQuestions(category: string, difficulty: string, region: Region = "All"): QuizMCQ[] {
   let qs = [...QUIZ_BANK];
   if (category !== "All") qs = qs.filter(q => q.category === category);
   if (difficulty !== "All") qs = qs.filter(q => q.difficulty === difficulty);
+  if (region !== "All") qs = qs.filter(q => q.region === region);
   return qs;
 }

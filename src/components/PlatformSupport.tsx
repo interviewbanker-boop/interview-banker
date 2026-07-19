@@ -24,7 +24,7 @@ export default function PlatformSupport({ platforms }: PlatformSupportProps) {
           {platforms.map((platform) => (
             <div
               key={platform.name}
-              className="flex flex-col items-center gap-2 bg-white rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-md transition-all group"
+              className="flex flex-col items-center gap-2 bg-white rounded-xl p-4 border border-border hover:border-primary/30 hover:shadow-md transition-[box-shadow,border-color] duration-200 group"
             >
               <div className="w-12 h-12 flex items-center justify-center">
                 <Image
@@ -32,7 +32,7 @@ export default function PlatformSupport({ platforms }: PlatformSupportProps) {
                   alt={platform.alt}
                   width={48}
                   height={48}
-                  className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform"
+                  className="max-w-full max-h-full object-contain"
                 />
               </div>
               <span className="text-xs text-muted-foreground text-center font-medium">

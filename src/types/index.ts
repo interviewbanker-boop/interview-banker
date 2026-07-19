@@ -101,17 +101,6 @@ export interface PricingTier {
   highlighted?: boolean;
 }
 
-// ---- Blog ----
-export interface BlogPost {
-  slug: string;
-  title: string;
-  description: string;
-  author: string;
-  date: string;
-  category: string;
-  image: string;
-}
-
 // ---- Campus Recruitment ----
 export interface CampusJob {
   id: number;
@@ -142,6 +131,5 @@ export interface PageContent {
   faqs: FAQItem[];
   pricing: PricingTier[];
   pricingFeatures: PricingFeature[];
-  blogPosts: BlogPost[];
   campusJobs: CampusJob[];
 }

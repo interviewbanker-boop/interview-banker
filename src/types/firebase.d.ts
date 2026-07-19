@@ -9,12 +9,18 @@ declare module "firebase/auth" {
   export function getAuth(app?: unknown): unknown;
   export class GoogleAuthProvider { constructor(); }
   export class GithubAuthProvider { constructor(); }
+  export class EmailAuthProvider { static credential(email: string, password: string): unknown; }
   export function signInWithEmailAndPassword(auth: unknown, email: string, password: string): Promise<unknown>;
   export function createUserWithEmailAndPassword(auth: unknown, email: string, password: string): Promise<unknown>;
   export function signOut(auth: unknown): Promise<void>;
   export function sendPasswordResetEmail(auth: unknown, email: string): Promise<void>;
+  export function sendEmailVerification(auth: unknown, user: unknown, actionCodeSettings?: unknown): Promise<void>;
+  export function applyActionCode(auth: unknown, oobCode: string): Promise<void>;
+  export function fetchSignInMethodsForEmail(auth: unknown, email: string): Promise<string[]>;
   export function onAuthStateChanged(auth: unknown, cb: (user: unknown) => void): () => void;
   export function signInWithPopup(auth: unknown, provider: unknown): Promise<unknown>;
+  export function reauthenticateWithCredential(user: unknown, credential: unknown): Promise<unknown>;
+  export function updatePassword(user: unknown, newPassword: string): Promise<void>;
 }
 declare module "firebase/firestore" {
   export function getFirestore(app?: unknown): unknown;
@@ -37,7 +43,6 @@ declare module "firebase-admin" {
   export function auth(): unknown;
   export function firestore(): unknown;
   export function storage(): unknown;
-  // eslint-disable-next-line @typescript-eslint/no-namespace
   export namespace firestore {
     export class FieldValue { static increment(n: number): unknown; }
   }
@@ -49,7 +54,13 @@ declare module "firebase-admin/app" {
   export type App = unknown;
 }
 declare module "firebase-admin/auth" {
-  export function getAuth(app?: unknown): unknown;
+  export function getAuth(app?: unknown): {
+    verifyIdToken(token: string): Promise<{ uid: string; email?: string; email_verified?: boolean }>;
+    getUser(uid: string): Promise<{ uid: string; email?: string; emailVerified?: boolean; displayName?: string; photoURL?: string }>;
+    generateEmailVerificationLink(email: string, actionCodeSettings?: { url: string; handleCodeInApp?: boolean }): Promise<string>;
+    createCustomToken(uid: string): Promise<string>;
+    setCustomUserClaims(uid: string, claims: Record<string, unknown>): Promise<void>;
+  };
 }
 declare module "firebase-admin/firestore" {
   export function getFirestore(app?: unknown): unknown;

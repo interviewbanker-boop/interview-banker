@@ -2,36 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { cn, passwordStrength, COUNTRIES } from "@/lib/utils";
 import { loadSettings, saveSettings, type UserSettings } from "@/lib/plans";
 import { useFirebaseAuth } from "@/lib/firebase-auth";
 import { validatePhoto, uploadProfilePhoto, getCachedPhotoUrl } from "@/lib/photoUpload";
 import { sendPasswordChangedEmail, isEmailConfigured } from "@/lib/emailService";
-
-// ── Country list ─────────────────────────────────────────
-const COUNTRIES = [
-  "United States", "United Kingdom", "Canada", "Australia", "New Zealand",
-  "Germany", "France", "Switzerland", "Netherlands", "Sweden", "Italy", "Spain",
-  "Singapore", "Hong Kong", "Japan", "China", "India", "South Korea",
-  "Brazil", "Mexico", "Argentina", "Chile", "Colombia",
-  "United Arab Emirates", "Saudi Arabia", "South Africa", "Nigeria", "Luxembourg",
-  "Ireland", "Portugal", "Belgium", "Denmark", "Norway", "Finland", "Austria",
-  "Other",
-];
-
-// ── Password strength check ──────────────────────────────
-function passwordStrength(pw: string): { score: number; label: string; color: string } {
-  let score = 0;
-  if (pw.length >= 8) score++;
-  if (pw.length >= 12) score++;
-  if (/[A-Z]/.test(pw)) score++;
-  if (/[a-z]/.test(pw)) score++;
-  if (/[0-9]/.test(pw)) score++;
-  if (/[^A-Za-z0-9]/.test(pw)) score++;
-  if (score <= 2) return { score, label: "Weak", color: "text-red-500" };
-  if (score <= 4) return { score, label: "Fair", color: "text-amber-500" };
-  return { score, label: "Strong", color: "text-green-500" };
-}
 
 // ── Main Component ───────────────────────────────────────
 export default function ProfileSettingsPage() {
@@ -51,6 +26,9 @@ export default function ProfileSettingsPage() {
   const [pwError, setPwError] = useState("");
   const [pwSuccess, setPwSuccess] = useState("");
   const [pwChanging, setPwChanging] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const settings = loadSettings();
@@ -188,6 +166,30 @@ export default function ProfileSettingsPage() {
     } finally {
       setPwChanging(false);
     }
+  };
+
+  // ── Delete Account ─────────────────────────────────────
+  const handleDelete = async () => {
+    if (deleteConfirmText !== "DELETE") return;
+    setDeleting(true);
+    try {
+      let idToken = "";
+      try {
+        const { firebase } = await import("@/lib/firebase");
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const fbAuth = (firebase as any).auth;
+        if (fbAuth?.currentUser) { idToken = await fbAuth.currentUser.getIdToken(); }
+      } catch {}
+      const res = await fetch("/api/users/delete", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${idToken}` } });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "Deletion failed");
+      localStorage.setItem("ib_account_deletion", JSON.stringify({ deletedAt: data.deactivatedAt, gracePeriodEnds: data.gracePeriodEnds, status: "pending_deletion" }));
+      try { await fetch("/api/email/send", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${idToken}` }, body: JSON.stringify({ to: user?.email || "", subject: "Account Deletion Requested — InterviewBanker", text: `Your InterviewBanker account deletion has been requested.\n\nYour account is now deactivated. You have 30 days (until ${data.gracePeriodEnds}) to recover your account by signing in again.\n\nAfter this period, your personal data will be permanently deleted. Billing records and invoices will be retained per legal requirements.\n\nTo recover your account, simply sign in.\n\n— InterviewBanker Team` }) }); } catch {}
+      localStorage.removeItem("gank_user"); localStorage.removeItem("ib_user_settings");
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      try { const { firebase, ensureFirebase } = await import("@/lib/firebase"); await ensureFirebase(); if ((firebase as any).modules?.signOut && (firebase as any).auth) await (firebase as any).modules.signOut((firebase as any).auth); } catch {}
+      window.location.href = "/auth/login?deleted=true";
+    } catch (e: unknown) { alert("Failed: " + ((e instanceof Error ? e.message : "") || "Please try again.")); setDeleting(false); }
   };
 
   const pwStrength = passwordStrength(pwNew);
@@ -546,20 +548,22 @@ export default function ProfileSettingsPage() {
       <section className="border border-red-200 bg-red-50/30 rounded-2xl p-6 space-y-3">
         <h2 className="font-semibold text-red-600">Danger Zone</h2>
         <p className="text-sm text-muted-foreground">Permanently delete your account and all data. This cannot be undone.</p>
-        <button
-          onClick={() => {
-            if (confirm("This will permanently delete all your data.")) {
-              if (prompt("Type DELETE to confirm:") === "DELETE") {
-                localStorage.clear();
-                alert("Account deleted. You will be redirected.");
-                window.location.href = "/";
-              }
-            }
-          }}
-          className="border border-red-300 text-red-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-50"
-        >
-          Delete Account
-        </button>
+        {!showDeleteConfirm ? (
+          <button onClick={() => setShowDeleteConfirm(true)} className="border border-red-300 text-red-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-50">Delete Account</button>
+        ) : (
+          <div className="bg-red-50 border border-red-200 rounded-xl p-4 space-y-3">
+            <p className="text-sm font-semibold text-red-700">Are you sure you want to delete your account?</p>
+            <p className="text-xs text-red-600">Your account will be deactivated immediately. You can recover it by signing in within 30 days. After 30 days, permanent deletion occurs. Billing records will be retained per legal requirements.</p>
+            <div>
+              <label className="text-xs font-medium text-red-700 block mb-1">Type DELETE to confirm:</label>
+              <input type="text" value={deleteConfirmText} onChange={(e) => setDeleteConfirmText(e.target.value)} placeholder="DELETE" className="w-full max-w-[200px] border border-red-300 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-red-300" autoComplete="off" />
+            </div>
+            <div className="flex items-center gap-3">
+              <button onClick={handleDelete} disabled={deleteConfirmText !== "DELETE" || deleting} className="bg-red-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all">{deleting ? "Deleting…" : "Yes, Delete My Account"}</button>
+              <button onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmText(""); }} disabled={deleting} className="text-sm text-muted-foreground hover:text-foreground transition-colors">No, Keep My Account</button>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

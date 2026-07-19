@@ -3,14 +3,17 @@
 // Sources: IB Interview Guides, PDF question banks, web research
 // ============================================================
 
+export type Region = "All" | "North America" | "Europe" | "UK" | "Asia" | "Oceania";
+
 export interface BankQuestion {
   id: string; text: string; category: string; difficulty: "Easy"|"Medium"|"Hard";
   options: string[]; correctIndex: number; explanation: string; companies: string[];
+  region: Region;
 }
 
 const Q: BankQuestion[] = [];
 let n = 0;
-const A = (j: Omit<BankQuestion,"id">) => { Q.push({id:`q${++n}`,...j}); };
+const A = (j: Omit<BankQuestion,"id"|"region"> & { region?: Region }) => { Q.push({id:`q${++n}`,region:"All" as Region,...j}); };
 
 // ===== VALUATION (150 questions) =====
 A({text:"What is the formula for Enterprise Value?",options:["Market Cap - Debt + Cash","Market Cap + Debt + Preferred + Minority Interest - Cash","Assets - Liabilities","Revenue × P/E"],correctIndex:1,explanation:"EV = Equity Value + Total Debt + Preferred Stock + Minority Interest - Cash & Equivalents.",companies:["All Banks"],category:"Valuation",difficulty:"Easy"});
@@ -45,7 +48,7 @@ A({text:"How does leverage affect equity returns in an LBO?",options:["No effect
 A({text:"What is accretion/dilution analysis?",options:["Water quality test","Whether an M&A deal increases or decreases the acquirer's EPS","Cash flow forecast","Tax analysis"],correctIndex:1,explanation:"Compares pro forma EPS to standalone. Accretive = PF EPS > standalone EPS.",companies:["Goldman Sachs","JPMorgan"],category:"M&A",difficulty:"Easy"});
 A({text:"In an all-stock deal, when is it accretive?",options:["Always","When acquirer P/E > target P/E","When target P/E > acquirer P/E","Never"],correctIndex:1,explanation:"Buyer 'buys earnings' at target's lower multiple using stock valued at its higher multiple.",companies:["JPMorgan","Morgan Stanley"],category:"M&A",difficulty:"Medium"});
 A({text:"Stock purchase vs asset purchase — key difference?",options:["No difference","Stock: buy entity + all liabilities. Asset: cherry-pick specific assets/liabilities","Asset is always better","Stock purchase is illegal"],correctIndex:1,explanation:"Stock inherits unknown liabilities; asset lets buyer select what to assume.",companies:["Evercore","Lazard"],category:"M&A",difficulty:"Medium"});
-A({text:"What is a 338(h)(10) election?",options:["Tax form","Treats stock purchase as asset purchase for tax purposes — buyer gets step-up in basis","Merger clause","SEC filing"],correctIndex:1,explanation:"Best of both: liability protection of stock purchase + tax step-up of asset purchase.",companies:["Goldman Sachs"],category:"M&A",difficulty:"Hard"});
+A({text:"What is a 338(h)(10) election?",options:["Tax form","Treats stock purchase as asset purchase for tax purposes — buyer gets step-up in basis","Merger clause","SEC filing"],correctIndex:1,explanation:"Best of both: liability protection of stock purchase + tax step-up of asset purchase.",companies:["Goldman Sachs"],category:"M&A",difficulty:"Hard",region:"North America"});
 A({text:"What is goodwill in an acquisition?",options:["Company reputation","Purchase Price - Fair Value of Identifiable Net Assets","Employee satisfaction","Future profit"],correctIndex:1,explanation:"Goodwill = Purchase Price - FV of Net Assets. Represents synergies, brand, assembled workforce.",companies:["All Banks"],category:"M&A",difficulty:"Easy"});
 A({text:"What is a MAC clause?",options:["Minor detail","Material Adverse Change — allows buyer to walk away if significant negative event before closing","Pricing mechanism","Employment clause"],correctIndex:1,explanation:"MAC protects buyer; courts rarely enforce — very high evidentiary bar.",companies:["Evercore","Lazard"],category:"M&A",difficulty:"Hard"});
 A({text:"What is a reverse breakup fee?",options:["Fee seller pays","Fee BUYER pays SELLER if deal fails due to buyer's issues (financing/antitrust)","Retainer","Shareholder fee"],correctIndex:1,explanation:"Compensates seller when buyer can't close. Typically 3-6% of deal value.",companies:["Evercore"],category:"M&A",difficulty:"Hard"});

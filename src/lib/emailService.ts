@@ -36,6 +36,31 @@ export function isEmailConfigured(): boolean {
 }
 
 // ============================================================
+// Notification preference checking
+// ============================================================
+
+type NotificationKey = "interviewReminders" | "campusAlerts" | "productUpdates" | "marketing";
+
+/**
+ * Check whether a specific notification type is enabled by the user.
+ * Reads from the shared ib_user_settings localStorage record — the same
+ * source of truth used by Settings pages and the loadSettings() utility.
+ * Returns true if the notification is enabled OR if settings can't be read
+ * (fail-open for critical notifications).
+ */
+function isNotificationEnabled(key: NotificationKey): boolean {
+  try {
+    if (typeof window === "undefined") return true; // SSR — assume enabled
+    const raw = localStorage.getItem("ib_user_settings");
+    if (!raw) return true; // No settings yet — assume enabled
+    const settings = JSON.parse(raw);
+    return settings?.notifications?.[key] !== false; // Default true unless explicitly false
+  } catch {
+    return true; // Fail-open
+  }
+}
+
+// ============================================================
 // Pre-built notification templates
 // ============================================================
 
@@ -44,6 +69,10 @@ export async function sendInterviewReminderEmail(
   name: string,
   details: { company?: string; role?: string; date?: string }
 ): Promise<boolean> {
+  if (!isNotificationEnabled("interviewReminders")) {
+    console.log("[Email] Interview reminder suppressed — user disabled interviewReminders");
+    return false;
+  }
   return sendEmail({
     to,
     subject: `⏰ Interview Reminder — ${details.company || "Upcoming"}`,
@@ -57,6 +86,10 @@ export async function sendJobAlertEmail(
   newJobsCount: number,
   region?: string
 ): Promise<boolean> {
+  if (!isNotificationEnabled("campusAlerts")) {
+    console.log("[Email] Job alert suppressed — user disabled campusAlerts");
+    return false;
+  }
   return sendEmail({
     to,
     subject: `📋 ${newJobsCount} New Finance Jobs Posted${region ? ` in ${region}` : ""}`,
@@ -69,6 +102,10 @@ export async function sendProductUpdateEmail(
   name: string,
   updateText: string
 ): Promise<boolean> {
+  if (!isNotificationEnabled("productUpdates")) {
+    console.log("[Email] Product update suppressed — user disabled productUpdates");
+    return false;
+  }
   return sendEmail({
     to,
     subject: "🎉 New Feature on InterviewBanker",
@@ -82,6 +119,10 @@ export async function sendMarketingEmail(
   subject: string,
   body: string
 ): Promise<boolean> {
+  if (!isNotificationEnabled("marketing")) {
+    console.log("[Email] Marketing email suppressed — user disabled marketing");
+    return false;
+  }
   return sendEmail({ to, subject, text: `Hi ${name},\n\n${body}\n\n— InterviewBanker Team` });
 }
 
@@ -100,7 +141,7 @@ export async function sendWelcomeEmail(to: string, name: string): Promise<boolea
   return sendEmail({
     to,
     subject: "Welcome to InterviewBanker — Let's Ace Those Interviews",
-    text: `Hi ${name},\n\nWelcome to InterviewBanker! Your account has been created successfully.\n\nHere's how to get started:\n\n1. Try the AI Mock Interview at ${appUrl}/app/mock-interview\n2. Browse 1,000+ finance questions at ${appUrl}/app/resources?tab=question-bank\n3. Set up your profile at ${appUrl}/app/settings/general\n4. Explore the Live Coach for real-time interview help at ${appUrl}/app/ai-assistant\n\nIf you have any questions, reply to this email or contact ${process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "interviewbanker@gmail.com"}.\n\nGood luck with your interview prep!\n\n— The InterviewBanker Team`,
+    text: `Hi ${name},\n\nWelcome to InterviewBanker! Your account has been created successfully.\n\nHere's how to get started:\n\n1. Browse 1,000+ finance questions at ${appUrl}/app/resources?tab=question-bank\n2. Take a finance quiz at ${appUrl}/app/self-test\n3. Set up your profile at ${appUrl}/app/settings/general\n4. Explore the Live Coach for real-time interview help at ${appUrl}/app/ai-assistant\n\nIf you have any questions, reply to this email or contact ${process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "interviewbanker@gmail.com"}.\n\nGood luck with your interview prep!\n\n— The InterviewBanker Team`,
   });
 }
 

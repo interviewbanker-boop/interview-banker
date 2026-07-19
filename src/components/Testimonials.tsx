@@ -46,7 +46,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
           {visibleCards.map((t, i) => (
             <div
               key={`${t.id}-${i}`}
-              className="bg-white rounded-2xl p-6 border border-border hover:shadow-lg transition-all"
+              className="bg-white rounded-2xl p-6 border border-border hover:shadow-lg transition-shadow duration-200"
             >
               {/* Header */}
               <div className="flex items-center gap-3 mb-4">

@@ -22,21 +22,32 @@ function loadRecaptchaScript(siteKey: string): Promise<boolean> {
     if (recaptchaLoadFailed) { resolve(false); return; }
     // Timeout after 8 seconds — don't block the form forever
     const timeout = setTimeout(() => {
-      console.warn("[reCAPTCHA] Script load timed out");
+      console.warn("[reCAPTCHA] Script load timed out (network appears to block Google)");
       recaptchaLoadFailed = true;
       resolve(false);
     }, 8000);
-    window.onRecaptchaLoad = () => {
-      clearTimeout(timeout);
-      // Wait a tick for grecaptcha to fully initialize
-      setTimeout(() => resolve(true), 300);
-    };
     const script = document.createElement("script");
     script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
     script.async = true; script.defer = true;
+    // Use the script's own onload + grecaptcha.ready() to detect readiness.
+    // BUGFIX: the previous code waited for a `window.onRecaptchaLoad` callback that
+    // is NEVER invoked for `api.js?render=<key>` (that callback only fires when the
+    // URL includes `&onload=...`). As a result the promise ALWAYS hit the 8s timeout
+    // and falsely reported "failed to load" even when the script loaded perfectly.
+    script.onload = () => {
+      clearTimeout(timeout);
+      const g = window.grecaptcha;
+      if (g?.ready) g.ready(() => resolve(true));
+      else resolve(!!g);
+    };
     script.onerror = () => {
       clearTimeout(timeout);
-      console.warn("[reCAPTCHA] Script failed to load — network or blocker issue");
+      // Observed cause on some networks: net::ERR_BLOCKED_BY_ORB — a TLS-inspecting
+      // proxy / security appliance blocks the cross-origin script sub-resource even
+      // though google.com itself is reachable. This is environmental, not an
+      // ad-blocker/extension, and not fixable in app code — so we fail OPEN and let
+      // the server-side protections (rate limiting + bot scoring) carry the load.
+      console.warn("[reCAPTCHA] Script blocked/unreachable (e.g. ERR_BLOCKED_BY_ORB / network proxy) — falling back to server-side protection");
       recaptchaLoadFailed = true;
       resolve(false);
     };
@@ -63,12 +74,17 @@ function LoginContent() {
   const searchParams = useSearchParams();
   const { user, loading: authLoading, signInWithEmail, signUpWithEmail, signInWithGoogle, resetPassword } = useFirebaseAuth();
 
+  console.log("[LOGIN-PAGE v3] render — authLoading:", authLoading, "user:", user?.uid, "isGuest:", user?.isGuest);
+
   const defaultMode = (searchParams.get("mode") === "signup" ? "signup" : "signin") as "signin" | "signup";
+  const verifiedParam = searchParams.get("verified");
   const [mode, setMode] = useState<"signin" | "signup">(defaultMode);
 
   // Redirect if already signed in with real account
   useEffect(() => {
+    console.log("[LOGIN-REDIRECT v3] checking — authLoading:", authLoading, "user:", user?.uid, "isGuest:", user?.isGuest);
     if (!authLoading && user && !user.isGuest) {
+      console.log("[LOGIN-REDIRECT v3] redirecting to /app");
       router.push("/app");
     }
   }, [user, authLoading, router]);
@@ -77,6 +93,8 @@ function LoginContent() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [surname, setSurname] = useState("");
   const [username, setUsername] = useState("");
   const [country, setCountry] = useState("");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -87,6 +105,8 @@ function LoginContent() {
   const [success, setSuccess] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [captchaBlocked, setCaptchaBlocked] = useState(false);
+  const [showRecovery, setShowRecovery] = useState(false);
+  const [recovering, setRecovering] = useState(false);
 
   // ── Username availability ───────────────────────────────
   const [usernameStatus, setUsernameStatus] = useState<"idle" | "available" | "taken" | "checking">("idle");
@@ -179,6 +199,16 @@ function LoginContent() {
     }
     // If siteKey is empty (not configured), silently skip — dev fallback
 
+    // Clear any stale cached Firebase Auth session before attempting sign-in.
+    // This prevents auth/invalid-credential errors when an account was deleted
+    // (manually or via the app) and the browser still holds old persistence state.
+    try {
+      const { firebase } = await import("@/lib/firebase");
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const fbAuth = (firebase as any).auth;
+      if (fbAuth?.signOut) await fbAuth.signOut();
+    } catch {}
+
     try {
       await signInWithEmail(email, password);
       localStorage.setItem("gank_user", JSON.stringify({
@@ -189,7 +219,14 @@ function LoginContent() {
     } catch (err) {
       console.error("[SignIn]", err);
       const msg = err instanceof Error ? err.message : "";
-      if (msg.includes("invalid-credential") || msg.includes("wrong-password")) {
+      if (msg.includes("user-disabled")) {
+        // Account was deactivated — offer recovery
+        setError("This account has been deactivated.");
+        setShowRecovery(true);
+      } else if (msg.includes("invalid-credential")) {
+        // Stale cached session likely cleared above — suggest retry
+        setError("Your session was refreshed. Please try signing in again.");
+      } else if (msg.includes("wrong-password")) {
         setError("Invalid email or password. Please check your credentials and try again.");
       } else if (msg.includes("too-many-requests")) {
         setError("Too many attempts. Please wait a moment and try again.");
@@ -241,6 +278,14 @@ function LoginContent() {
     }
     // If siteKey is empty (not configured), silently skip — dev fallback
 
+    // Clear stale cached Firebase Auth session before sign-up (same reason as sign-in)
+    try {
+      const { firebase } = await import("@/lib/firebase");
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const fbAuth = (firebase as any).auth;
+      if (fbAuth?.signOut) await fbAuth.signOut();
+    } catch {}
+
     try {
       await signUpWithEmail(email, password, username.trim(), {
         username: username.trim(),
@@ -248,28 +293,21 @@ function LoginContent() {
         acceptedTerms: agreedToTerms,
       });
       localStorage.setItem("gank_user", JSON.stringify({
-        id: "user_" + new Date().getTime().toString(36), name: username.trim() || email.split("@")[0], email, isGuest: false, isPremium: false
+        id: "user_" + new Date().getTime().toString(36), name: `${firstName} ${surname}`.trim() || username.trim() || email.split("@")[0], email, isGuest: false, isPremium: false
       }));
       try {
         const existing = JSON.parse(localStorage.getItem("ib_user_settings") || "{}");
         localStorage.setItem("ib_user_settings", JSON.stringify({
-          ...existing, username: username.trim(), country, email,
+          ...existing, firstName: firstName.trim(), surname: surname.trim(), username: username.trim(), country, email,
         }));
       } catch { /* best effort */ }
 
-      // Immediately trigger verification email (Firebase native, always works)
-      try {
-        const { firebase } = await import("@/lib/firebase");
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const currentUser = (firebase.auth as any)?.currentUser;
-        if (currentUser && firebase.modules?.sendEmailVerification) {
-          await firebase.modules.sendEmailVerification(currentUser);
-          console.log("[SignUp] Verification email sent automatically");
-        }
-      } catch (e) { console.warn("[SignUp] Could not auto-send verification:", e); }
+      // Verification email is auto-sent inside signUpWithEmail() (awaited above) via the
+      // exact same sendVerificationEmailInternal() the Resend button uses — kept there so
+      // the post-signup navigation race can't skip it. Do NOT duplicate the call here.
 
-      setSuccess("Account created! Redirecting...");
-      setTimeout(() => router.push("/auth/onboarding"), 1000);
+      setSuccess("Account created! Check your email to verify...");
+      setTimeout(() => router.push("/auth/verify-code"), 1000);
     } catch (err) {
       console.error("[SignUp]", err);
       const msg = err instanceof Error ? err.message : "";
@@ -284,6 +322,32 @@ function LoginContent() {
       }
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleRecover = async () => {
+    setRecovering(true); setError("");
+    try {
+      const res = await fetch("/api/users/recover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.removeItem("ib_account_deletion");
+        setSuccess("Account recovered! You can now sign in.");
+        setShowRecovery(false);
+      } else if (data.gracePeriodExpired) {
+        setError("The 30-day recovery period has expired. This account cannot be recovered.");
+        setShowRecovery(false);
+      } else {
+        setError(data.error || "Recovery failed. Please try again.");
+      }
+    } catch {
+      setError("Recovery request failed. Please try again.");
+    } finally {
+      setRecovering(false);
     }
   };
 
@@ -324,9 +388,10 @@ function LoginContent() {
 
   // ── Loading state ───────────────────────────────────────
   if (authLoading) {
+    console.log("[LOGIN-PAGE v3] rendering 'Loading...' because authLoading is true");
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-hero">
-        <div className="text-muted-foreground text-sm">Loading...</div>
+        <div className="text-muted-foreground text-sm">Loading... (v3)</div>
       </div>
     );
   }
@@ -343,6 +408,14 @@ function LoginContent() {
               <span className="font-semibold text-lg">InterviewBanker</span>
             </Link>
           </div>
+
+          {/* Verified from email link banner */}
+          {verifiedParam === "1" && (
+            <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6 text-sm">
+              <p className="font-semibold text-green-800 mb-1">Email verified!</p>
+              <p className="text-green-700">Your email has been confirmed. Sign in to continue to the app.</p>
+            </div>
+          )}
 
           {/* Guest banner */}
           {user?.isGuest && (
@@ -387,18 +460,25 @@ function LoginContent() {
           {/* Success/Error messages */}
           {captchaBlocked && (
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-sm">
-              <p className="font-semibold text-amber-800 mb-1">Additional security check unavailable</p>
+              <p className="font-semibold text-amber-800 mb-1">Continuing without the optional security check</p>
               <p className="text-amber-700 mb-2">
-                Our security check couldn&apos;t load right now. Server-side verification is still active to protect your account.
-              </p>
-              <p className="text-amber-700 text-xs">
-                You can continue, but if this happens often, check whether your network or security software blocks connections to Google services.
+                An extra bot-protection check (Google reCAPTCHA) didn&apos;t load, so we&apos;re skipping it. Your account is still protected by server-side verification, and <strong>you can continue normally</strong> — no action needed.
               </p>
             </div>
           )}
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-4 text-sm text-red-700">
               {error}
+              {showRecovery && (
+                <button
+                  type="button"
+                  onClick={handleRecover}
+                  disabled={recovering}
+                  className="block mt-2 bg-green-600 text-white px-4 py-1.5 rounded-lg text-xs font-medium hover:bg-green-700 disabled:opacity-50"
+                >
+                  {recovering ? "Recovering..." : "Recover My Account"}
+                </button>
+              )}
               {error.includes("already exists") && (
                 <button
                   type="button"
@@ -504,6 +584,32 @@ function LoginContent() {
                   autoComplete="email"
                 />
                 {fieldErrors.email && <p className="text-xs text-red-500 mt-1 ml-1">{fieldErrors.email}</p>}
+              </div>
+
+              {/* Name — First & Surname */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-medium text-foreground block mb-1.5">First Name</label>
+                  <input
+                    type="text" value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="First"
+                    className="w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors border-border"
+                    disabled={submitting}
+                    autoComplete="given-name"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-foreground block mb-1.5">Surname</label>
+                  <input
+                    type="text" value={surname}
+                    onChange={(e) => setSurname(e.target.value)}
+                    placeholder="Surname"
+                    className="w-full px-4 py-3 rounded-xl border bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors border-border"
+                    disabled={submitting}
+                    autoComplete="family-name"
+                  />
+                </div>
               </div>
 
               {/* Username */}
@@ -690,6 +796,7 @@ export default function LoginPage() {
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-gradient-hero">
         <Loader2Icon size={24} className="text-primary animate-spin" />
+        <span className="ml-2 text-sm text-muted-foreground">Suspense loading... (v3)</span>
       </div>
     }>
       <LoginContent />

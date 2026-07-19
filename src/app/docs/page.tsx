@@ -2,19 +2,18 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { navItems } from "@/lib/mockData";
-import { ChevronRightIcon, SearchIcon } from "@/components/icons";
+import { formatVoiceMinutes } from "@/lib/plans";
+import { ProPriceLabel, PremiumPriceLabel } from "@/components/LocalizedPlanPrices";
 
 const sections = [
   { id:"overview", title:"Platform Overview", icon:"🏦" },
   { id:"getting-started", title:"Getting Started", icon:"🚀" },
-  { id:"mock-interviews", title:"Mock Interviews", icon:"🎤" },
-  { id:"quizzes", title:"Finance Quizzes", icon:"📝" },
-  { id:"self-assessment", title:"Finance Quiz Tool", icon:"🎯" },
-  { id:"notes", title:"Interview Notes", icon:"📄" },
-  { id:"resume", title:"Resume Builder", icon:"💼" },
-  { id:"ai-assistant", title:"AI Interview Assistant", icon:"🤖" },
-  { id:"chatbot", title:"Finance Coach Chatbot", icon:"💬" },
-  { id:"invites", title:"Invites & Referrals", icon:"👥" },
+  { id:"live-coach", title:"Live Coach", icon:"🎙️" },
+  { id:"question-bank", title:"Question Bank & Quizzes", icon:"📝" },
+  { id:"application-tracker", title:"Application Tracker", icon:"📋" },
+  { id:"community", title:"Community Forum", icon:"💬" },
+  { id:"ai-assistant", title:"AI Assistant", icon:"🤖" },
+  { id:"help-assistant", title:"Help Assistant", icon:"💡" },
   { id:"pricing", title:"Plans & Pricing", icon:"⭐" },
 ];
 
@@ -24,20 +23,22 @@ export default function DocsPage() {
     <main className="pt-24 pb-16">
       <div className="container-page max-w-4xl">
         <h1 className="text-3xl font-bold text-foreground mb-2">Documentation</h1>
-        <p className="text-muted-foreground mb-10">Everything you need to know about InterviewBanker. Complete guide to all features and capabilities.</p>
+        <p className="text-muted-foreground mb-10">Everything you need to know about InterviewBanker — your AI-powered finance interview preparation platform.</p>
 
         {/* Quick nav */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-12">
-          {sections.map(s => <a key={s.id} href={`#${s.id}`} className="flex items-center gap-2 p-3 border border-border rounded-xl hover:border-primary/30 hover:bg-accent transition-all text-sm"><span>{s.icon}</span><span className="font-medium">{s.title}</span></a>)}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-12">
+          {sections.map(s => <a key={s.id} href={`#${s.id}`} className="flex items-center gap-2 p-3 border border-border rounded-xl hover:border-primary/30 hover:bg-accent transition-[background-color,border-color] duration-200 text-sm"><span>{s.icon}</span><span className="font-medium">{s.title}</span></a>)}
         </div>
 
         <div className="space-y-16">
           {/* Overview */}
           <section id="overview">
             <h2 className="text-2xl font-bold mb-4">🏦 Platform Overview</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">InterviewBanker is an AI-powered finance interview preparation platform purpose-built for investment banking, private equity, and finance career candidates. The platform combines mock interviews with AI feedback, six specialized finance quizzes, a self-assessment tool with 25 questions across 9 technical categories, interview notes with export capabilities, a resume builder with 12 templates, an AI-powered interview assistant, a finance knowledge chatbot with 78+ FAQs, and comprehensive progress tracking — all accessible through a web-based dashboard with no downloads required.</p>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              InterviewBanker is an AI-powered interview preparation platform built for investment banking, private equity, and finance career candidates. Practice with a database of 1,000+ finance questions, get AI-scored feedback on your answers in live sessions, take timed quizzes, get real-time coaching with Live Coach, track job applications, and participate in a community forum — all with no downloads required.
+            </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm text-muted-foreground">
-              {["40+ pages","11 API routes","254+ questions","78 FAQs","6 quizzes","12 resume templates","20 company presets","30+ blog articles"].map(f => <div key={f} className="bg-muted/30 rounded-lg px-3 py-2 text-center text-xs font-medium">{f}</div>)}
+              {["1,000+ questions","7 quiz categories","AI-scored practice answers","Live Coach with AI hints","127 downloadable files","83 CV templates","94 research tools","Course library (35 lessons)"].map(f => <div key={f} className="bg-muted/30 rounded-lg px-3 py-2 text-center text-xs font-medium">{f}</div>)}
             </div>
           </section>
 
@@ -45,128 +46,99 @@ export default function DocsPage() {
           <section id="getting-started">
             <h2 className="text-2xl font-bold mb-4">🚀 Getting Started</h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p><strong>1. Create an Account:</strong> Visit the <Link href="/auth/login" className="text-primary hover:underline">Sign In page</Link> and enter your email. No credit card is required for the Free plan. You can also continue as a guest to explore the dashboard immediately.</p>
-              <p><strong>2. Set Your Preferences:</strong> Navigate to <Link href="/app/settings/profile" className="text-primary hover:underline">Profile Settings</Link> to set your target industry (Investment Banking, Private Equity, Asset Management, etc.), target level (Analyst, Associate, VP), and preferred language.</p>
-              <p><strong>3. Explore the Dashboard:</strong> Your <Link href="/app" className="text-primary hover:underline">Dashboard</Link> shows your interview count, practice sessions, exam completions, and recent activity. Use the sidebar to navigate between features.</p>
-              <p><strong>4. Start Practicing:</strong> Begin with our <Link href="/app/quizzes" className="text-primary hover:underline">Finance Quizzes</Link> to assess your knowledge, then move to <Link href="/app/mock-interview" className="text-primary hover:underline">Mock Interviews</Link> for AI-powered practice sessions.</p>
+              <p><strong>1. Create an Account:</strong> Visit the <Link href="/auth/login" className="text-primary hover:underline">Sign In page</Link>, select Create Account, and fill in your email, username, password, and country. Accept the terms and verify your email. No credit card required for the Free plan.</p>
+              <p><strong>2. Set Your Preferences:</strong> Navigate to <Link href="/app/settings/general" className="text-primary hover:underline">General Settings</Link> to set your target industry, target level, difficulty, and notification preferences. These auto-fill into quizzes and practice sessions.</p>
+              <p><strong>3. Explore the Dashboard:</strong> Your <Link href="/app" className="text-primary hover:underline">Dashboard</Link> shows practice sessions, applications, quizzes taken, and your average score. Use the sidebar to navigate between features.</p>
+              <p><strong>4. Start Practicing:</strong> Begin with the <Link href="/app/self-test" className="text-primary hover:underline">Finance Quiz</Link> to assess your knowledge, browse the <Link href="/app/resources?tab=question-bank" className="text-primary hover:underline">Question Bank</Link> with 1,000+ questions, then launch a <Link href="/app/ai-assistant" className="text-primary hover:underline">Live Coach session</Link> for real-time, AI-scored practice.</p>
             </div>
           </section>
 
-          {/* Mock Interviews */}
-          <section id="mock-interviews">
-            <h2 className="text-2xl font-bold mb-4">🎤 Mock Interviews</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Practice with AI-powered mock interviews tailored to finance roles. Configure your session with company presets (Goldman Sachs, JPMorgan, Morgan Stanley, Evercore, Lazard, and more), select difficulty level, and record your responses.</p>
+          {/* Live Coach */}
+          <section id="live-coach">
+            <h2 className="text-2xl font-bold mb-4">🎙️ Live Coach</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">Real-time AI interview coaching. Capture browser audio (tab, mic, or both), get live transcription, and receive instant AI hints when interview questions are detected.</p>
             <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ <strong>Company Presets:</strong> 6 preset role/company combinations covering top investment banks</p>
-              <p>✅ <strong>Interview Recorder:</strong> Browser-based audio recording with timer and simulated transcription</p>
-              <p>✅ <strong>AI Feedback:</strong> Claude-powered analysis of your responses with scoring (0-100) and specific improvement suggestions (via /api/interviews/feedback)</p>
-              <p>✅ <strong>Interview History:</strong> Track all completed, upcoming, passed, and failed interviews with scores</p>
-              <p>✅ <strong>Interview Notes Integration:</strong> Create linked notes for each interview session</p>
+              <p>✅ <strong>Real-Time Transcription:</strong> Live speech-to-text via Deepgram with speaker diarization</p>
+              <p>✅ <strong>AI Hints:</strong> AI generates answer suggestions when questions are detected</p>
+              <p>✅ <strong>Automated Notes:</strong> AI-generated notes on your responses for post-session review</p>
+              <p>✅ <strong>Language:</strong> English transcription (Deepgram nova-3)</p>
+              <p>✅ <strong>Audio Sources:</strong> Tab audio, microphone, or both simultaneously</p>
+              <p>✅ <strong>Session Saving:</strong> Full transcripts, hints, and notes saved automatically</p>
+              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/ai-assistant" className="underline">/app/ai-assistant</Link> → Launch Live Coach</p>
             </div>
           </section>
 
-          {/* Quizzes */}
-          <section id="quizzes">
-            <h2 className="text-2xl font-bold mb-4">📝 Finance Quizzes</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Six specialized quizzes with 88 questions covering core finance topics. Questions are shuffled on each attempt, answers are graded instantly with explanations, and you can retake quizzes to track improvement.</p>
+          {/* Question Bank & Quizzes */}
+          <section id="question-bank">
+            <h2 className="text-2xl font-bold mb-4">📝 Question Bank & Quizzes</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">Browse 1,000+ finance interview questions across 15 categories. Take timed quizzes with configurable difficulty, category, region, and question count.</p>
             <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ <strong>LBO Basics</strong> — 10 questions on leveraged buyout mechanics, returns, debt structures</p>
-              <p>✅ <strong>Valuation Methods</strong> — 15 questions on DCF, comps, precedent transactions</p>
-              <p>✅ <strong>Investment Banking Fundamentals</strong> — 15 questions on M&A, IPOs, bank structure</p>
-              <p>✅ <strong>Accounting Crash Course</strong> — 15 questions on financial statements, ratios, working capital</p>
-              <p>✅ <strong>Market Knowledge</strong> — 15 questions on interest rates, yield curves, economic indicators</p>
-              <p>✅ <strong>M&A Deal Mechanics</strong> — 15 questions on deal structures, purchase types, accretion/dilution</p>
-              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/quizzes" className="underline">/app/quizzes</Link></p>
+              <p>✅ <strong>Question Bank:</strong> 1,000+ questions across Valuation, LBO, M&A, Accounting, Markets, Private Equity, Investment Banking, Hedge Funds, Private Credit, Fintech, Blockchain, Project Finance, and more</p>
+              <p>✅ <strong>Filters:</strong> Category, difficulty, region, and full-text search</p>
+              <p>✅ <strong>Favorites:</strong> Star questions to build your personal study set</p>
+              <p>✅ <strong>Finance Quiz:</strong> Timed tests with 5-100 questions across all categories, auto-graded with explanations</p>
+              <p>✅ <strong>Quiz History:</strong> Score tracking with average, best score, and per-test details</p>
+              <p className="mt-2 text-primary font-medium">Question Bank: <Link href="/app/resources?tab=question-bank" className="underline">/app/resources?tab=question-bank</Link> · Quiz: <Link href="/app/self-test" className="underline">/app/self-test</Link></p>
             </div>
           </section>
 
-          {/* Finance Quiz */}
-          <section id="self-assessment">
-            <h2 className="text-2xl font-bold mb-4">🎯 Finance Quiz Tool</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Built-in testing tool with 25 questions across 9 categories. Configure your test by category, difficulty, question count, and time limit. Results are saved to your browser with a complete history table.</p>
+          {/* Application Tracker */}
+          <section id="application-tracker">
+            <h2 className="text-2xl font-bold mb-4">📋 Application Tracker</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">Track your job applications through every stage of the recruitment pipeline. Add applications manually or save them from the Job Board.</p>
             <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ 25 questions across Algorithms, Data Structures, C/C++, OS, Networking, Databases, System Design, Software Engineering, Frontend</p>
-              <p>✅ Configurable: 5-30 questions, 10-60 minute time limits, All/Easy/Medium/Hard difficulty</p>
-              <p>✅ Timed testing with auto-submit, instant feedback with explanations after each answer</p>
-              <p>✅ Score history stored locally with stats (average, best, total tests)</p>
-              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/self-test" className="underline">/app/self-test</Link></p>
+              <p>✅ <strong>8 Status Stages:</strong> Saved → Applied → Interviewing → Offer Received → Accepted / Rejected / Withdrawn / Completed</p>
+              <p>✅ <strong>Interview Stage Tracking:</strong> Set phone screen, first round, Superday, technical round, etc.</p>
+              <p>✅ <strong>AI Assistant Integration:</strong> Launch AI Assistant pre-filled with company and stage when status is Interviewing</p>
+              <p>✅ <strong>Feedback Sharing:</strong> Write post-interview feedback and share it to the Community forum</p>
+              <p>✅ <strong>Stats Dashboard:</strong> Total, active, offers, and completed counts with pipeline visualization</p>
+              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/recruitment-progress" className="underline">/app/recruitment-progress</Link></p>
             </div>
           </section>
 
-          {/* Notes */}
-          <section id="notes">
-            <h2 className="text-2xl font-bold mb-4">📄 Interview Notes</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Create, organize, and search interview preparation notes. Link notes to specific companies, categories, and difficulty levels. The rich note editor includes tagging, company filtering, and a search function.</p>
+          {/* Community Forum */}
+          <section id="community">
+            <h2 className="text-2xl font-bold mb-4">💬 Community Forum</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">A discussion forum for finance interview preparation. Browse posts across 14 categories, ask questions, share experiences, and vote on content.</p>
             <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ Create notes with title, company, category, difficulty, tags, and content</p>
-              <p>✅ Search by title, company, or tags</p>
-              <p>✅ Company presets: Goldman Sachs, JPMorgan, Morgan Stanley, Evercore, Barclays, and more</p>
-              <p>✅ Categories: Technical, Behavioral, Industry, Case Study</p>
-              <p>✅ 6 pre-loaded sample notes for reference</p>
-              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/notes" className="underline">/app/notes</Link></p>
-            </div>
-          </section>
-
-          {/* Resume Builder */}
-          <section id="resume">
-            <h2 className="text-2xl font-bold mb-4">💼 Resume Builder</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Build and edit your resume with 12 template options. Includes AI-powered features for JD customization, scoring, and enhancement.</p>
-            <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ 12 templates (4 free, 8 premium) with layout previews</p>
-              <p>✅ Theme colors, font size, paper size (A4/US Letter) customization</p>
-              <p>✅ Content editor with professional summary, work experience, education, and projects</p>
-              <p>✅ AI features: JD customization, AI scoring, and enhancement (Pro/Premium)</p>
-              <p>✅ Sample resume included for reference (Alex Zhang — Investment Banking Associate)</p>
-              <p className="mt-2 text-primary font-medium">Access at: <Link href="/resumes" className="underline">/resumes</Link></p>
+              <p>✅ <strong>14 Categories:</strong> Valuation, LBO, M&A, Accounting, Markets, IB, PE, Hedge Funds, Career/Recruiting, Technical, Behavioral, Interview Experience, Resume/CV, General</p>
+              <p>✅ <strong>Voting:</strong> Like/dislike posts and replies</p>
+              <p>✅ <strong>Sorting:</strong> Newest, Most Liked, Most Replies, Unanswered, Most Discussed</p>
+              <p>✅ <strong>Rich Posts:</strong> Title, body, category, and tags for every post</p>
+              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/resources?tab=community" className="underline">/app/resources?tab=community</Link></p>
             </div>
           </section>
 
           {/* AI Assistant */}
           <section id="ai-assistant">
-            <h2 className="text-2xl font-bold mb-4">🤖 AI Interview Assistant</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Configure and launch your AI-powered interview assistant with audio input controls, response mode settings, and quick actions.</p>
+            <h2 className="text-2xl font-bold mb-4">🤖 AI Assistant</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">Configure and launch AI-powered interview practice. Pick your interview stage and target company, then enter Live Coach for real-time practice with AI hints and feedback.</p>
             <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ Audio input toggles: Microphone and System Audio capture</p>
-              <p>✅ Response mode: Auto Answer or Manual Trigger</p>
-              <p>✅ Voice recognition toggle for real-time transcription</p>
-              <p>✅ Response style: Quick / Think / Expand</p>
-              <p>✅ Quick actions: Settings, Knowledge Base, Keyboard Shortcuts</p>
-              <p>✅ Client download section with stealth mode option</p>
+              <p>✅ <strong>Session Config:</strong> Choose interview stage (Phone Screen through Superday) and target company</p>
+              <p>✅ <strong>Live Coach Launch:</strong> One-click launch into full-screen real-time coaching</p>
+              <p>✅ <strong>Session History:</strong> View past Live Coach and recorded sessions with full transcripts</p>
+              <p>✅ <strong>Pre-Fill from Tracker:</strong> When launched from an application, company and stage are pre-filled</p>
               <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/ai-assistant" className="underline">/app/ai-assistant</Link></p>
             </div>
           </section>
 
-          {/* Chatbot */}
-          <section id="chatbot">
-            <h2 className="text-2xl font-bold mb-4">💬 Finance Coach Chatbot</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">A floating chat widget available on every page. Searches our knowledge base of 78 FAQs across 12 categories including Account Help, Features, Technical Support, Valuation, LBO, M&A, Accounting, Markets, Private Equity, and Investment Banking.</p>
+          {/* Help Assistant */}
+          <section id="help-assistant">
+            <h2 className="text-2xl font-bold mb-4">💡 Help Assistant</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">A chat widget available on every page via the bottom-right button. Ask questions about using the website — accounts, features, plans, navigation, and troubleshooting. Powered by AI for semantic understanding with a knowledge base of site FAQs.</p>
             <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ Accessible from any page via the bottom-right chat bubble</p>
-              <p>✅ Keyword-based FAQ matching with scoring algorithm</p>
-              <p>✅ Category-linked responses point to relevant quizzes for practice</p>
-              <p>✅ Available via API: GET /api/faq/search?q=your+question</p>
-            </div>
-          </section>
-
-          {/* Invites */}
-          <section id="invites">
-            <h2 className="text-2xl font-bold mb-4">👥 Invites & Referrals</h2>
-            <p className="text-muted-foreground leading-relaxed mb-3">Invite friends to InterviewBanker and earn rewards. Track your invite statistics, share your invite code via email or messaging, and monitor invite history with status tracking.</p>
-            <div className="bg-muted/30 rounded-xl p-4 text-sm space-y-2 text-muted-foreground">
-              <p>✅ Unique invite code with one-click copy</p>
-              <p>✅ Share options: WhatsApp, X/Twitter, Email, Copy Link</p>
-              <p>✅ Stats dashboard: Total Invites, Accepted, Pending, Days Earned</p>
-              <p>✅ Invite history table with status badges (Accepted, Pending, Expired)</p>
-              <p>✅ Rewards: 30 days of Pro membership per successful invite</p>
-              <p className="mt-2 text-primary font-medium">Access at: <Link href="/app/invites" className="underline">/app/invites</Link></p>
+              <p>✅ <strong>AI-Powered:</strong> AI API for natural-language question understanding — not just keyword matching</p>
+              <p>✅ <strong>Quick Questions:</strong> Suggested question chips when the chat opens</p>
+              <p>✅ <strong>Email Escalation:</strong> Send to support team when the assistant cannot resolve your question</p>
+              <p>✅ <strong>Available Everywhere:</strong> Bottom-right chat bubble on every page of the app</p>
             </div>
           </section>
 
           {/* Pricing */}
           <section id="pricing">
             <h2 className="text-2xl font-bold mb-4">⭐ Plans & Pricing</h2>
-            <div className="overflow-x-auto"><table className="w-full text-sm border border-border rounded-xl"><thead><tr className="bg-muted/30"><th className="text-left p-3 font-semibold">Feature</th><th className="text-center p-3">Free</th><th className="text-center p-3 bg-primary/[0.02]">Pro (€29.99/mo)</th><th className="text-center p-3">Premium (€79.99/mo)</th></tr></thead><tbody className="text-muted-foreground">
-              {[["Mock Interviews","5/month","Unlimited","Unlimited"],["Finance Quizzes","All 6","All 6","All 6"],["Finance Quiz","25 questions","25 questions","25 questions"],["Interview Notes","10","Unlimited","Unlimited"],["AI Assistant","Basic","Advanced","Premium"],["Finance Chatbot","78 FAQs","78 FAQs","78 FAQs"],["Analytics","Basic","Advanced","Advanced"],["Support","24hr response","2hr priority","Guaranteed 24hr"],["Ad-Free","No","Yes","Yes"]].map(([f,free,pro,prem])=><tr key={f} className="border-t border-border"><td className="p-3 font-medium text-foreground">{f}</td><td className="p-3 text-center">{free}</td><td className="p-3 text-center bg-primary/[0.02]">{pro}</td><td className="p-3 text-center">{prem}</td></tr>)}
+            <div className="overflow-x-auto"><table className="w-full text-sm border border-border rounded-xl"><thead><tr className="bg-muted/30"><th className="text-left p-3 font-semibold">Feature</th><th className="text-center p-3">Free</th><th className="text-center p-3 bg-primary/[0.02]">Pro (<ProPriceLabel />)</th><th className="text-center p-3">Premium (<PremiumPriceLabel />)</th></tr></thead><tbody className="text-muted-foreground">
+              {[["AI Assistant (voice minutes)","—",`${formatVoiceMinutes("pro")} min/month`,`${formatVoiceMinutes("premium")} min/month`],["Question Bank","✅ 1,000+","✅ 1,000+","✅ 1,000+"],["Finance Quiz","✅","✅","✅"],["Live Coach","—","Real-time AI hints","Real-time AI hints"],["Application Tracker","✅","✅","✅"],["Community Forum","✅","✅","✅"],["Favorite Questions","—","✅","✅"],["Interview Reminders","—","✅ Email","✅ Email"],["Job Board Alerts","—","✅ Email","✅ Email"],["Email Support","Community","Priority","Priority"],["Trial","—","1-day trial","1-day trial"]].map(([f,free,pro,prem])=><tr key={f} className="border-t border-border"><td className="p-3 font-medium text-foreground">{f}</td><td className="p-3 text-center">{free}</td><td className="p-3 text-center bg-primary/[0.02]">{pro}</td><td className="p-3 text-center">{prem}</td></tr>)}
             </tbody></table></div>
             <p className="mt-4 text-sm text-muted-foreground">View full details at <Link href="/pricing" className="text-primary hover:underline">/pricing</Link> and manage your plan at <Link href="/app/subscription" className="text-primary hover:underline">/app/subscription</Link>.</p>
           </section>

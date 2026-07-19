@@ -1,0 +1,30 @@
+{"lvl":"info","msg":"no configuration paths supplied","t":"2026-07-17T20:59:35.0953888+01:00"}
+{"lvl":"info","msg":"using configuration at default config path","path":"C:\\Users\\dpy88\\AppData\\Local/ngrok/ngrok.yml","t":"2026-07-17T20:59:35.097059+01:00"}
+{"err":"\u003cnil\u003e","lvl":"info","msg":"open config file","path":"C:\\Users\\dpy88\\AppData\\Local\\ngrok\\ngrok.yml","t":"2026-07-17T20:59:35.097059+01:00"}
+{"addr":"127.0.0.1:4040","allow_hosts":null,"lvl":"info","msg":"starting web service","obj":"web","t":"2026-07-17T20:59:35.1003704+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T20:59:35.2288157+01:00"}
+{"lvl":"info","msg":"update available","obj":"updater","t":"2026-07-17T20:59:35.6122522+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T20:59:35.8447354+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T20:59:36.9629723+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T20:59:39.0910346+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T20:59:43.2047348+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T20:59:51.3281167+01:00"}
+{"id":"a60861c651418dc1","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:02.0546728+01:00"}
+{"dur":"0s","id":"a60861c651418dc1","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:02.0546728+01:00"}
+{"id":"627b4c1edd97f943","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:04.4682635+01:00"}
+{"dur":"0s","id":"627b4c1edd97f943","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:04.4682635+01:00"}
+{"id":"c8dbde0fcb63a451","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:06.9307273+01:00"}
+{"dur":"468.4µs","id":"c8dbde0fcb63a451","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:06.9311957+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T21:00:07.4742004+01:00"}
+{"id":"b509bb8782ec1839","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:09.3178386+01:00"}
+{"dur":"615.1µs","id":"b509bb8782ec1839","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:09.3184537+01:00"}
+{"id":"aab7fd685ad951bd","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:11.6991323+01:00"}
+{"dur":"1.1275ms","id":"aab7fd685ad951bd","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:11.7002598+01:00"}
+{"id":"06a563991b3262d8","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:14.0727951+01:00"}
+{"dur":"0s","id":"06a563991b3262d8","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:14.0727951+01:00"}
+{"id":"918f22f28a6df884","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:16.4638897+01:00"}
+{"dur":"0s","id":"918f22f28a6df884","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:16.4638897+01:00"}
+{"id":"75f7d73cb9179a52","lvl":"info","msg":"start","pg":"/api/tunnels","t":"2026-07-17T21:00:18.8267287+01:00"}
+{"dur":"0s","id":"75f7d73cb9179a52","lvl":"info","msg":"end","pg":"/api/tunnels","status":200,"t":"2026-07-17T21:00:18.8267287+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T21:00:37.5931613+01:00"}
+{"err":"failed to send authentication request: tls: failed to verify certificate: x509: certificate signed by unknown authority","id":"a3275c697752","lvl":"eror","msg":"failed to reconnect session","obj":"csess","t":"2026-07-17T21:01:07.7353934+01:00"}

@@ -47,7 +47,7 @@ interface DeepgramAPIResponse {
 const DEEPGRAM_API_URL = "https://api.deepgram.com/v1/listen";
 
 function getApiKey(): string {
-  return process.env.NEXT_PUBLIC_DEEPGRAM_API_KEY || "";
+  return process.env.DEEPGRAM_API_KEY || process.env.NEXT_PUBLIC_DEEPGRAM_API_KEY || "";
 }
 
 export function isDeepgramConfigured(): boolean {
@@ -67,7 +67,7 @@ export async function transcribeAudioUrl(
   if (!apiKey) throw new Error("Deepgram API key not configured");
 
   const params = new URLSearchParams({
-    model: "nova-2",
+    model: "nova-3",
     smart_format: "true",
     punctuate: "true",
   });
@@ -106,7 +106,7 @@ export async function transcribeAudioBuffer(
   if (!apiKey) throw new Error("Deepgram API key not configured");
 
   const params = new URLSearchParams({
-    model: "nova-2",
+    model: "nova-3",
     smart_format: "true",
     punctuate: "true",
   });
@@ -141,7 +141,8 @@ export async function transcribeAudioBuffer(
  */
 export async function transcribeBase64(
   base64Audio: string,
-  mimetype = "audio/webm"
+  mimetype = "audio/webm",
+  options?: { language?: string; detectSpeaker?: boolean }
 ): Promise<DeepgramTranscriptionResult> {
   const apiKey = getApiKey();
   if (!apiKey) throw new Error("Deepgram API key not configured");
@@ -153,10 +154,13 @@ export async function transcribeBase64(
   }
 
   const params = new URLSearchParams({
-    model: "nova-2",
+    model: "nova-3",
     smart_format: "true",
     punctuate: "true",
   });
+
+  if (options?.language) params.set("language", options.language);
+  if (options?.detectSpeaker) params.set("diarize", "true");
 
   const response = await fetch(`${DEEPGRAM_API_URL}?${params.toString()}`, {
     method: "POST",

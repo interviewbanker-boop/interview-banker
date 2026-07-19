@@ -26,7 +26,7 @@ export async function GET(
 
   // 3. Rate limiting
   const ip = getIP(request);
-  const rateCheck = checkContentEndpointRateLimit(ip, user.uid);
+  const rateCheck = checkContentEndpointRateLimit(ip, user.uid, "quiz");
   if (!rateCheck.allowed) {
     return NextResponse.json(
       { error: "Rate limit exceeded" },
